@@ -3,19 +3,12 @@
  * TypeScript 관련 CLI 명령어들을 처리
  */
 
-import { analyzeFileWithAdvancedGraph } from "../../api/advanced-graph-analysis";
-import { analyzeFileWithGraphDB as analyzeFileWithGraphBased } from "../../api/graph-based-analysis";
-import { analyzeFileWithGraphDB } from "../../api/graph-db-analysis";
-import {
-	analyzeFilesWithPerformance,
-	DEFAULT_PERFORMANCE_CONFIG,
-} from "../../api/performance-analysis";
+import { analyzeAdvancedGraph, analyzeGraph } from "../../api/graph-analysis";
 import {
 	analyzeFilesRobust,
 	generateRobustAnalysisReport,
 } from "../../api/robust-analysis";
-import { analyzeFileWithSimpleGraph } from "../../api/simple-graph-analysis";
-import { analyzeSingleFileFixed } from "../../api/single-file-analysis-fixed";
+import { analyzeSingleFile } from "../../api/single-file-analysis";
 import { runBenchmark } from "../../core/PerformanceMonitor";
 
 /**
@@ -41,41 +34,39 @@ export async function runTypeScriptAnalysis(
 
 		switch (options.analysisType) {
 			case "simple":
-				result = await analyzeFileWithSimpleGraph(filePath, "typescript");
+				result = await analyzeGraph(
+					filePath,
+					process.cwd(),
+					"typescript-project",
+				);
 				break;
 
 			case "graph-db":
-				result = await analyzeFileWithGraphDB(
+				result = await analyzeGraph(
 					filePath,
 					process.cwd(),
 					"typescript-project",
 					{
 						includeGraphStats: options.includeStatistics !== false,
-						enableHotReload: true,
 					},
 				);
 				break;
 
 			case "advanced":
-				result = await analyzeFileWithAdvancedGraph(
+				result = await analyzeAdvancedGraph(
 					filePath,
 					process.cwd(),
 					"typescript-project",
 					{
-						analyzeChains: true,
-						detectCircular: true,
-						analyzeDepth: true,
+						detectCircularDependencies: true,
+						performImpactAnalysis: true,
 						maxDepth: 5,
-						enableHotReload: true,
-						enablePerformanceMonitoring: true,
-						enableCaching: true,
-						enableBatchProcessing: true,
 					},
 				);
 				break;
 
 			case "graph-based":
-				result = await analyzeFileWithGraphBased(
+				result = await analyzeGraph(
 					filePath,
 					process.cwd(),
 					"typescript-project",
@@ -86,7 +77,11 @@ export async function runTypeScriptAnalysis(
 				break;
 
 			default:
-				result = await analyzeSingleFileFixed(filePath, "typescript");
+				result = await analyzeSingleFile(
+					filePath,
+					process.cwd(),
+					"typescript-project",
+				);
 				break;
 		}
 
@@ -189,24 +184,9 @@ export async function runTypeScriptProjectAnalysis(
 
 		let report: any;
 
-		if (options.performance) {
-			// 성능 최적화된 분석 실행
-			console.log("⚡ Using performance optimizations...");
-
-			const _config = {
-				...DEFAULT_PERFORMANCE_CONFIG,
-				maxConcurrency: parseInt(options.maxConcurrency || "4", 10),
-				batchSize: parseInt(options.batchSize || "10", 10),
-				memoryLimit: parseInt(options.memoryLimit || "1024", 10) * 1024 * 1024,
-			};
-
-			const results = await analyzeFilesWithPerformance(files, "typescript");
-			report = results.summary;
-		} else {
-			// 기본 강건한 분석 실행
-			const results = await analyzeFilesRobust(files, "typescript");
-			report = generateRobustAnalysisReport(results.results);
-		}
+		// 기본 강건한 분석 실행
+		const results = await analyzeFilesRobust(files, "typescript");
+		report = generateRobustAnalysisReport(results.results);
 
 		// 결과 출력
 		console.log("=".repeat(50));

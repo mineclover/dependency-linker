@@ -30,6 +30,7 @@ export interface SingleFileAnalysisResult {
 			path: string;
 			exists: boolean;
 			imports: string[];
+			relationshipType: string;
 		}>;
 		/** 외부 라이브러리 의존성 */
 		libraries: Array<{
@@ -40,11 +41,13 @@ export interface SingleFileAnalysisResult {
 			isPeerDependency: boolean;
 			isOptionalDependency: boolean;
 			imports: string[];
+			relationshipType: string;
 		}>;
 		/** 내장 모듈 의존성 */
 		builtins: Array<{
 			name: string;
 			imports: string[];
+			relationshipType: string;
 		}>;
 	};
 	/** 마크다운 링크 정보 (마크다운 파일인 경우) */
@@ -284,6 +287,7 @@ async function analyzeDependencies(
 				path: dep.sourceFile,
 				exists,
 				imports: extractImportsFromMetadata(dep.metadata),
+				relationshipType: dep.relationshipType || "imports",
 			});
 		} else if (dep.type === "library") {
 			// 외부 라이브러리 의존성
@@ -296,12 +300,14 @@ async function analyzeDependencies(
 				isPeerDependency: metadata.isPeerDependency || false,
 				isOptionalDependency: metadata.isOptionalDependency || false,
 				imports: extractImportsFromMetadata(metadata),
+				relationshipType: dep.relationshipType || "imports",
 			});
 		} else if (dep.type === "builtin") {
 			// 내장 모듈 의존성
 			builtins.push({
 				name: dep.name,
 				imports: extractImportsFromMetadata(dep.metadata),
+				relationshipType: dep.relationshipType || "imports",
 			});
 		}
 	}

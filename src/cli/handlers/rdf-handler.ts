@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { RDFDatabaseAPI } from "../../api/rdf-database-integration";
+import { RDFDatabaseAPI } from "../../api/rdf-analysis";
 import { createRDFAddress, parseRDFAddress } from "../../core/RDFAddress";
 import { validateRDFUniqueness } from "../../core/RDFUniquenessValidator";
 import type { NamespaceConfig } from "../../namespace/analysis-namespace";
@@ -51,9 +51,10 @@ export class RDFHandler {
 				const _namespaceConfig = await this.loadNamespaceConfig(
 					options.namespace,
 				);
-				const addresses = await this.rdfDatabaseAPI.searchRDFAddresses(
-					options.query,
-				);
+				const addresses = await this.rdfDatabaseAPI.searchRDFAddresses({
+					namespace: options.namespace,
+					symbolName: options.query,
+				});
 
 				console.log(
 					`🔍 네임스페이스 "${options.namespace}"에서 "${options.query}" 검색 결과:`,
@@ -66,9 +67,10 @@ export class RDFHandler {
 
 			// 프로젝트별 검색
 			if (options.project) {
-				const addresses = await this.rdfDatabaseAPI.searchRDFAddresses(
-					options.query,
-				);
+				const addresses = await this.rdfDatabaseAPI.searchRDFAddresses({
+					projectName: options.project,
+					symbolName: options.query,
+				});
 
 				console.log(
 					`🔍 프로젝트 "${options.project}"에서 "${options.query}" 검색 결과:`,
@@ -81,9 +83,10 @@ export class RDFHandler {
 
 			// 파일별 검색
 			if (options.file) {
-				const addresses = await this.rdfDatabaseAPI.searchRDFAddresses(
-					options.query,
-				);
+				const addresses = await this.rdfDatabaseAPI.searchRDFAddresses({
+					filePath: options.file,
+					symbolName: options.query,
+				});
 
 				console.log(
 					`🔍 파일 "${options.file}"에서 "${options.query}" 검색 결과:`,
@@ -96,9 +99,10 @@ export class RDFHandler {
 
 			// 타입별 검색
 			if (options.type) {
-				const addresses = await this.rdfDatabaseAPI.searchRDFAddresses(
-					options.query,
-				);
+				const addresses = await this.rdfDatabaseAPI.searchRDFAddresses({
+					nodeType: options.type,
+					symbolName: options.query,
+				});
 
 				console.log(
 					`🔍 타입 "${options.type}"에서 "${options.query}" 검색 결과:`,
@@ -110,9 +114,9 @@ export class RDFHandler {
 			}
 
 			// 전체 검색
-			const addresses = await this.rdfDatabaseAPI.searchRDFAddresses(
-				options.query,
-			);
+			const addresses = await this.rdfDatabaseAPI.searchRDFAddresses({
+				symbolName: options.query,
+			});
 
 			console.log(`🔍 전체에서 "${options.query}" 검색 결과:`);
 			addresses.forEach((addr) => {
@@ -157,7 +161,7 @@ export class RDFHandler {
 				const _namespaceConfig = await this.loadNamespaceConfig(
 					options.namespace,
 				);
-				const addresses = await this.rdfDatabaseAPI.searchRDFAddresses("");
+				const addresses = await this.rdfDatabaseAPI.searchRDFAddresses({});
 
 				console.log(`🔍 네임스페이스 "${options.namespace}" 검증 중...`);
 
@@ -214,7 +218,7 @@ export class RDFHandler {
 			await this.rdfDatabaseAPI.initialize();
 
 			// 실제 통계 조회
-			const stats = await this.rdfDatabaseAPI.generateRDFStatistics();
+			const stats = await this.rdfDatabaseAPI.getRDFStatistics();
 
 			console.log(`📊 RDF statistics`);
 			console.log(`  - 총 RDF 주소: ${stats.totalAddresses}개`);

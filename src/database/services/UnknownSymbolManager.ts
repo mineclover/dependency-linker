@@ -1,4 +1,4 @@
-import { RDFDatabaseAPI } from "../../api/rdf-database-integration";
+import { RDFDatabaseAPI } from "../../api/rdf-analysis";
 import { parseRDFAddress } from "../../core/RDFAddress";
 import { GraphDatabase } from "../GraphDatabase";
 
@@ -204,7 +204,9 @@ export class UnknownSymbolManager {
 	 */
 	private async searchByName(name: string): Promise<UnknownSymbol[]> {
 		try {
-			const results = await this.rdfAPI.searchRDFAddresses(name);
+			const results = await this.rdfAPI.searchRDFAddresses({
+				symbolName: name,
+			});
 			return results.map((result) => this.convertToUnknownSymbol(result));
 		} catch (error) {
 			console.error(`❌ 이름 기반 검색 실패: ${(error as Error).message}`);
@@ -217,7 +219,7 @@ export class UnknownSymbolManager {
 	 */
 	private async searchByType(type: string): Promise<UnknownSymbol[]> {
 		try {
-			const results = await this.rdfAPI.searchRDFAddresses(type);
+			const results = await this.rdfAPI.searchRDFAddresses({ nodeType: type });
 			return results.map((result) => this.convertToUnknownSymbol(result));
 		} catch (error) {
 			console.error(`❌ 타입 기반 검색 실패: ${(error as Error).message}`);
@@ -230,7 +232,9 @@ export class UnknownSymbolManager {
 	 */
 	private async searchByContext(sourceFile: string): Promise<UnknownSymbol[]> {
 		try {
-			const results = await this.rdfAPI.searchRDFAddresses(sourceFile);
+			const results = await this.rdfAPI.searchRDFAddresses({
+				filePath: sourceFile,
+			});
 			return results.map((result) => this.convertToUnknownSymbol(result));
 		} catch (error) {
 			console.error(`❌ 컨텍스트 기반 검색 실패: ${(error as Error).message}`);
@@ -284,7 +288,9 @@ export class UnknownSymbolManager {
 	): Promise<void> {
 		try {
 			// RDF 주소가 이미 존재하는지 확인
-			const existing = await this.rdfAPI.searchByRDFAddress(rdfAddress);
+			const existing = await this.rdfAPI.searchRDFAddresses({
+				symbolName: rdfAddress,
+			});
 			if (existing) {
 				return; // 이미 존재하면 종료
 			}
@@ -342,7 +348,9 @@ export class UnknownSymbolManager {
 	 */
 	async searchUnknownSymbols(query: string): Promise<UnknownSymbol[]> {
 		try {
-			const results = await this.rdfAPI.searchRDFAddresses(query);
+			const results = await this.rdfAPI.searchRDFAddresses({
+				symbolName: query,
+			});
 			return results.map((result) => this.convertToUnknownSymbol(result));
 		} catch (error) {
 			console.error(`❌ Unknown Symbol 검색 실패: ${(error as Error).message}`);

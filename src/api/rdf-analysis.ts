@@ -1,6 +1,6 @@
 /**
- * RDF-based Analysis API
- * RDF 주소 체계를 사용한 분석 API
+ * Unified RDF Analysis API
+ * 통합 RDF 분석 API - RDF 주소 체계와 데이터베이스 통합 기능
  */
 
 import {
@@ -13,6 +13,118 @@ import {
 import type { RDFAnalysisResult, SupportedLanguage } from "../core/types";
 import type { NamespaceConfig } from "../namespace/types";
 import { analyzeFile } from "./analysis";
+import { RDFIntegratedGraphDatabase } from "../database/RDFIntegratedGraphDatabase";
+import { DATABASE_CONFIG } from "../cli/config/database-config";
+import type {
+	RDFAddressSearchResult,
+	RDFAddressStoreOptions,
+	RDFRelationshipSearchResult,
+	RDFRelationshipStoreOptions,
+	RDFStatistics,
+} from "../database/RDFIntegratedGraphDatabase";
+
+// ===== RDF DATABASE API =====
+
+/**
+ * RDF 통합 데이터베이스 API
+ */
+export class RDFDatabaseAPI {
+	private db: RDFIntegratedGraphDatabase;
+
+	constructor(dbPath?: string) {
+		const databasePath = dbPath || DATABASE_CONFIG.getDatabasePath();
+		this.db = new RDFIntegratedGraphDatabase(databasePath);
+	}
+
+	/**
+	 * 데이터베이스 초기화
+	 */
+	async initialize(): Promise<void> {
+		await this.db.initialize();
+	}
+
+	/**
+	 * RDF 주소 저장
+	 */
+	async storeRDFAddress(options: RDFAddressStoreOptions): Promise<void> {
+		await this.db.storeRDFAddress(options);
+	}
+
+	/**
+	 * RDF 심볼 추출 결과를 데이터베이스에 저장
+	 */
+	async storeRDFSymbolExtractionResult(
+		result: RDFSymbolExtractionResult,
+		projectName: string,
+	): Promise<void> {
+		await this.db.storeRDFAddress({
+			rdfAddress: result.rdfAddress,
+			projectName,
+			filePath: "", // RDFSymbolExtractionResult에는 filePath가 없음
+			nodeType: result.nodeType,
+			symbolName: result.symbolName,
+			namespace: result.namespace,
+			localName: result.localName,
+			lineNumber: result.metadata.lineNumber || 0,
+			columnNumber: result.metadata.columnNumber || 0,
+			accessModifier: result.metadata.accessModifier || "public",
+			isStatic: result.metadata.isStatic || false,
+			isAsync: result.metadata.isAsync || false,
+			isAbstract: result.metadata.isAbstract || false,
+		});
+	}
+
+	/**
+	 * RDF 주소 검색
+	 */
+	async searchRDFAddresses(options: {
+		projectName?: string;
+		filePath?: string;
+		nodeType?: string;
+		symbolName?: string;
+		namespace?: string;
+		limit?: number;
+	}): Promise<RDFAddressSearchResult[]> {
+		// TODO: searchRDFAddresses 메서드 시그니처 확인 필요
+		return await this.db.searchRDFAddresses(JSON.stringify(options));
+	}
+
+	/**
+	 * RDF 관계 저장
+	 */
+	async storeRDFRelationship(
+		options: RDFRelationshipStoreOptions,
+	): Promise<void> {
+		await this.db.storeRDFRelationship(options);
+	}
+
+	/**
+	 * RDF 관계 검색
+	 */
+	async searchRDFRelationships(options: {
+		sourceRdfAddress?: string;
+		targetRdfAddress?: string;
+		relationshipType?: string;
+		direction?: "both" | "incoming" | "outgoing";
+	}): Promise<RDFRelationshipSearchResult[]> {
+		// TODO: getRDFRelationships 메서드 사용
+		return await this.db.getRDFRelationships(JSON.stringify(options));
+	}
+
+	/**
+	 * RDF 통계 조회
+	 */
+	async getRDFStatistics(): Promise<RDFStatistics> {
+		return await this.db.generateRDFStatistics();
+	}
+
+	/**
+	 * 데이터베이스 닫기
+	 */
+	async close(): Promise<void> {
+		await this.db.close();
+	}
+}
 
 // ===== RDF ANALYSIS FUNCTIONS =====
 

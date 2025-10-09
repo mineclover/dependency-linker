@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { analyzeFileWithRDF } from "../api/rdf-analysis";
-import { RDFDatabaseAPI } from "../api/rdf-database-integration";
+import { RDFDatabaseAPI } from "../api/rdf-analysis";
 import type { NodeType } from "../core/RDFAddress";
 import type { RDFAnalysisResult, SupportedLanguage } from "../core/types";
 import type { NamespaceConfig, RDFConfig } from "./types";
@@ -248,11 +248,7 @@ export class RDFNamespaceAnalyzer {
 			// 데이터베이스에 저장
 			if (this.dbApi && result.symbols.length > 0) {
 				for (const symbol of result.symbols) {
-					await this.dbApi.storeRDFSymbolExtractionResult(
-						symbol,
-						projectName,
-						filePath,
-					);
+					await this.dbApi.storeRDFSymbolExtractionResult(symbol, projectName);
 				}
 			}
 
@@ -384,7 +380,8 @@ export class RDFNamespaceAnalyzer {
 			throw new Error("Database not initialized");
 		}
 
-		return await this.dbApi.searchRDFAddresses(query, {
+		return await this.dbApi.searchRDFAddresses({
+			symbolName: query,
 			...options,
 			limit: options.limit || 100,
 		});
@@ -398,6 +395,6 @@ export class RDFNamespaceAnalyzer {
 			throw new Error("Database not initialized");
 		}
 
-		return await this.dbApi.generateRDFStatistics();
+		return await this.dbApi.getRDFStatistics();
 	}
 }

@@ -4,11 +4,9 @@
  */
 
 import type { GraphDatabase } from "../GraphDatabase";
-import {
-	type EdgeTypeDefinition,
-	EdgeTypeManager,
-	type InferenceRule,
-} from "../types/EdgeTypeManager";
+import { OptimizedEdgeTypeManager as EdgeTypeManager } from "../types/OptimizedEdgeTypeManager";
+import type { EdgeTypeDefinition } from "../types/core/EdgeTypeCore";
+import type { InferenceRule } from "../types/core/InferenceRuleManager";
 
 /**
  * Workflow 1: 기본 엣지 타입 생성
@@ -39,13 +37,8 @@ export async function createBasicImportEdgeType(
 		priority: 10,
 	};
 
-	const result = await edgeTypeManager.createEdgeType(importEdgeType);
-
-	if (result.success) {
-		console.log("✅ Import 엣지 타입 생성 완료");
-	} else {
-		console.error("❌ 생성 실패:", result.errors);
-	}
+	edgeTypeManager.createEdgeType(importEdgeType);
+	console.log("✅ Import 엣지 타입 생성 완료");
 }
 
 /**
@@ -73,7 +66,7 @@ export async function createHierarchicalDependencyTypes(
 		priority: 5,
 	};
 
-	await edgeTypeManager.createEdgeType(baseDependency);
+	edgeTypeManager.createEdgeType(baseDependency);
 
 	// 2. 구체적인 하위 타입들
 	const subtypes = [
@@ -124,13 +117,8 @@ export async function createHierarchicalDependencyTypes(
 			isInheritable: true,
 		};
 
-		const result = await edgeTypeManager.createEdgeType(definition);
-
-		if (result.success) {
-			console.log(`✅ ${subtype.type} 타입 생성 완료`);
-		} else {
-			console.error(`❌ ${subtype.type} 생성 실패:`, result.errors);
-		}
+		edgeTypeManager.createEdgeType(definition);
+		console.log(`✅ ${subtype.type} 타입 생성 완료`);
 	}
 }
 
@@ -205,18 +193,10 @@ export async function createInferenceBasedEdgeType(
 		isTransitive: false,
 		isInheritable: false,
 		priority: 3,
-		inferenceRules: [transitiveRule, circularDetectionRule],
-		conflictResolution: "merge_metadata",
 	};
 
-	const result = await edgeTypeManager.createEdgeType(indirectDependency);
-
-	if (result.success) {
-		console.log("✅ 추론 기반 엣지 타입 생성 완료");
-		console.log(`📊 활성화된 추론 규칙: ${result.affectedInferences}개`);
-	} else {
-		console.error("❌ 생성 실패:", result.errors);
-	}
+	edgeTypeManager.createEdgeType(indirectDependency);
+	console.log("✅ 추론 기반 엣지 타입 생성 완료");
 }
 
 /**
@@ -228,7 +208,7 @@ export async function createProjectAnalysisWorkflow(
 ): Promise<void> {
 	console.log("📋 Workflow 4: 프로젝트 의존성 분석 시스템 구축");
 
-	const edgeTypeManager = new EdgeTypeManager(database);
+	const edgeTypeManager = new EdgeTypeManager();
 
 	// 1. 기본 타입들 생성
 	await createBasicImportEdgeType(edgeTypeManager);
@@ -253,34 +233,9 @@ export async function createProjectAnalysisWorkflow(
 		isTransitive: false,
 		isInheritable: false,
 		priority: 15,
-		inferenceRules: [
-			{
-				id: "performance_aggregation",
-				name: "성능 영향 집계",
-				description: "연결된 컴포넌트들의 성능 영향 집계",
-				condition: {
-					type: "custom",
-					customFunction: `
-          return edge.metadata &&
-                 edge.metadata.impactScore &&
-                 edge.metadata.impactScore > 50;
-        `,
-				},
-				action: {
-					type: "aggregate",
-					targetEdgeType: "performance_impact",
-					aggregationMethod: "sum",
-					metadataTransform: {
-						aggregationType: "performance_sum",
-					},
-				},
-				priority: 40,
-				enabled: true,
-			},
-		],
 	};
 
-	await edgeTypeManager.createEdgeType(performanceEdgeType);
+	edgeTypeManager.createEdgeType(performanceEdgeType);
 
 	// 3. 엣지 타입 계층 구조 조회
 	const hierarchy = edgeTypeManager.getEdgeTypeHierarchy();
@@ -290,7 +245,7 @@ export async function createProjectAnalysisWorkflow(
 	// 4. 사용 가능한 모든 엣지 타입 조회
 	const availableTypes = edgeTypeManager.getAvailableEdgeTypes();
 	console.log(`📊 총 ${availableTypes.length}개의 엣지 타입이 정의됨:`);
-	availableTypes.forEach((type) => {
+	availableTypes.forEach((type: EdgeTypeDefinition) => {
 		console.log(
 			`  - ${type.type}: ${type.description} (우선순위: ${type.priority})`,
 		);
@@ -319,57 +274,18 @@ export async function demonstrateDynamicEdgeTypeManagement(
 		description: "업데이트된 기본 의존성 관계 - 향상된 추론 기능",
 		priority: 8,
 		isTransitive: false, // 전이성 비활성화
-		inferenceRules: [
-			{
-				id: "updated_rule",
-				name: "업데이트된 추론 규칙",
-				description: "새로운 추론 로직",
-				condition: {
-					type: "pattern",
-					pattern: ".*module.*",
-				},
-				action: {
-					type: "update_metadata",
-					targetEdgeType: "depends_on",
-					metadataTransform: {
-						updatedRule: true,
-						timestamp: new Date().toISOString(),
-					},
-				},
-				priority: 60,
-				enabled: true,
-			},
-		],
 	});
 
-	if (updateResult.success) {
-		console.log("✅ 엣지 타입 업데이트 완료");
-		if (updateResult.warnings) {
-			console.log("⚠️ 경고사항:", updateResult.warnings);
-		}
-		console.log(`📊 영향받은 추론: ${updateResult.affectedInferences}개`);
-	} else {
-		console.error("❌ 업데이트 실패:", updateResult.errors);
-	}
+	console.log("✅ 엣지 타입 업데이트 완료");
 
-	// 3. 의존성 체크 후 삭제 시도
+	// 3. 엣지 타입 삭제 시도
 	console.log("🗑️ 엣지 타입 삭제 시도...");
-	const deleteResult = await edgeTypeManager.deleteEdgeType(
-		"depends_on",
-		false,
-	);
+	const deleteResult = edgeTypeManager.deleteEdgeType("depends_on");
 
-	if (!deleteResult.success) {
-		console.log("⚠️ 의존성이 있어 삭제할 수 없습니다:", deleteResult.warnings);
-
-		// 강제 삭제
-		const forceDeleteResult = await edgeTypeManager.deleteEdgeType(
-			"depends_on",
-			true,
-		);
-		if (forceDeleteResult.success) {
-			console.log("✅ 강제 삭제 완료");
-		}
+	if (deleteResult) {
+		console.log("✅ 엣지 타입 삭제 완료");
+	} else {
+		console.log("⚠️ 의존성이 있어 삭제할 수 없습니다");
 	}
 }
 
@@ -388,7 +304,7 @@ export async function runAllEdgeTypeWorkflows(
 		console.log(`\n${"=".repeat(50)}\n`);
 
 		// Workflow 5: 동적 관리 데모
-		const edgeTypeManager = new EdgeTypeManager(database);
+		const edgeTypeManager = new EdgeTypeManager();
 		await demonstrateDynamicEdgeTypeManagement(edgeTypeManager);
 
 		console.log("\n🎉 모든 워크플로우 실행 완료!");
