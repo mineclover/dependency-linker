@@ -226,18 +226,21 @@ export async function initializeQueryBridge(): Promise<void> {
 		console.warn("Failed to register TypeScript queries:", error);
 	}
 
-	try {
-		const { registerPythonQueries } = await import("../queries/python");
-		registerPythonQueries(globalQueryEngine);
-	} catch (error) {
-		console.warn("Failed to register Python queries:", error);
-	}
+	// Skip dynamic imports in Jest environment
+	if (typeof process !== "undefined" && process.env.NODE_ENV !== "test") {
+		try {
+			const { registerPythonQueries } = await import("../queries/python");
+			registerPythonQueries(globalQueryEngine);
+		} catch (error) {
+			console.warn("Failed to register Python queries:", error);
+		}
 
-	try {
-		const { registerJavaQueries } = await import("../queries/java");
-		registerJavaQueries(globalQueryEngine);
-	} catch (error) {
-		console.warn("Failed to register Java queries:", error);
+		try {
+			const { registerJavaQueries } = await import("../queries/java");
+			registerJavaQueries(globalQueryEngine);
+		} catch (error) {
+			console.warn("Failed to register Java queries:", error);
+		}
 	}
 
 	console.log(

@@ -194,7 +194,7 @@ export class UserService {
 		it("버전 정보가 정상적으로 작동해야 함", async () => {
 			const { stdout, stderr } = await execAsync(`npm run cli -- --version`);
 
-			expect(stdout).toContain("2.1.0");
+			expect(stdout).toContain("2.3.0");
 		}, 10000);
 	});
 });

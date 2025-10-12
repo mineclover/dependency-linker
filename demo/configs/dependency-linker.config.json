@@ -1,0 +1,109 @@
+{
+	"project": {
+		"name": "demo-project",
+		"version": "1.0.0",
+		"description": "Dependency Linker Demo Project",
+		"root": "./demo"
+	},
+	"analysis": {
+		"enabled": true,
+		"includePatterns": [
+			"**/*.ts",
+			"**/*.tsx",
+			"**/*.js",
+			"**/*.jsx",
+			"**/*.java",
+			"**/*.py",
+			"**/*.go",
+			"**/*.md"
+		],
+		"excludePatterns": [
+			"node_modules/**",
+			"dist/**",
+			"build/**",
+			"coverage/**",
+			"*.test.*",
+			"*.spec.*"
+		],
+		"maxFileSize": 1048576,
+		"maxDepth": 10
+	},
+	"database": {
+		"type": "sqlite",
+		"path": "./demo/dependency-linker.db",
+		"backup": true,
+		"optimize": true
+	},
+	"rdf": {
+		"enabled": true,
+		"baseUri": "https://demo.example.com/",
+		"format": "turtle",
+		"validation": true
+	},
+	"unknownSymbols": {
+		"enabled": true,
+		"inferenceRules": ["exact-name", "type-based", "context-based", "semantic"],
+		"confidenceThreshold": 0.7
+	},
+	"query": {
+		"enabled": true,
+		"cache": true,
+		"timeout": 30000,
+		"maxResults": 1000
+	},
+	"crossNamespace": {
+		"enabled": true,
+		"circularDetection": true,
+		"dependencyGraph": true,
+		"statistics": true
+	},
+	"inference": {
+		"enabled": true,
+		"types": ["hierarchical", "transitive", "inheritable"],
+		"confidenceThreshold": 0.8
+	},
+	"contextDocuments": {
+		"enabled": true,
+		"formats": ["markdown", "html", "json"],
+		"templates": {
+			"file": "file-template.md",
+			"symbol": "symbol-template.md",
+			"project": "project-template.md"
+		}
+	},
+	"performance": {
+		"enabled": true,
+		"caching": {
+			"enabled": true,
+			"maxSize": 100,
+			"ttl": 3600
+		},
+		"batchProcessing": {
+			"enabled": true,
+			"maxConcurrency": 4,
+			"batchSize": 10
+		},
+		"visualization": {
+			"enabled": true,
+			"formats": ["svg", "html", "json", "dot"],
+			"output": "./demo/results/visualizations/"
+		},
+		"monitoring": {
+			"enabled": true,
+			"interval": 5000,
+			"metrics": ["memory", "cpu", "cache"]
+		}
+	},
+	"output": {
+		"directory": "./demo/results/",
+		"formats": ["json", "csv", "html"],
+		"includeMetadata": true,
+		"includeStatistics": true
+	},
+	"logging": {
+		"level": "info",
+		"file": "./demo/logs/dependency-linker.log",
+		"maxSize": 10485760,
+		"maxFiles": 5
+	}
+}

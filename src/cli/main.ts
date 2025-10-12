@@ -4,6 +4,7 @@
  */
 
 import { Command } from "commander";
+import { getVersionString } from "../config/version";
 // Action 모듈 임포트
 import {
 	executeAnalyzeAction,
@@ -40,7 +41,7 @@ const program = new Command();
 program
 	.name("dependency-linker")
 	.description("Dependency analysis tool with RDF addressing")
-	.version("2.1.0");
+	.version(getVersionString());
 
 // ============================================================================
 // 기본 분석 명령어

@@ -3,10 +3,16 @@
  *
  * 추론 엔진 관련 상수 정의
  * CONVENTIONS.md 기준에 따른 네이밍 컨벤션 적용
+ *
+ * @deprecated 이 파일은 src/config/performance.ts로 마이그레이션되었습니다.
+ * 새로운 설정을 사용하려면 getUnifiedPerformanceConfig()를 사용하세요.
  */
 
+// import { getUnifiedPerformanceConfig } from "../../config/performance";
+
 /**
- * 캐시 관련 상수
+ * 캐시 관련 상수 (레거시 호환성)
+ * @deprecated getUnifiedPerformanceConfig().cache를 사용하세요
  */
 export const CACHE_CONSTANTS = {
 	/** 기본 캐시 크기 */

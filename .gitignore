@@ -53,7 +53,8 @@ reports/
 analysis-*.json
 analysis-*.csv
 analysis-*.md
-dependency-linker.config.json
+
+# configuration files (keep deps.config.json for namespace functionality)
 
 # AI tool directories
 .claude/
@@ -98,4 +99,12 @@ scenarios/*.db
 scenarios/.dependency-linker/
 scenarios/output/
 scenarios/.tmp/
+
+# Database files (moved to data/ directory)
 *.db
+data/*.db
+
+# Analysis output files
+output/
+analysis-*.json
+performance-*.json

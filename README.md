@@ -2,7 +2,7 @@
 
 🎯 **High-Performance AST Analysis with Type Safety & Performance Optimization**
 
-[![Version](https://img.shields.io/badge/version-2.1.0-blue.svg)](https://www.npmjs.com/package/@context-action/dependency-linker)
+[![Version](https://img.shields.io/badge/version-2.3.0-blue.svg)](https://www.npmjs.com/package/@context-action/dependency-linker)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-blue.svg)](https://www.typescriptlang.org/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Performance](https://img.shields.io/badge/performance-10K+%20files%2Fsec-green.svg)]()
@@ -10,6 +10,34 @@
 ## 🚀 Overview
 
 A production-ready TypeScript dependency analysis tool with robust parsing, performance optimization, namespace-based configuration, and comprehensive compliance checking. Built for large-scale projects with advanced caching, batch processing, and real-time monitoring.
+
+### 📁 Project Structure
+
+This project follows a well-organized, convention-compliant structure:
+
+```
+dependency-linker/
+├── 📁 src/                    # Core source code (194 files)
+│   ├── api/                    # API layer
+│   ├── cli/                    # CLI interface with declarative config
+│   ├── config/                 # Centralized configuration
+│   ├── core/                   # Core engine components
+│   ├── database/               # Graph database system
+│   ├── parsers/                # Multi-language parsers
+│   └── ...                     # Other modules
+├── 📁 tests/                   # Comprehensive test suite (254 files)
+├── 📁 docs/                    # Structured documentation
+├── 📁 examples/                # Usage examples (29 files)
+├── 📁 scripts/                 # Utility scripts
+└── 📁 tools/                   # Development tools
+```
+
+**🏗️ Architecture Highlights:**
+- **Modular Design**: Clear separation of concerns with 15+ specialized modules
+- **Type Safety**: Full TypeScript strict mode compliance
+- **Declarative Configuration**: Centralized, environment-aware settings
+- **Comprehensive Testing**: 254 test files with high coverage
+- **Extensive Documentation**: Structured docs with user guides and API references
 
 ## 🌟 Key Features
 
@@ -1169,6 +1197,11 @@ tests → source (22 dependencies):
 - **[Development](docs/06-development/README.md)**: 개발 관련
 - **[Specifications](docs/07-specifications/README.md)**: 명세서
 - **[Reference](docs/08-reference/README.md)**: 참조 자료
+
+### 🏗️ Project Structure & Conventions
+- **[Project Structure Analysis](PROJECT-STRUCTURE-ANALYSIS.md)**: Comprehensive structure review and convention compliance
+- **[Conventions Guide](CONVENTIONS.md)**: Development conventions and guidelines
+- **[Module Organization](docs/module-organization.md)**: Architecture and module boundaries
 
 ### 🚀 Quick Start
 - **[Setup Guide](docs/01-getting-started/Setup-Guide.md)**: 설치 및 설정
