@@ -1,10 +1,13 @@
 /**
  * Markdown Parser
  * 마크다운 파일 파싱 및 심볼 추출
+ *
+ * ℹ️ 정규식 기반 파싱 사용:
+ * - tree-sitter-markdown 0.7.1은 tree-sitter 0.25.0과 호환 안 됨
+ * - 2년 이상 업데이트 없는 abandoned 프로젝트
+ * - 정규식 파싱이 안정적이고 성능도 충분함
+ * - 다른 언어 파서(TypeScript, Java, Python)와 달리 마크다운은 정규식으로 처리
  */
-
-import Parser = require("tree-sitter");
-const Markdown = require("tree-sitter-markdown");
 
 import type { SupportedLanguage } from "../../core/types";
 import { BaseParser, type ParseResult, type ParserOptions } from "../base";
@@ -106,118 +109,34 @@ export interface MarkdownLink {
 // ===== MARKDOWN PARSER =====
 
 /**
- * 마크다운 파서
+ * 마크다운 파서 (정규식 기반)
  */
 export class MarkdownParser extends BaseParser {
 	protected language: SupportedLanguage = "markdown";
 	protected fileExtensions: string[] = ["md", "markdown", "mdx"];
-	private parser: Parser;
-	private treeSitterAvailable: boolean | null = null; // 캐싱을 위한 플래그
 
 	constructor() {
 		super();
-		this.parser = new Parser();
-		// Tree-sitter 마크다운 언어 설정
-		this.initializeTreeSitter();
-	}
-
-	/**
-	 * Tree-sitter 초기화
-	 */
-	private initializeTreeSitter(): void {
-		try {
-			this.parser.setLanguage(Markdown);
-			console.log("✅ Tree-sitter markdown language initialized successfully");
-		} catch (error) {
-			// tree-sitter-markdown이 아직 완전히 안정화되지 않았으므로 fallback 사용
-			// 개발 환경에서만 경고 메시지 출력
-			if (process.env.NODE_ENV === "development") {
-				console.warn(
-					`Tree-sitter markdown language not available: ${error}. Using fallback parsing.`,
-				);
-			}
-		}
-	}
-
-	/**
-	 * Tree-sitter 파싱이 사용 가능한지 확인 (캐싱 적용)
-	 */
-	private isTreeSitterAvailable(): boolean {
-		// 이미 확인한 경우 캐시된 결과 반환
-		if (this.treeSitterAvailable !== null) {
-			return this.treeSitterAvailable;
-		}
-
-		try {
-			// 간단한 테스트 파싱으로 확인
-			const testSource = "# Test";
-			const tree = this.parser.parse(testSource);
-			this.treeSitterAvailable =
-				tree?.rootNode && tree.rootNode.type === "document";
-			return this.treeSitterAvailable;
-		} catch {
-			this.treeSitterAvailable = false;
-			return false;
-		}
 	}
 
 	/**
 	 * tree-sitter Parser 인스턴스 반환
+	 * 마크다운은 tree-sitter를 사용하지 않으므로 에러 발생
 	 */
-	getParser(): Parser {
-		return this.parser;
+	getParser(): any {
+		throw new Error(
+			"MarkdownParser does not use tree-sitter. Use regex-based parsing methods instead.",
+		);
 	}
 
 	/**
-	 * 소스 코드 파싱
+	 * 소스 코드 파싱 (정규식 기반)
 	 */
 	async parse(
 		sourceCode: string,
 		options: ParserOptions = {},
 	): Promise<ParseResult> {
-		const startTime = Date.now();
-
-		// Tree-sitter 사용 가능성 확인
-		if (this.isTreeSitterAvailable()) {
-			try {
-				const tree = this.parser.parse(sourceCode);
-				const nodeCount = this.countTreeSitterNodes(tree.rootNode);
-
-				return {
-					tree,
-					context: {
-						language: this.language,
-						filePath: options.filePath || "",
-						sourceCode,
-						tree,
-					},
-					metadata: {
-						language: this.language,
-						filePath: options.filePath,
-						parseTime: Date.now() - startTime,
-						nodeCount,
-					},
-				};
-			} catch (error) {
-				// Tree-sitter 파싱 실패 시 fallback으로 전환
-				if (process.env.NODE_ENV === "development") {
-					console.warn(`Tree-sitter parsing failed: ${error}. Using fallback.`);
-				}
-			}
-		}
-
-		// Tree-sitter 사용 불가능하거나 실패한 경우 fallback 파싱 사용
-		return this.fallbackParse(sourceCode, options);
-	}
-
-	/**
-	 * Fallback 파싱 (Tree-sitter 없이)
-	 */
-	private fallbackParse(
-		sourceCode: string,
-		options: ParserOptions = {},
-	): ParseResult {
-		// 가짜 tree 객체 생성
+		// 가짜 tree 객체 생성 (호환성을 위해)
 		const fakeTree = {
 			rootNode: {
 				type: "document",
@@ -445,244 +364,6 @@ export class MarkdownParser extends BaseParser {
 	 */
 	clearCache(): void {
 		// 마크다운 파서는 캐시를 사용하지 않음
-	}
-
-	/**
-	 * 심볼 추출
-	 */
-	private async extractSymbols(
-		node: any,
-		sourceCode: string,
-		symbols: MarkdownSymbol[],
-		links: MarkdownLink[],
-	): Promise<void> {
-		// AST 노드 순회
-		for (let i = 0; i < node.childCount; i++) {
-			const child = node.child(i);
-
-			if (!child) continue;
-
-			// Heading 추출
-			if (child.type === "atx_heading" || child.type === "setext_heading") {
-				const heading = this.extractHeading(child, sourceCode);
-				if (heading) {
-					symbols.push(heading);
-				}
-			}
-
-			// Link 추출
-			if (child.type === "link") {
-				const link = this.extractLink(child, sourceCode);
-				if (link) {
-					links.push(link);
-					symbols.push({
-						type: "link",
-						name: link.text,
-						url: link.url,
-						filePath: link.targetPath,
-						location: link.location,
-						metadata: {
-							rawText: link.text,
-							attributes: { url: link.url },
-						},
-					});
-				}
-			}
-
-			// Image 추출
-			if (child.type === "image") {
-				const image = this.extractImage(child, sourceCode);
-				if (image) {
-					symbols.push(image);
-				}
-			}
-
-			// Code block 추출
-			if (child.type === "fenced_code_block") {
-				const codeBlock = this.extractCodeBlock(child, sourceCode);
-				if (codeBlock) {
-					symbols.push(codeBlock);
-				}
-			}
-
-			// 재귀적으로 하위 노드 처리
-			await this.extractSymbols(child, sourceCode, symbols, links);
-		}
-	}
-
-	/**
-	 * Heading 추출
-	 */
-	private extractHeading(node: any, sourceCode: string): MarkdownSymbol | null {
-		try {
-			// Heading 레벨 추출
-			let level = 1;
-			if (node.type === "atx_heading") {
-				// ATX heading (# ## ###)
-				const hashNode = node.child(0);
-				if (hashNode && hashNode.type === "atx_h1_marker") {
-					level = 1;
-				} else if (hashNode && hashNode.type === "atx_h2_marker") {
-					level = 2;
-				} else if (hashNode && hashNode.type === "atx_h3_marker") {
-					level = 3;
-				} else if (hashNode && hashNode.type === "atx_h4_marker") {
-					level = 4;
-				} else if (hashNode && hashNode.type === "atx_h5_marker") {
-					level = 5;
-				} else if (hashNode && hashNode.type === "atx_h6_marker") {
-					level = 6;
-				}
-			}
-
-			// Heading 텍스트 추출
-			const textNode = node.descendantsOfType("heading_content")[0];
-			if (!textNode) return null;
-
-			const text = sourceCode
-				.slice(textNode.startIndex, textNode.endIndex)
-				.trim();
-			const anchorId = this.generateAnchorId(text);
-
-			return {
-				type: "heading",
-				name: text,
-				level,
-				anchorId,
-				location: {
-					line: node.startPosition.row + 1,
-					column: node.startPosition.column + 1,
-					endLine: node.endPosition.row + 1,
-					endColumn: node.endPosition.column + 1,
-				},
-				metadata: {
-					rawText: text,
-					attributes: { level: level.toString(), anchorId },
-				},
-			};
-		} catch (_error) {
-			return null;
-		}
-	}
-
-	/**
-	 * Link 추출
-	 */
-	private extractLink(node: any, sourceCode: string): MarkdownLink | null {
-		try {
-			// Link 텍스트 추출
-			const textNode = node.descendantsOfType("link_text")[0];
-			if (!textNode) return null;
-
-			const text = sourceCode
-				.slice(textNode.startIndex, textNode.endIndex)
-				.trim();
-
-			// Link URL 추출
-			const urlNode = node.descendantsOfType("destination")[0];
-			if (!urlNode) return null;
-
-			const url = sourceCode.slice(urlNode.startIndex, urlNode.endIndex).trim();
-
-			// 링크 타입 결정
-			const linkType = this.determineLinkType(url);
-			const targetPath =
-				linkType === "internal" ? this.extractInternalPath(url) : undefined;
-			const anchorId =
-				linkType === "anchor" ? this.extractAnchorId(url) : undefined;
-
-			return {
-				text,
-				url,
-				type: linkType,
-				targetPath,
-				anchorId,
-				location: {
-					line: node.startPosition.row + 1,
-					column: node.startPosition.column + 1,
-				},
-			};
-		} catch (_error) {
-			return null;
-		}
-	}
-
-	/**
-	 * Image 추출
-	 */
-	private extractImage(node: any, sourceCode: string): MarkdownSymbol | null {
-		try {
-			// Image alt text 추출
-			const altNode = node.descendantsOfType("link_text")[0];
-			if (!altNode) return null;
-
-			const altText = sourceCode
-				.slice(altNode.startIndex, altNode.endIndex)
-				.trim();
-
-			// Image URL 추출
-			const urlNode = node.descendantsOfType("destination")[0];
-			if (!urlNode) return null;
-
-			const url = sourceCode.slice(urlNode.startIndex, urlNode.endIndex).trim();
-
-			return {
-				type: "image",
-				name: altText,
-				url,
-				location: {
-					line: node.startPosition.row + 1,
-					column: node.startPosition.column + 1,
-					endLine: node.endPosition.row + 1,
-					endColumn: node.endPosition.column + 1,
-				},
-				metadata: {
-					rawText: altText,
-					attributes: { url, alt: altText },
-				},
-			};
-		} catch (_error) {
-			return null;
-		}
-	}
-
-	/**
-	 * Code block 추출
-	 */
-	private extractCodeBlock(
-		node: any,
-		sourceCode: string,
-	): MarkdownSymbol | null {
-		try {
-			// Language 추출
-			const infoNode = node.descendantsOfType("info_string")[0];
-			const language = infoNode
-				? sourceCode.slice(infoNode.startIndex, infoNode.endIndex).trim()
-				: "text";
-
-			// Code content 추출
-			const codeNode = node.descendantsOfType("code_fence_content")[0];
-			if (!codeNode) return null;
-
-			const code = sourceCode.slice(codeNode.startIndex, codeNode.endIndex);
-
-			return {
-				type: "code_block",
-				name: `${language} code block`,
-				location: {
-					line: node.startPosition.row + 1,
-					column: node.startPosition.column + 1,
-					endLine: node.endPosition.row + 1,
-					endColumn: node.endPosition.column + 1,
-				},
-				metadata: {
-					rawText: code,
-					attributes: { language, length: code.length.toString() },
-				},
-			};
-		} catch (_error) {
-			return null;
-		}
 	}
 
 	/**
