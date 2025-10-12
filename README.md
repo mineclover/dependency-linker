@@ -91,6 +91,40 @@ dependency-linker/
 - **🔄 End-to-End Pipeline**: From source code to structured results in one call
 - **🧩 Modular Design**: Use individual components or complete analysis pipeline
 
+### 📚 Fractal Document Structure
+- **🔗 Self-Describing Documentation**: Hierarchical markdown format with explicit relationship tracking
+- **🏷️ Relationship Types**: Parent, Dependencies, Children, Siblings (Before/After/Related), References, Origin, Implements
+- **📋 Rich Metadata**: Document type, relationship strength (!required/!recommended/!optional), external domains (@external:api)
+- **✅ Validation Rules**: Parent cardinality checks, circular dependency detection, link validation
+- **🔍 Parser & Analyzer**: Regex-based heading tag extraction with automatic relationship analysis
+- **📖 Meta-Documentation**: Complete specification at [docs/07-specifications/fractal-document-structure.md](docs/07-specifications/fractal-document-structure.md)
+- **💡 Use Cases**: Documentation organization, dependency rules management, learning path definition, knowledge base structuring
+
+**Example Fractal Document:**
+```markdown
+---
+id: project/feature-spec
+type: specification
+status: active
+---
+
+# Feature Specification
+
+## Parent #Parent
+* [Project Documentation](../index.md)
+  * @catalog
+
+## Dependencies #Dependencies
+* [Core Concepts](./concepts.md)
+  * @guide
+  * #requires
+  * !required
+
+## Children #Children
+* [Implementation Guide](./implementation.md)
+  * @guide
+```
+
 ## 🎯 Quick Start
 
 ### 📦 Installation

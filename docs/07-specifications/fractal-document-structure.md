@@ -18,6 +18,34 @@ version: 1.0.0
 - **순서 보장**: 문서 읽기 순서(Before/After)를 명시
 - **메타데이터 지원**: 타입, 관계 강도, 설명 등의 메타정보
 
+### 📍 Entry Points (진입점)
+
+프랙탈 문서 구조를 시작하는 방법:
+
+**1. 프로젝트 메인 문서에서:**
+- **README.md**: [📚 Fractal Document Structure](../../README.md#-fractal-document-structure) 섹션 참조
+  - 간단한 소개와 예제 코드
+  - 주요 기능과 사용 사례
+
+**2. 개발자 컨텍스트에서:**
+- **CLAUDE.md**: [Phase 10: Fractal Document Structure](../../CLAUDE.md#phase-10-fractal-document-structure-2025-10-12) 참조
+  - 구현 세부사항과 설계 결정
+  - 파서 구조와 검증 로직
+  - 프로덕션 상태 및 테스트 결과
+
+**3. 직접 실행 및 테스트:**
+```bash
+# 프랙탈 문서 분석 테스트
+npx ts-node scripts/test-fractal-doc.ts
+
+# 헤딩 태그 디버깅
+npx ts-node scripts/debug-fractal-parse.ts
+```
+
+**4. 이 문서 자체가 프랙탈 포맷으로 작성됨:**
+- 본 명세서는 프랙탈 문서 구조를 사용하여 작성됨 (meta-documentation)
+- 아래 [Parent](#parent-parent), [Dependencies](#dependencies-dependencies), [Children](#children-children) 섹션에서 실제 관계 구조 확인 가능
+
 ## Structure
 
 ### Frontmatter

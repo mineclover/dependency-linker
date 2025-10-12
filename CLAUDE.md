@@ -314,6 +314,30 @@ Namespace Module (file organization)
 - **Acceptance Criteria**: Full suite failures acceptable when individual tests demonstrate complete functionality
 - **Production Status**: ✅ Testing strategy documented, individual execution validated
 
+### Phase 10: Fractal Document Structure (2025-10-12)
+- **Self-Describing Documentation**: Hierarchical markdown format with explicit relationship tracking
+- **Core Features**:
+  - Heading tags for relationship types: `#Parent`, `#Dependencies`, `#Children`, `#Siblings.Before/After/Related`, `#References`, `#Origin`, `#Implements`
+  - Relationship metadata: `@type`, `#relation`, `!strength` (required/recommended/optional), `@external:domain`
+  - Frontmatter support: id, type, status, version
+  - Validation rules: Parent cardinality, circular dependency detection, link validation
+- **Parser Implementation**:
+  - FractalHeadingTagParser: Regex-based heading tag extraction with code fence detection
+  - FractalDocumentAnalyzer: Relationship parsing and validation engine
+  - Section extraction: Content isolation and metadata aggregation
+- **Code Fence Handling**: Fixed parser to skip headings inside ` ``` ` blocks, preventing example code from being parsed as actual relationships
+- **Meta-Documentation**: Specification itself written in fractal format at `docs/07-specifications/fractal-document-structure.md`
+- **Entry Points**:
+  - **Primary**: `/docs/07-specifications/fractal-document-structure.md` - Complete specification and usage guide
+  - **Quick Start**: See "Fractal Document Structure" section in README.md
+  - **CLI**: `npx ts-node scripts/test-fractal-doc.ts` - Test fractal document analysis
+- **Use Cases**:
+  - Documentation organization: Hierarchical document trees with explicit parent-child relationships
+  - Dependency rules management: Track which documents depend on others with strength indicators
+  - Learning path definition: Define reading order with Siblings.Before/After
+  - Knowledge base structuring: Self-describing documentation that tools can understand
+- **Production Status**: ✅ Parser production-ready, meta-documentation complete
+
 ## System Capabilities
 - **Multi-Language Support**: TypeScript, TSX, JavaScript, JSX, Java, Python, Go, Markdown
 - **Graph Database**: SQLite-based code relationship storage with circular dependency detection
@@ -326,6 +350,7 @@ Namespace Module (file organization)
   - Scenario composition via extends (type inheritance) and requires (execution order)
   - Global registry with auto-initialization and type consistency validation
   - BaseScenarioAnalyzer with beforeAnalyze/analyze/afterAnalyze hooks
+- **Fractal Document Structure**: Self-describing hierarchical documentation with explicit relationship tracking and metadata support
 - **Custom Queries**: User-defined key mapping with type-safe execution
 - **Performance Tracking**: Built-in metrics and benchmarking
 - **Parser Cache Management**: Systematic parser lifecycle and cache control for test isolation
