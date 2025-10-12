@@ -72,8 +72,30 @@ export class FractalHeadingTagParser {
 		const headings: HeadingTag[] = [];
 		const lines = markdown.split("\n");
 
+		// Track code fence state to skip headings inside code blocks
+		let inCodeBlock = false;
+		let codeFenceMarker = '';
+
 		for (let i = 0; i < lines.length; i++) {
 			const line = lines[i];
+
+			// Check for code fence (``` or ````)
+			const fenceMatch = /^(`{3,4})/.exec(line);
+			if (fenceMatch) {
+				if (!inCodeBlock) {
+					// Entering code block
+					inCodeBlock = true;
+					codeFenceMarker = fenceMatch[1];
+				} else if (fenceMatch[1] === codeFenceMarker) {
+					// Exiting code block (fence must match opening fence)
+					inCodeBlock = false;
+					codeFenceMarker = '';
+				}
+				continue;
+			}
+
+			// Skip headings inside code blocks
+			if (inCodeBlock) continue;
 
 			// ATX 헤딩 (# ## ###)
 			const atxMatch = /^(#{1,6})\s+(.+)$/.exec(line);
