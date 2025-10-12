@@ -290,8 +290,9 @@ export class UnknownSymbolManager {
 			// RDF 주소가 이미 존재하는지 확인
 			const existing = await this.rdfAPI.searchRDFAddresses({
 				symbolName: rdfAddress,
+				limit: 1,
 			});
-			if (existing) {
+			if (existing && existing.length > 0) {
 				return; // 이미 존재하면 종료
 			}
 
@@ -350,6 +351,7 @@ export class UnknownSymbolManager {
 		try {
 			const results = await this.rdfAPI.searchRDFAddresses({
 				symbolName: query,
+				limit: 100,
 			});
 			return results.map((result) => this.convertToUnknownSymbol(result));
 		} catch (error) {

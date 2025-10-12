@@ -1,4 +1,14 @@
+---
+id: "docs/user-guides/quick-start"
+type: "guide"
+status: "active"
+---
+
 # 빠른 시작 가이드
+
+# Parent
+
+[User Guides](./README.md) - User Guides documentation section
 
 ## 개요
 
@@ -403,3 +413,7 @@ const user = new User();
 ---
 
 이 빠른 시작 가이드를 따라 5분 안에 dependency-linker 시스템을 시작할 수 있습니다. 추가 질문이 있으시면 프로젝트 이슈를 통해 문의해 주세요.
+
+## #Dependencies
+* [Setup Guide](../01-getting-started/Setup-Guide.md)
+* [User Guide Complete](./USER-GUIDE-COMPLETE.md)

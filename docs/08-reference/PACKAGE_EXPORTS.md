@@ -1,4 +1,14 @@
+---
+id: "docs/reference/package-exports"
+type: "reference"
+status: "active"
+---
+
 # Package Exports Configuration (v3.0.0)
+
+# Parent
+
+[Reference](./README.md) - Reference documentation section
 
 ## Current Package Structure
 
@@ -379,3 +389,8 @@ const mapper = new CustomKeyMapper(predefinedCustomMappings.typeScriptAnalysis);
 ```
 
 This modular Query-Centric structure allows for precise control over bundle size and loading performance while maintaining complete type safety and multi-language support.
+
+# Dependencies
+
+- [API Reference](../03-api-reference/README.md) - API reference documentation
+- [Module Organization](../06-development/module-organization.md) - Code organization and module structure

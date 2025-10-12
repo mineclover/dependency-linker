@@ -1,6 +1,16 @@
+---
+id: "docs/reference"
+type: "reference"
+status: "active"
+---
+
 # Reference
 
 참조 자료 및 용어집입니다.
+
+# Parent
+
+[Documentation Hub](../README.md) - Central entry point for all documentation
 
 ## 📚 문서 목록
 
@@ -62,3 +72,11 @@
 - **[Specifications](../07-specifications/README.md)** - 명세서
 - **[Core Specification](../07-specifications/CORE-SPECIFICATION.md)** - 핵심 명세
 - **[Query Specification](../07-specifications/QUERY-SPECIFICATION.md)** - 쿼리 명세
+
+## #Children
+* [Glossary](./GLOSSARY.md)
+* [Package Exports](./PACKAGE_EXPORTS.md)
+
+## #Dependencies
+* [Core Systems](../04-core-systems/README.md)
+* [Specifications](../07-specifications/README.md)

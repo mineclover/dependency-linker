@@ -1,3 +1,9 @@
+---
+id: "docs/hub"
+type: "document"
+status: "active"
+---
+
 # Documentation Hub
 
 Advanced TypeScript Dependency Analysis Tool의 완전한 문서 인덱스입니다.
@@ -50,6 +56,14 @@ Advanced TypeScript Dependency Analysis Tool의 완전한 문서 인덱스입니
 - [Glossary](./08-reference/GLOSSARY.md) - 용어집 및 정의
 - [Package Exports](./08-reference/PACKAGE_EXPORTS.md) - 패키지 익스포트 처리
 
+### 🧪 [test-fractal-docs](./test-fractal-docs/)
+**테스트 문서 (Fractal Structure Example)**
+- [Testing Guide](./test-fractal-docs/testing-guide.md) - 테스트 가이드 및 모범 사례
+
+### 📘 [guides](./guides/)
+**프로젝트 가이드**
+- [Document Expansion Guide](./guides/document-expansion-guide.md) - 프랙탈 문서 확장 방법론
+
 ## 🚀 빠른 시작
 
 ### 새로운 사용자
@@ -89,8 +103,8 @@ Advanced TypeScript Dependency Analysis Tool의 완전한 문서 인덱스입니
 
 ## 📊 문서 통계
 
-- **총 문서 수**: 31개
-- **카테고리**: 8개
+- **총 문서 수**: 35개
+- **카테고리**: 10개
 - **시작하기**: 1개 문서
 - **사용자 가이드**: 2개 문서
 - **API 문서**: 3개 문서
@@ -99,9 +113,23 @@ Advanced TypeScript Dependency Analysis Tool의 완전한 문서 인덱스입니
 - **개발 관련**: 6개 문서
 - **명세서**: 2개 문서
 - **참조 자료**: 2개 문서
+- **테스트 문서**: 1개 문서
+- **프로젝트 가이드**: 1개 문서
 
 ## 🔗 외부 링크
 
 - **[Main README](../README.md)** - 프로젝트 개요
 - **[Usage Guide](../USAGE.md)** - 빠른 사용법
 - **[Architecture](../ARCHITECTURE.md)** - 시스템 아키텍처
+
+## #Children
+* [Getting Started](./01-getting-started/README.md)
+* [User Guides](./02-user-guides/README.md)
+* [API Reference](./03-api-reference/README.md)
+* [Core Systems](./04-core-systems/README.md)
+* [Advanced Features](./05-advanced-features/README.md)
+* [Development Guide](./06-development/README.md)
+* [Specifications](./07-specifications/README.md)
+* [Reference](./08-reference/README.md)
+* [Testing Guide](./test-fractal-docs/testing-guide.md)
+* [Project Guides](./guides/README.md)

@@ -1,4 +1,14 @@
+---
+id: "docs/user-guides/comprehensive-features"
+type: "guide"
+status: "active"
+---
+
 # Dependency Linker - 종합 기능 가이드
+
+# Parent
+
+[User Guides](./README.md) - User Guides documentation section
 
 **Purpose**: Dependency Linker의 모든 기능, 인터페이스, 설정법, 사용법을 종합적으로 설명하는 완전한 가이드
 
@@ -1102,3 +1112,8 @@ Dependency Linker는 현대적인 코드베이스 분석을 위한 완전한 솔
 **Version**: 2.1.0
 **Maintainer**: Development Team
 **Status**: ✅ Complete
+
+## #Dependencies
+* [Core Systems](../04-core-systems/README.md)
+* [API Reference](../03-api-reference/README.md)
+* [Advanced Features](../05-advanced-features/README.md)

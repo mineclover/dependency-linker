@@ -27,6 +27,11 @@ import {
 } from "./handlers/markdown-handler";
 import { NamespaceHandler } from "./handlers/namespace-handler";
 import {
+	runFractalBatchValidation,
+	runFractalGraph,
+	runFractalValidation,
+} from "./handlers/fractal-handler";
+import {
 	runTypeScriptAnalysis,
 	runTypeScriptPerformanceBenchmark,
 	runTypeScriptProjectAnalysis,
@@ -432,6 +437,47 @@ program
 			}
 		} catch (error) {
 			console.error("❌ Benchmark operation failed:", error);
+			process.exit(1);
+		}
+	});
+
+// ============================================================================
+// Fractal 문서 분석 명령어
+// ============================================================================
+
+program
+	.command("fractal")
+	.description("Fractal document analysis")
+	.option("--validate <file>", "Validate fractal document")
+	.option("--graph <file>", "Show document relationships graph")
+	.option("--batch <directory>", "Batch validate all documents in directory")
+	.option("--format <format>", "Output format (text|json)", "text")
+	.option("--local", "Show only local relationships (3-hop)")
+	.option("--recursive", "Scan directory recursively")
+	.option("-v, --verbose", "Verbose output")
+	.action(async (options) => {
+		try {
+			if (options.validate) {
+				await runFractalValidation(options.validate, {
+					verbose: options.verbose,
+				});
+			} else if (options.graph) {
+				await runFractalGraph(options.graph, {
+					format: options.format,
+					local: options.local,
+				});
+			} else if (options.batch) {
+				await runFractalBatchValidation(options.batch, {
+					recursive: options.recursive,
+				});
+			} else {
+				console.log(
+					"❌ Please specify operation (--validate, --graph, --batch)",
+				);
+				process.exit(1);
+			}
+		} catch (error) {
+			console.error("❌ Fractal operation failed:", error);
 			process.exit(1);
 		}
 	});

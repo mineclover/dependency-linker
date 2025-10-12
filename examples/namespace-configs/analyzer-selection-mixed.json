@@ -1,0 +1,86 @@
+{
+	"namespaces": {
+		"source-code": {
+			"filePatterns": ["src/**/*.ts", "src/**/*.tsx"],
+			"excludePatterns": ["**/*.test.ts", "**/*.test.tsx", "**/node_modules/**"],
+			"description": "Source code - no markdown analysis",
+			"semanticTags": ["source", "production"],
+			"scenarios": ["basic-structure", "file-dependency", "symbol-dependency"],
+			"scenarioConfig": {
+				"symbol-dependency": {
+					"trackCalls": true,
+					"trackInstantiations": true,
+					"trackTypeReferences": true
+				}
+			}
+		},
+		"fractal-design-docs": {
+			"filePatterns": ["design/**/*.md"],
+			"excludePatterns": ["**/node_modules/**"],
+			"description": "Design documents in strict fractal format",
+			"semanticTags": ["design", "architecture", "fractal"],
+			"scenarios": ["markdown-linking"],
+			"analyzer": {
+				"markdownAnalyzer": "fractal"
+			},
+			"scenarioConfig": {
+				"markdown-linking": {
+					"extractHashtags": true,
+					"extractHeadingSymbols": true
+				}
+			}
+		},
+		"mixed-documentation": {
+			"filePatterns": ["docs/**/*.md"],
+			"excludePatterns": ["**/node_modules/**", "**/CHANGELOG.md"],
+			"description": "General documentation - auto-detect fractal format",
+			"semanticTags": ["documentation", "mixed"],
+			"scenarios": ["markdown-linking"],
+			"analyzer": {
+				"autoDetectFractal": true
+			},
+			"scenarioConfig": {
+				"markdown-linking": {
+					"extractHashtags": true,
+					"extractHeadingSymbols": true
+				}
+			}
+		},
+		"standard-guides": {
+			"filePatterns": ["guides/**/*.md"],
+			"excludePatterns": ["**/node_modules/**"],
+			"description": "User guides in standard markdown format",
+			"semanticTags": ["guides", "user-documentation"],
+			"scenarios": ["markdown-linking"],
+			"scenarioConfig": {
+				"markdown-linking": {
+					"extractHashtags": false,
+					"extractHeadingSymbols": true
+				}
+			}
+		},
+		"api-reference": {
+			"filePatterns": ["api-docs/**/*.md"],
+			"excludePatterns": ["**/node_modules/**"],
+			"description": "API reference documentation with fractal structure",
+			"semanticTags": ["api", "reference", "fractal"],
+			"scenarios": ["markdown-linking"],
+			"analyzer": {
+				"markdownAnalyzer": "fractal"
+			},
+			"scenarioConfig": {
+				"markdown-linking": {
+					"extractHashtags": true,
+					"extractHeadingSymbols": true
+				}
+			}
+		},
+		"tests": {
+			"filePatterns": ["**/*.test.ts", "**/tests/**/*.ts"],
+			"excludePatterns": ["**/node_modules/**"],
+			"description": "Test files across the project",
+			"semanticTags": ["test", "quality-assurance"],
+			"scenarios": ["basic-structure", "file-dependency"]
+		}
+	}
+}

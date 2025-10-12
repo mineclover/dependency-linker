@@ -1,4 +1,14 @@
+---
+id: "docs/reference/glossary"
+type: "reference"
+status: "active"
+---
+
 # Glossary - 용어집
+
+# Parent
+
+[Reference](./README.md) - Reference documentation section
 
 **Project**: Dependency Linker
 **Date**: 2025-10-02
@@ -363,3 +373,8 @@ function isExternalPackage(importPath: string): boolean {
 ---
 
 *Last Updated: 2025-10-04*
+
+# Dependencies
+
+- [Core Systems](../04-core-systems/README.md) - Core system architecture and implementation
+- [Specifications](../07-specifications/README.md) - Technical specifications for system design

@@ -1,13 +1,21 @@
+---
+id: "docs/specifications"
+type: "specification"
+status: "active"
+---
+
 # Specifications
 
 시스템 명세서 및 기술 문서들입니다.
+
+# Parent
+
+[Documentation Hub](../README.md) - Central entry point for all documentation
 
 ## 📚 문서 목록
 
 - **[Core Specification](./CORE-SPECIFICATION.md)** - 핵심 시스템 명세
 - **[Query Specification](./QUERY-SPECIFICATION.md)** - 쿼리 시스템 명세
-- **[CORE-SPECIFICATION.md](./CORE-SPECIFICATION.md)** - 핵심 명세 (중복)
-- **[QUERY-SPECIFICATION.md](./QUERY-SPECIFICATION.md)** - 쿼리 명세 (중복)
 
 ## 📋 명세서 내용
 
@@ -63,3 +71,11 @@
 ### 참조 자료
 - **[Glossary](../08-reference/GLOSSARY.md)** - 용어집
 - **[Package Exports](../08-reference/PACKAGE_EXPORTS.md)** - 패키지 익스포트
+
+## #Children
+* [Core Specification](./CORE-SPECIFICATION.md)
+* [Query Specification](./QUERY-SPECIFICATION.md)
+
+## #Dependencies
+* [Core Systems](../04-core-systems/README.md)
+* [Type System](../04-core-systems/type-system.md)

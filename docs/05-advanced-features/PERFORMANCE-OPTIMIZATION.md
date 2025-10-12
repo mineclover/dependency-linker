@@ -1,4 +1,14 @@
+---
+id: "docs/advanced-features/performance"
+type: "guide"
+status: "active"
+---
+
 # Performance Optimization Guide
+
+# Parent
+
+[Advanced Features](./README.md) - Advanced Features documentation section
 
 Dependency Linker의 성능 최적화 기능과 사용법에 대한 종합 가이드입니다.
 
@@ -497,3 +507,7 @@ Dependency Linker v3.0의 성능 최적화 기능을 통해:
 - **확장 가능한 아키텍처** (대용량 프로젝트 지원)
 
 이러한 최적화를 통해 대규모 프로젝트에서도 효율적인 의존성 분석이 가능합니다.
+
+## #Dependencies
+* [Core Systems](../04-core-systems/README.md)
+* [API Reference](../03-api-reference/README.md)

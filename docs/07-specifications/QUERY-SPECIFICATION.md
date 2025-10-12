@@ -1,4 +1,14 @@
+---
+id: "docs/specifications/query"
+type: "specification"
+status: "active"
+---
+
 # Query Specification
+
+# Parent
+
+[Specifications](./README.md) - Specifications documentation section
 
 ## 개요
 Dependency Linker의 쿼리 시스템 정의: Tree-sitter 기반 AST 쿼리, 구현 스펙, 선택 가능한 쿼리 구성
@@ -512,3 +522,8 @@ export const QUERY_CATEGORY_MAPPING: Record<QueryCategory, string[]> = {
 - [Core Specification](./CORE-SPECIFICATION.md): 핵심 스펙
 - [API Reference](./API-REFERENCE-COMPLETE.md): API 문서
 - [User Guide](./USER-GUIDE-COMPLETE.md): 사용자 가이드
+
+# Dependencies
+
+- [Query System](../04-core-systems/QUERY-SYSTEM-GUIDE.md) - Query system implementation guide and architecture
+- [Core Specification](./CORE-SPECIFICATION.md) - Core system specifications and RDF addressing

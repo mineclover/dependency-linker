@@ -1,4 +1,14 @@
+---
+id: "docs/user-guides/user-guide-complete"
+type: "guide"
+status: "active"
+---
+
 # Dependency Linker - 완전한 사용법 가이드
+
+# Parent
+
+[User Guides](./README.md) - User Guides documentation section
 
 **Purpose**: Dependency Linker를 처음 사용하는 사용자를 위한 단계별 사용법 가이드
 
@@ -964,3 +974,8 @@ Dependency Linker는 다양한 프로그래밍 언어와 프로젝트 구조를 
 **Version**: 2.1.0
 **Maintainer**: Development Team
 **Status**: ✅ Complete
+
+## #Dependencies
+* [Setup Guide](../01-getting-started/Setup-Guide.md)
+* [Core Systems](../04-core-systems/README.md)
+* [API Reference](../03-api-reference/README.md)

@@ -1,4 +1,14 @@
+---
+id: "docs/core-systems/pipeline"
+type: "guide"
+status: "active"
+---
+
 # Pipeline Overview
+
+# Parent
+
+[Core Systems](./README.md) - Core Systems documentation section
 
 전체 데이터 처리 파이프라인: 추출 → 저장 → 분석 → 추론
 
@@ -721,3 +731,7 @@ const fileContents = await db.queryInheritableRelationships(
 ---
 
 *Last Updated: 2025-10-04*
+
+## #Dependencies
+* [Query System](./QUERY-SYSTEM-GUIDE.md)
+* [Type System](./type-system.md)

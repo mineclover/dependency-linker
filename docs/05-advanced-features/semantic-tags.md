@@ -1,4 +1,14 @@
+---
+id: "docs/advanced-features/semantic-tags"
+type: "guide"
+status: "active"
+---
+
 # Semantic Tags System
+
+# Parent
+
+[Advanced Features](./README.md) - Advanced Features documentation section
 
 추론 엔진을 위한 동적 노드 메타데이터 시스템
 
@@ -529,3 +539,7 @@ const rules = [
 ---
 
 *Last Updated: 2025-10-03*
+
+## #Dependencies
+* [Type System](../04-core-systems/type-system.md)
+* [Core Systems](../04-core-systems/README.md)

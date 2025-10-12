@@ -316,24 +316,20 @@ export class GraphDatabase {
 
 		return new Promise((resolve, reject) => {
 			const sql = `
-        INSERT INTO rdf_relationships (source_rdf_address, target_rdf_address, relationship_type, metadata)
+        INSERT OR REPLACE INTO rdf_relationships (source_rdf_address, target_rdf_address, relationship_type, metadata)
         VALUES (?, ?, ?, ?)
-        ON CONFLICT(source_rdf_address, target_rdf_address, relationship_type) DO UPDATE SET
-          metadata = excluded.metadata,
-          created_at = CURRENT_TIMESTAMP
-        RETURNING id
       `;
 
-			this.db?.get(
+			this.db?.run(
 				sql,
 				[sourceRdfAddress, targetRdfAddress, relationshipType, metadataJson],
-				(err: Error | null, row: any) => {
+				function (err: Error | null) {
 					if (err) {
 						reject(
 							new Error(`Failed to upsert RDF relationship: ${err.message}`),
 						);
 					} else {
-						resolve(row.id);
+						resolve(this.lastID);
 					}
 				},
 			);

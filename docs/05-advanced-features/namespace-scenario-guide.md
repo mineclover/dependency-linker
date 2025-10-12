@@ -1,4 +1,14 @@
+---
+id: "docs/advanced-features/namespace-scenario"
+type: "guide"
+status: "active"
+---
+
 # Namespace-Scenario Integration Guide
+
+# Parent
+
+[Advanced Features](./README.md) - Advanced Features documentation section
 
 **Complete guide to using namespaces with scenario-based analysis for horizontal scalability.**
 
@@ -803,3 +813,7 @@ node dist/cli/namespace-analyzer.js scenarios <namespace>
 **Last Updated**: 2025-10-04
 **Version**: 1.0
 **Status**: ✅ Complete
+
+## #Dependencies
+* [Core Systems](../04-core-systems/README.md)
+* [User Guides](../02-user-guides/README.md)

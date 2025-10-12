@@ -1,0 +1,54 @@
+{
+	"namespaces": {
+		"docs-fractal-complete": {
+			"filePatterns": [
+				"docs/README.md",
+				"docs/01-getting-started/README.md",
+				"docs/01-getting-started/Setup-Guide.md",
+				"docs/02-user-guides/README.md",
+				"docs/02-user-guides/QUICK-START-GUIDE.md",
+				"docs/02-user-guides/USER-GUIDE-COMPLETE.md",
+				"docs/02-user-guides/COMPREHENSIVE-FEATURE-GUIDE.md",
+				"docs/02-user-guides/SYMBOL-DEPENDENCY-ANALYSIS-GUIDE.md",
+				"docs/02-user-guides/CLI-COMMAND-REFERENCE.md",
+				"docs/03-api-reference/README.md",
+				"docs/03-api-reference/API.md",
+				"docs/03-api-reference/single-file-analysis-api.md",
+				"docs/03-api-reference/NODE-LISTING-API.md",
+				"docs/04-core-systems/README.md",
+				"docs/04-core-systems/QUERY-SYSTEM-GUIDE.md",
+				"docs/04-core-systems/pipeline-overview.md",
+				"docs/04-core-systems/type-system.md",
+				"docs/04-core-systems/rdf-addressing.md",
+				"docs/05-advanced-features/README.md",
+				"docs/05-advanced-features/PERFORMANCE-OPTIMIZATION.md",
+				"docs/05-advanced-features/namespace-scenario-guide.md",
+				"docs/05-advanced-features/semantic-tags.md",
+				"docs/06-development/README.md",
+				"docs/06-development/CONVENTIONS.md",
+				"docs/06-development/testing-strategy.md",
+				"docs/06-development/module-organization.md",
+				"docs/07-specifications/README.md",
+				"docs/07-specifications/CORE-SPECIFICATION.md",
+				"docs/07-specifications/QUERY-SPECIFICATION.md",
+				"docs/08-reference/README.md",
+				"docs/08-reference/GLOSSARY.md",
+				"docs/08-reference/PACKAGE_EXPORTS.md"
+			],
+			"excludePatterns": ["**/node_modules/**", "**/demos/**"],
+			"description": "Complete fractal-structured documentation hierarchy",
+			"semanticTags": ["documentation", "fractal", "guide", "complete"],
+			"scenarios": ["markdown-linking"],
+			"analyzer": {
+				"markdownAnalyzer": "fractal"
+			},
+			"projectName": "dependency-linker",
+			"scenarioConfig": {
+				"markdown-linking": {
+					"extractHashtags": true,
+					"extractHeadingSymbols": true
+				}
+			}
+		}
+	}
+}

@@ -1,6 +1,16 @@
+---
+id: "docs/api-reference"
+type: "reference"
+status: "active"
+---
+
 # API Reference
 
 API 문서 및 인터페이스 참조입니다.
+
+# Parent
+
+[Documentation Hub](../README.md) - Central entry point for all documentation
 
 ## 📚 문서 목록
 
@@ -48,3 +58,12 @@ API 문서 및 인터페이스 참조입니다.
 - **[Core Specification](../07-specifications/CORE-SPECIFICATION.md)** - 핵심 명세
 - **[Query Specification](../07-specifications/QUERY-SPECIFICATION.md)** - 쿼리 명세
 - **[Glossary](../08-reference/GLOSSARY.md)** - 용어집
+
+## #Children
+* [API Documentation](./API.md)
+* [Single File Analysis API](./single-file-analysis-api.md)
+* [Node Listing API](./NODE-LISTING-API.md)
+
+## #Dependencies
+* [Core Systems](../04-core-systems/README.md)
+* [Query System Guide](../04-core-systems/QUERY-SYSTEM-GUIDE.md)

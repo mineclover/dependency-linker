@@ -1,4 +1,14 @@
+---
+id: "docs/api-reference/single-file-analysis"
+type: "reference"
+status: "active"
+---
+
 # Single File Analysis API
+
+# Parent
+
+[API Reference](./README.md) - API Reference documentation section
 
 **Purpose**: Analyze individual source files and store results in graph database with absolute file paths.
 
@@ -671,3 +681,7 @@ if (existsSync(filePath)) {
 **Last Updated**: 2025-09-30
 **Version**: 1.0
 **Maintainer**: Integration Module Team
+
+## #Dependencies
+* [API Documentation](./API.md)
+* [Core Systems](../04-core-systems/README.md)

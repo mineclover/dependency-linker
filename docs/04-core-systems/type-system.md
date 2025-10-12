@@ -1,4 +1,14 @@
+---
+id: "docs/core-systems/type-system"
+type: "specification"
+status: "active"
+---
+
 # Type System
+
+# Parent
+
+[Core Systems](./README.md) - Core Systems documentation section
 
 GraphDB의 Node Type과 Edge Type 정의 시스템 (대상 및 관계 식별)
 
@@ -569,3 +579,7 @@ const node = {
 ---
 
 *Last Updated: 2025-10-03*
+
+## #Dependencies
+* [RDF Addressing](./rdf-addressing.md)
+* [Specifications](../07-specifications/README.md)

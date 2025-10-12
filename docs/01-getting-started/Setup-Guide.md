@@ -1,4 +1,14 @@
+---
+id: "docs/getting-started/setup"
+type: "guide"
+status: "active"
+---
+
 # Setup Guide
+
+# Parent
+
+[Getting Started](./README.md) - Getting Started documentation section
 
 ## Installation & Configuration
 
@@ -576,3 +586,8 @@ npx tsx health-check.ts
 **Setup Guide Version**: 2.1.0
 **Last Updated**: 2025-09-29
 **Support**: For setup issues, see [Migration Guide](./Migration-Guide.md) and [API Reference](./API.md)
+
+## #Dependencies
+* [User Guide Complete](../02-user-guides/USER-GUIDE-COMPLETE.md)
+* [API Reference](../03-api-reference/API.md)
+* [CLI Command Reference](../02-user-guides/CLI-COMMAND-REFERENCE.md)

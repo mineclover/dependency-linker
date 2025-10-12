@@ -6,9 +6,9 @@ import { describe, it, expect, beforeEach } from "@jest/globals";
 import {
 	BaseScenarioAnalyzer,
 	type AnalysisContext,
-} from "../src/scenarios/BaseScenarioAnalyzer";
-import { ScenarioRegistry } from "../src/scenarios/ScenarioRegistry";
-import type { ScenarioSpec, AnalysisResult } from "../src/scenarios/types";
+} from "../../src/scenarios/BaseScenarioAnalyzer";
+import { ScenarioRegistry } from "../../src/scenarios/ScenarioRegistry";
+import type { ScenarioSpec, AnalysisResult } from "../../src/scenarios/types";
 
 /**
  * Test analyzer implementation
@@ -32,9 +32,7 @@ class TestAnalyzer extends BaseScenarioAnalyzer {
 		return result;
 	}
 
-	protected override async analyze(
-		context: AnalysisContext,
-	): Promise<AnalysisResult> {
+	protected async analyze(context: AnalysisContext): Promise<AnalysisResult> {
 		this.analyzeCalled = true;
 		return {
 			nodes: [
@@ -54,9 +52,7 @@ class TestAnalyzer extends BaseScenarioAnalyzer {
  * Test analyzer that modifies result in afterAnalyze
  */
 class ResultModifyingAnalyzer extends BaseScenarioAnalyzer {
-	protected override async analyze(
-		context: AnalysisContext,
-	): Promise<AnalysisResult> {
+	protected async analyze(context: AnalysisContext): Promise<AnalysisResult> {
 		return {
 			nodes: [{ type: "file", identifier: "test.ts" }],
 			edges: [],

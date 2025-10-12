@@ -1,4 +1,14 @@
+---
+id: "docs/specifications/core"
+type: "specification"
+status: "active"
+---
+
 # Core Specification
+
+# Parent
+
+[Specifications](./README.md) - Specifications documentation section
 
 ## 개요
 Dependency Linker의 핵심 구성 요소 정의: RDF 주소 체계, Edge Type, 추론 규칙
@@ -297,3 +307,8 @@ THEN A indirectly_uses C
 - `src/database/inference/EdgeTypeRegistry.ts`
 - `src/database/inference/InferenceEngine.ts`
 - `src/database/rdf/RDFAddressing.ts`
+
+# Dependencies
+
+- [Type System](../04-core-systems/type-system.md) - Core type system architecture and definitions
+- [RDF Addressing](../04-core-systems/rdf-addressing.md) - RDF-based node identification system

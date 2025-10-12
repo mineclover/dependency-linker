@@ -1,4 +1,14 @@
+---
+id: "docs/api-reference/node-listing"
+type: "reference"
+status: "active"
+---
+
 # Node Listing API Documentation
+
+# Parent
+
+[API Reference](./README.md) - API Reference documentation section
 
 **Date**: 2025-10-02
 **Status**: ✅ IMPLEMENTED
@@ -432,3 +442,7 @@ Tests: 1 passed
 **Documentation Date**: 2025-10-02
 **API Version**: 1.0.0
 **Status**: Production Ready
+
+## #Dependencies
+* [API Documentation](./API.md)
+* [Core Systems](../04-core-systems/README.md)

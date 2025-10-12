@@ -1,4 +1,14 @@
+---
+id: "docs/core-systems/query-system"
+type: "guide"
+status: "active"
+---
+
 # Query System Guide
+
+# Parent
+
+[Core Systems](./README.md) - Core Systems documentation section
 
 ## 개요
 Dependency Linker의 쿼리 시스템은 Tree-sitter 기반 AST 파싱을 통해 TypeScript/JavaScript 코드에서 심볼과 의존성을 추출하는 핵심 기능입니다.
@@ -289,3 +299,7 @@ node dist/cli/main.js analyze --performance --verbose
 - `src/namespace/analysis-namespace.ts`: Namespace 관리
 - `src/core/QueryBridge.ts`: 쿼리 브리지
 - `src/core/QueryEngine.ts`: 쿼리 엔진
+
+## #Dependencies
+* [Type System](./type-system.md)
+* [API Reference](../03-api-reference/README.md)

@@ -23,6 +23,21 @@ export interface RDFConfig {
 }
 
 /**
+ * Markdown analyzer type
+ */
+export type MarkdownAnalyzerType = 'standard' | 'fractal';
+
+/**
+ * Analyzer configuration options
+ */
+export interface AnalyzerConfig {
+	/** Markdown analyzer type to use */
+	markdownAnalyzer?: MarkdownAnalyzerType;
+	/** Auto-detect fractal format based on frontmatter */
+	autoDetectFractal?: boolean;
+}
+
+/**
  * Namespace configuration with file patterns
  */
 export interface NamespaceConfig {
@@ -42,6 +57,8 @@ export interface NamespaceConfig {
 	scenarioConfig?: Record<string, Record<string, unknown>>;
 	/** RDF 설정 */
 	rdf?: RDFConfig;
+	/** Analyzer configuration */
+	analyzer?: AnalyzerConfig;
 }
 
 /**

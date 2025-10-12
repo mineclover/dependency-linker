@@ -1,4 +1,14 @@
+---
+id: "docs/user-guides/cli-commands"
+type: "reference"
+status: "active"
+---
+
 # CLI 명령어 참조
+
+# Parent
+
+[User Guides](./README.md) - User Guides documentation section
 
 dependency-linker의 모든 CLI 명령어에 대한 완전한 참조 가이드입니다.
 
@@ -628,3 +638,7 @@ npm run cli -- analyze --pattern "src/**/*.ts" --output "results.json"
 ### 설정 파일
 - [dependency-linker.config.json](../../demo/configs/dependency-linker.config.json)
 - [namespace-config.json](../../demo/configs/namespace-config.json)
+
+## #Dependencies
+* [Setup Guide](../01-getting-started/Setup-Guide.md)
+* [User Guide Complete](./USER-GUIDE-COMPLETE.md)

@@ -1,4 +1,14 @@
+---
+id: "docs/development/conventions"
+type: "guide"
+status: "active"
+---
+
 # Documentation Conventions
+
+# Parent
+
+[Development Guide](./README.md) - Development Guide documentation section
 
 **Purpose**: Standards for project documentation structure, format, and maintenance
 
@@ -542,3 +552,8 @@ Before committing documentation:
 **Last Updated**: 2025-09-30
 **Version**: 1.0
 **Maintainer**: Documentation Team
+
+# Dependencies
+
+- [Specifications](../07-specifications/README.md) - Technical specifications for system architecture and design
+- [Module Organization](./module-organization.md) - Code organization structure and module dependencies

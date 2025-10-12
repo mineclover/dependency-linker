@@ -1,6 +1,16 @@
+---
+id: "docs/getting-started"
+type: "guide"
+status: "active"
+---
+
 # Getting Started
 
 시작하기 관련 문서들입니다.
+
+# Parent
+
+[Documentation Hub](../README.md) - Central entry point for all documentation
 
 ## 📚 문서 목록
 
@@ -29,3 +39,12 @@
 - **[Advanced Features](../05-advanced-features/README.md)** - 고급 기능
 - **[Performance Optimization](../05-advanced-features/PERFORMANCE-OPTIMIZATION.md)** - 성능 최적화
 - **[Development Guide](../06-development/README.md)** - 개발 가이드
+
+# Children
+
+[Setup Guide](./Setup-Guide.md) - Installation and initial setup guide
+
+# Dependencies
+
+- [User Guides](../02-user-guides/README.md) - Essential user guides for understanding how to use the system
+- [Core Systems](../04-core-systems/README.md) - Core system architecture documentation

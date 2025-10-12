@@ -1,0 +1,46 @@
+{
+	"namespaces": {
+		"fractal-docs": {
+			"filePatterns": ["docs/**/*.md"],
+			"excludePatterns": ["**/node_modules/**", "**/README.md"],
+			"description": "Fractal document structure for technical documentation",
+			"semanticTags": ["documentation", "fractal", "knowledge-base"],
+			"scenarios": ["markdown-linking"],
+			"analyzer": {
+				"markdownAnalyzer": "fractal"
+			},
+			"scenarioConfig": {
+				"markdown-linking": {
+					"extractHashtags": true,
+					"extractHeadingSymbols": true
+				}
+			}
+		},
+		"design-specs": {
+			"filePatterns": ["specs/**/*.md"],
+			"excludePatterns": ["**/node_modules/**"],
+			"description": "Design specifications with fractal hierarchy",
+			"semanticTags": ["specification", "design", "fractal"],
+			"scenarios": ["markdown-linking"],
+			"analyzer": {
+				"markdownAnalyzer": "fractal"
+			}
+		},
+		"api-docs": {
+			"filePatterns": ["api/**/*.md"],
+			"excludePatterns": ["**/node_modules/**"],
+			"description": "API documentation in fractal format",
+			"semanticTags": ["api", "documentation", "fractal"],
+			"scenarios": ["markdown-linking"],
+			"analyzer": {
+				"markdownAnalyzer": "fractal"
+			},
+			"scenarioConfig": {
+				"markdown-linking": {
+					"extractHashtags": true,
+					"extractHeadingSymbols": true
+				}
+			}
+		}
+	}
+}

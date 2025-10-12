@@ -4,6 +4,7 @@
  */
 
 import * as path from "node:path";
+import * as yaml from "js-yaml";
 import { FractalHeadingTagParser, type Section } from "./FractalHeadingTagParser";
 
 /**
@@ -124,7 +125,7 @@ export class FractalDocumentAnalyzer {
 	}
 
 	/**
-	 * 프론트매터 추출
+	 * 프론트매터 추출 (js-yaml 기반)
 	 */
 	private extractFrontmatter(markdown: string): Record<string, any> {
 		const frontmatterPattern = /^---\s*\n([\s\S]*?)\n---/;
@@ -132,17 +133,26 @@ export class FractalDocumentAnalyzer {
 
 		if (!match) return {};
 
-		const frontmatter: Record<string, any> = {};
-		const lines = match[1].split("\n");
+		try {
+			// Parse YAML using js-yaml library for full YAML 1.2 compliance
+			const parsed = yaml.load(match[1], {
+				// Safe mode: only load standard YAML types
+				schema: yaml.CORE_SCHEMA,
+				// Return plain objects
+				json: false,
+			});
 
-		for (const line of lines) {
-			const [key, ...valueParts] = line.split(":");
-			if (key && valueParts.length > 0) {
-				frontmatter[key.trim()] = valueParts.join(":").trim();
+			// Ensure we have an object
+			if (typeof parsed === "object" && parsed !== null && !Array.isArray(parsed)) {
+				return parsed as Record<string, any>;
 			}
-		}
 
-		return frontmatter;
+			return {};
+		} catch (error) {
+			// Fallback to empty object on parse error
+			console.warn("Failed to parse YAML frontmatter:", error);
+			return {};
+		}
 	}
 
 	/**

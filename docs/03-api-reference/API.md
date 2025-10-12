@@ -1,4 +1,14 @@
+---
+id: "docs/api-reference/api"
+type: "reference"
+status: "active"
+---
+
 # API Documentation
+
+# Parent
+
+[API Reference](./README.md) - API Reference documentation section
 
 Complete API reference for the Advanced TypeScript Dependency Analysis Tool with high-performance analysis, namespace management, and compliance checking.
 
@@ -1541,3 +1551,7 @@ class ProjectAnalyzer {
 ---
 
 **🎯 Complete API reference for CustomKeyMapper query composition and Tree-sitter AST analysis**
+
+## #Dependencies
+* [Core Systems](../04-core-systems/README.md)
+* [Type System](../04-core-systems/type-system.md)

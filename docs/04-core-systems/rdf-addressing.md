@@ -1,4 +1,14 @@
+---
+id: "docs/core-systems/rdf-addressing"
+type: "specification"
+status: "active"
+---
+
 # RDF 기반 노드 식별 시스템
+
+# Parent
+
+[Core Systems](./README.md) - Core Systems documentation section
 
 노드의 정의 위치를 명확히 식별하고 검색 가능하도록 하는 RDF 주소 체계
 
@@ -354,3 +364,7 @@ const id = identifier.createIdentifier("class", "TypeScriptParser", {
 
 *Last Updated: 2025-10-04*
 *Version: 3.1.0-dev*
+
+## #Dependencies
+* [Type System](./type-system.md)
+* [Pipeline Overview](./pipeline-overview.md)

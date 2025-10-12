@@ -1,9 +1,19 @@
+---
+id: "docs/core-systems"
+type: "guide"
+status: "active"
+---
+
 # Core Systems
 
-**Version**: 2.1.0  
+**Version**: 2.1.0
 **Last Updated**: 2025-01-27
 
 핵심 시스템 및 아키텍처 문서들입니다.
+
+# Parent
+
+[Documentation Hub](../README.md) - Central entry point for all documentation
 
 ## 📚 **문서 목록**
 
@@ -60,3 +70,9 @@
 ---
 
 **⚠️ 주의**: 메인 아키텍처 정보는 **[ARCHITECTURE.md](../../ARCHITECTURE.md)**를 참조하세요.
+
+## #Children
+* [Query System Guide](./QUERY-SYSTEM-GUIDE.md)
+* [Pipeline Overview](./pipeline-overview.md)
+* [Type System](./type-system.md)
+* [RDF Addressing](./rdf-addressing.md)

@@ -21,6 +21,24 @@ const testScripts = [
 		critical: true,
 	},
 	{
+		name: "Tree-sitter 성능 분석 테스트",
+		script: "tree-sitter-performance-test.js",
+		description: "Tree-sitter 파싱 성능 및 심볼 추출 테스트 (Markdown 제외)",
+		critical: true,
+	},
+	{
+		name: "Markdown 파싱 테스트",
+		script: "markdown-parsing-test.js",
+		description: "Markdown 파싱 전용 테스트 (Tree-sitter + Fallback)",
+		critical: false,
+	},
+	{
+		name: "Performance 분석 테스트",
+		script: "performance-analysis-test.js",
+		description: "Performance 명령어의 독립 실행 테스트",
+		critical: true,
+	},
+	{
 		name: "CLI 통합 테스트",
 		script: "cli-integration-test.js",
 		description: "CLI 명령어들의 기본 동작 테스트",

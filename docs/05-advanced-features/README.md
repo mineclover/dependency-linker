@@ -1,6 +1,16 @@
+---
+id: "docs/advanced-features"
+type: "guide"
+status: "active"
+---
+
 # Advanced Features
 
 고급 기능 및 최적화 관련 문서들입니다.
+
+# Parent
+
+[Documentation Hub](../README.md) - Central entry point for all documentation
 
 ## 📚 문서 목록
 
@@ -52,3 +62,11 @@
 - **[Specifications](../07-specifications/README.md)** - 명세서
 - **[Core Specification](../07-specifications/CORE-SPECIFICATION.md)** - 핵심 명세
 - **[Glossary](../08-reference/GLOSSARY.md)** - 용어집
+
+## #Children
+* [Performance Optimization](./PERFORMANCE-OPTIMIZATION.md)
+* [Namespace Scenario Guide](./namespace-scenario-guide.md)
+* [Semantic Tags](./semantic-tags.md)
+
+## #Dependencies
+* [Core Systems](../04-core-systems/README.md)

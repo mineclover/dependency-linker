@@ -169,8 +169,8 @@ export class FractalHeadingTagParser {
 				h.location.line > targetHeading.location.line,
 		);
 
-		// 섹션 범위 결정
-		const startLine = targetHeading.location.line;
+		// 섹션 범위 결정 (heading.location.line is 1-indexed, convert to 0-indexed)
+		const startLine = targetHeading.location.line - 1;
 		const endLine = nextHeading ? nextHeading.location.line - 1 : -1;
 
 		// 내용 추출
@@ -216,7 +216,8 @@ export class FractalHeadingTagParser {
 					h.level <= heading.level && h.location.line > heading.location.line,
 			);
 
-			const startLine = heading.location.line;
+			// heading.location.line is 1-indexed, convert to 0-indexed for array slicing
+			const startLine = heading.location.line - 1;
 			const endLine = nextHeading
 				? nextHeading.location.line - 1
 				: lines.length;

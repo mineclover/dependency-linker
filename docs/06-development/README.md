@@ -1,6 +1,16 @@
+---
+id: "docs/development"
+type: "guide"
+status: "active"
+---
+
 # Development
 
 개발 관련 문서 및 컨벤션입니다.
+
+# Parent
+
+[Documentation Hub](../README.md) - Central entry point for all documentation
 
 ## 📚 문서 목록
 
@@ -53,3 +63,12 @@
 - **[Core Specification](../07-specifications/CORE-SPECIFICATION.md)** - 핵심 명세
 - **[Query Specification](../07-specifications/QUERY-SPECIFICATION.md)** - 쿼리 명세
 - **[Glossary](../08-reference/GLOSSARY.md)** - 용어집
+
+## #Children
+* [Development Conventions](./CONVENTIONS.md)
+* [Testing Strategy](./testing-strategy.md)
+* [Module Organization](./module-organization.md)
+
+## #Dependencies
+* [Core Systems](../04-core-systems/README.md)
+* [API Reference](../03-api-reference/README.md)

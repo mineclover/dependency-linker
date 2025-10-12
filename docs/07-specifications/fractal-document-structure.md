@@ -1,8 +1,8 @@
 ---
-id: specs/fractal-document-structure
-type: specification
-status: active
-version: 1.0.0
+id: "specs/fractal-document-structure"
+type: "specification"
+status: "active"
+version: "1.0.0"
 ---
 
 # Fractal Document Structure Specification
@@ -410,56 +410,24 @@ catalog/
 
 ---
 
-## Parent #Parent
+# Parent
 
-* [Specifications Index](./README.md)
-  * @catalog
-  * Fractal document structure specification
+[Specifications Index](./README.md) - Specifications documentation section
 
-## Dependencies #Dependencies
+# Dependencies
 
-* [MarkdownParser](../../src/parsers/markdown/MarkdownParser.ts)
-  * @code
-  * #uses
-  * !required
-  * Regex-based markdown parsing engine
+- [MarkdownParser](../../src/parsers/markdown/MarkdownParser.ts) - Regex-based markdown parsing engine for fractal document structure
+- [FractalHeadingTagParser](../../src/parsers/markdown/FractalHeadingTagParser.ts) - Parser that extracts heading tags and sections from markdown
+- [FractalDocumentAnalyzer](../../src/parsers/markdown/FractalDocumentAnalyzer.ts) - Analyzer for document relationships and structure validation
 
-* [FractalHeadingTagParser](../../src/parsers/markdown/FractalHeadingTagParser.ts)
-  * @code
-  * #uses
-  * !required
-  * Extracts heading tags and sections
+# References
 
-* [FractalDocumentAnalyzer](../../src/parsers/markdown/FractalDocumentAnalyzer.ts)
-  * @code
-  * #uses
-  * !required
-  * Analyzes document relationships
+- [Markdown Specification](https://spec.commonmark.org/) - CommonMark markdown specification
+- [Tree Structure Patterns](https://en.wikipedia.org/wiki/Tree_structure) - Tree structure concepts and patterns
+- [Dependency Management](https://en.wikipedia.org/wiki/Dependency_management) - Dependency management principles
 
-## References #References
+# Children
 
-* [Markdown Specification](https://spec.commonmark.org/)
-  * @external:spec
-  * CommonMark markdown specification
-
-* [Tree Structure Patterns](https://en.wikipedia.org/wiki/Tree_structure)
-  * @external:reference
-  * Tree structure concepts
-
-* [Dependency Management](https://en.wikipedia.org/wiki/Dependency_management)
-  * @external:reference
-  * Dependency management principles
-
-## Children #Children
-
-* [Fractal Document Parser Implementation](../../src/parsers/markdown/FractalHeadingTagParser.ts)
-  * @code
-  * Parser implementation
-
-* [Fractal Document Analyzer Implementation](../../src/parsers/markdown/FractalDocumentAnalyzer.ts)
-  * @code
-  * Analyzer implementation
-
-* [Test Suite](../../tests/fractal-document-analyzer.test.ts)
-  * @test
-  * Comprehensive test coverage
+- [Fractal Document Parser Implementation](../../src/parsers/markdown/FractalHeadingTagParser.ts) - Parser implementation for extracting fractal structure
+- [Fractal Document Analyzer Implementation](../../src/parsers/markdown/FractalDocumentAnalyzer.ts) - Analyzer implementation for relationship validation
+- [Test Suite](../../tests/fractal-document-analyzer.test.ts) - Comprehensive test coverage for fractal document analysis

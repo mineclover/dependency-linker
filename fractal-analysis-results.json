@@ -1,0 +1,211 @@
+
+🔍 Batch validating fractal documents in: docs
+
+Found 67 markdown files
+
+
+📄 01-getting-started/README.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 01-getting-started/Setup-Guide.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 02-user-guides/BEST-PRACTICES-GUIDE.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 02-user-guides/CLI-COMMAND-REFERENCE.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 02-user-guides/CLI-OPTIMIZATION-GUIDE.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 02-user-guides/COMPLETE-FEATURE-GUIDE.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 02-user-guides/COMPREHENSIVE-FEATURE-GUIDE.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 02-user-guides/DEMO-ENVIRONMENT-GUIDE.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 02-user-guides/FEATURE-COMPARISON.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 02-user-guides/MARKDOWN-WRITING-GUIDE.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 02-user-guides/NAMESPACE-CONFIG-GUIDE.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 02-user-guides/QUICK-START-GUIDE.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 02-user-guides/RDF-FILE-SYSTEM-GUIDE.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 02-user-guides/README.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 02-user-guides/SYMBOL-DEPENDENCY-ANALYSIS-GUIDE.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 02-user-guides/TAG-USAGE-EXAMPLES.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 02-user-guides/USER-GUIDE-COMPLETE.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 03-api-reference/API.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 03-api-reference/NODE-LISTING-API.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 03-api-reference/README.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 03-api-reference/single-file-analysis-api.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 04-core-systems/ARCHITECTURE-CONSISTENCY-REVIEW.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 04-core-systems/PARSER_SYSTEM.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 04-core-systems/QUERY-SYSTEM-GUIDE.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 04-core-systems/RDF-ADDRESS-ARCHITECTURE.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 04-core-systems/README.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 04-core-systems/pipeline-overview.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 04-core-systems/query-workflow-guide.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 04-core-systems/rdf-addressing.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 04-core-systems/type-system.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 04-core-systems/unknown-node-inference.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 05-advanced-features/CustomKeyMapper-Guide.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 05-advanced-features/PERFORMANCE-OPTIMIZATION.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 05-advanced-features/README.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 05-advanced-features/edge-type-management.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 05-advanced-features/namespace-scenario-guide.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 05-advanced-features/semantic-tags.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 06-development/08-testing-architecture.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 06-development/09-test-maintenance-guide.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 06-development/CONVENTIONS.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 06-development/README.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 06-development/analyzer-ownership-pattern.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 06-development/graph-maintenance-conventions.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 06-development/identifier-strategy.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 06-development/module-organization.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 06-development/testing-strategy.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 07-specifications/CORE-SPECIFICATION.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 07-specifications/QUERY-SPECIFICATION.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 07-specifications/README.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 07-specifications/fractal-document-structure.md
+  ✅ Valid
+
+📄 08-reference/GLOSSARY.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 08-reference/PACKAGE_EXPORTS.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 08-reference/README.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 ARCHITECTURE-SINGLE-SOURCE-OF-TRUTH.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 ARCHITECTURE.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 README.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 SYMBOL-STORAGE-REQUIREMENTS.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 VERSION-MANAGEMENT.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 WORKFLOW-EXAMPLES.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 architecture/unknown-symbol-system.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 demos/README.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 demos/contracts/check-availability-query.md
+  ✅ Valid
+
+📄 demos/experiments/reorder-button-experiment.md
+  ✅ Valid
+
+📄 demos/features/quick-reorder-feature.md
+  ✅ Valid
+
+📄 demos/fractal-test/child1.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 demos/fractal-test/parent.md
+  ❌ 0 errors, ⚠️  1 warnings
+
+📄 demos/ideas/quick-reorder-idea.md
+  ✅ Valid
+
+============================================================
+Total: 67 files
+Errors: 0
+Warnings: 62

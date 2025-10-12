@@ -24,7 +24,7 @@ const testCases = [
 	{
 		name: "CLI - Version Command",
 		command: ["node", "dist/cli/main.js", "--version"],
-		"2.3.0",
+		expectedOutput: "2.3.0",
 		timeout: 5000,
 	},
 	{

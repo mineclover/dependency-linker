@@ -1,4 +1,14 @@
+---
+id: "docs/user-guides/symbol-dependency"
+type: "guide"
+status: "active"
+---
+
 # 심볼 중심 의존성 분석 가이드
+
+# Parent
+
+[User Guides](./README.md) - User Guides documentation section
 
 dependency-linker의 핵심 기능인 심볼 중심 의존성 분석에 대한 완전한 가이드입니다.
 
@@ -357,3 +367,7 @@ npm run cli -- dependencies --symbol "UserService" --include-internal
 - [완전한 기능 가이드](./COMPLETE-FEATURE-GUIDE.md) - 전체 기능 가이드
 - [RDF 기반 파일 위치 반환 시스템 가이드](./RDF-FILE-SYSTEM-GUIDE.md) - RDF 시스템 가이드
 - [모범 사례 가이드](./BEST-PRACTICES-GUIDE.md) - 모범 사례 및 품질 보증
+
+## #Dependencies
+* [Core Systems](../04-core-systems/README.md)
+* [CLI Command Reference](./CLI-COMMAND-REFERENCE.md)

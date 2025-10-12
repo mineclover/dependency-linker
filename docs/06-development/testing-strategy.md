@@ -1,4 +1,14 @@
+---
+id: "docs/development/testing-strategy"
+type: "guide"
+status: "active"
+---
+
 # Testing Strategy - Individual Test Execution
+
+# Parent
+
+[Development Guide](./README.md) - Development Guide documentation section
 
 **Last Updated**: 2025-10-05
 **Status**: Production-Ready with Individual Test Execution
@@ -215,3 +225,8 @@ Current test coverage is comprehensive across all features:
 ---
 *Testing Strategy - Individual Execution Approach*
 *Updated: 2025-10-04*
+
+# Dependencies
+
+- [Module Organization](./module-organization.md) - Code organization and module structure
+- [Core Systems](../04-core-systems/README.md) - Core system architecture documentation

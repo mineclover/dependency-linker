@@ -1,4 +1,14 @@
+---
+id: "docs/development/module-organization"
+type: "guide"
+status: "active"
+---
+
 # Module Organization
+
+# Parent
+
+[Development Guide](./README.md) - Development Guide documentation section
 
 **Purpose**: Document the organizational structure of the dependency-linker codebase for maintainability and clarity.
 
@@ -699,3 +709,8 @@ module-name/
 **Last Updated**: 2025-09-30
 **Version**: 1.0
 **Maintainer**: Development Team
+
+# Dependencies
+
+- [Core Systems](../04-core-systems/README.md) - Core system architecture and implementation
+- [Specifications](../07-specifications/README.md) - Technical specifications for system design

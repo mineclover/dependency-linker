@@ -1,9 +1,13 @@
 import path from "node:path";
+import { readFileSync } from "node:fs";
 import { createDependencyGraphBuilder } from "../graph/DependencyGraphBuilder";
 import type { DependencyGraph, GraphBuildResult } from "../graph/types";
 import { getExecutionOrder } from "../scenarios";
 import { configManager } from "./ConfigManager";
 import type { NamespaceDependencyResult } from "./types";
+import { FractalDocumentAnalyzer } from "../parsers/markdown/FractalDocumentAnalyzer";
+import { FractalGraphAdapter } from "../parsers/markdown/FractalGraphAdapter";
+import { createGraphDatabase } from "../database/GraphDatabase";
 
 /**
  * Namespace-based dependency analyzer
@@ -213,6 +217,91 @@ export class NamespaceDependencyAnalyzer {
 
 		const failedFiles = [...new Set(errors.map((e) => e.file))];
 
+		// Fractal document analysis (if configured)
+		const fractalAnalyzer = namespaceData.metadata.analyzer;
+		let fractalNodesCreated = 0;
+		let fractalEdgesCreated = 0;
+
+		if (
+			fractalAnalyzer?.markdownAnalyzer === "fractal" ||
+			fractalAnalyzer?.autoDetectFractal
+		) {
+			console.log(`\n📚 Running Fractal document analysis for ${namespace}...`);
+
+			// Filter markdown files
+			const markdownFiles = absoluteFiles.filter(
+				(file) =>
+					file.endsWith(".md") || file.endsWith(".markdown"),
+			);
+
+			if (markdownFiles.length > 0) {
+				// Initialize GraphDatabase for fractal document storage
+				const dbPath = path.join(projectRoot, ".dependency-linker", "graph.db");
+				const db = createGraphDatabase(dbPath);
+				await db.initialize();
+
+				const fractalAnalyzer = new FractalDocumentAnalyzer();
+				const adapter = new FractalGraphAdapter(
+					db,
+					projectRoot,
+					namespaceData.metadata.projectName,
+				);
+
+				for (const file of markdownFiles) {
+					try {
+						// Auto-detect fractal format if enabled
+						const shouldAnalyze =
+							namespaceData.metadata.analyzer?.markdownAnalyzer === "fractal" ||
+							(namespaceData.metadata.analyzer?.autoDetectFractal &&
+								this.isFractalDocument(file));
+
+						if (!shouldAnalyze) {
+							continue;
+						}
+
+						console.log(`  📄 Analyzing fractal document: ${path.relative(projectRoot, file)}`);
+						const markdown = readFileSync(file, "utf-8");
+						const result = await fractalAnalyzer.analyze(markdown, file);
+
+						if (result.errors.length > 0) {
+							console.warn(`  ⚠️  Errors in ${file}:`, result.errors);
+							errors.push({
+								file: path.relative(projectRoot, file),
+								error: `Fractal analysis errors: ${result.errors.join(", ")}`,
+							});
+							continue;
+						}
+
+						// Store in graph database
+						const { nodesCreated, edgesCreated } =
+							await adapter.storeFractalDocument(file, result);
+						fractalNodesCreated += nodesCreated;
+						fractalEdgesCreated += edgesCreated;
+
+						console.log(
+							`  ✅ Stored: ${nodesCreated} nodes, ${edgesCreated} edges`,
+						);
+					} catch (error) {
+						const err = error as Error;
+						console.error(
+							`  ❌ Failed to analyze ${file}:`,
+							err.message,
+						);
+						errors.push({
+							file: path.relative(projectRoot, file),
+							error: `Fractal analysis failed: ${err.message}`,
+						});
+					}
+				}
+
+				await db.close();
+
+				console.log(
+					`\n✅ Fractal analysis complete: ${fractalNodesCreated} nodes, ${fractalEdgesCreated} edges created`,
+				);
+			}
+		}
+
 		return {
 			result: {
 				namespace,
@@ -221,8 +310,8 @@ export class NamespaceDependencyAnalyzer {
 				failedFiles,
 				errors,
 				graphStats: {
-					nodes: buildResult.graph.nodes.size,
-					edges: buildResult.graph.edges.length,
+					nodes: buildResult.graph.nodes.size + fractalNodesCreated,
+					edges: buildResult.graph.edges.length + fractalEdgesCreated,
 					circularDependencies:
 						buildResult.analysis.circularDependencies.totalCycles,
 				},
@@ -230,6 +319,25 @@ export class NamespaceDependencyAnalyzer {
 			},
 			graph: buildResult.graph,
 		};
+	}
+
+	/**
+	 * Check if a markdown file is a fractal document (has frontmatter with id/type)
+	 */
+	private isFractalDocument(filePath: string): boolean {
+		try {
+			const content = readFileSync(filePath, "utf-8");
+			const frontmatterPattern = /^---\s*\n([\s\S]*?)\n---/;
+			const match = content.match(frontmatterPattern);
+
+			if (!match) return false;
+
+			// Check if frontmatter has id and type fields
+			const frontmatter = match[1];
+			return frontmatter.includes("id:") && frontmatter.includes("type:");
+		} catch (error) {
+			return false;
+		}
 	}
 
 	/**

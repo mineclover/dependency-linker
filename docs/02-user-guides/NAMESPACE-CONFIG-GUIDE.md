@@ -204,6 +204,121 @@ Namespace는 프로젝트의 논리적 그룹을 나타내는 단위입니다. �
 - **설명**: 태그 분석 활성화
 - **기본값**: `false`
 
+### 5. 분석기 선택 옵션
+
+#### `analyzer`
+- **타입**: `AnalyzerConfig`
+- **설명**: 마크다운 파일 분석 방법 선택
+- **기본값**: 표준 마크다운 분석
+
+#### `markdownAnalyzer`
+- **타입**: `'standard' | 'fractal'`
+- **설명**: 마크다운 분석기 유형 지정
+- **예시**:
+```json
+{
+  "analyzer": {
+    "markdownAnalyzer": "fractal"
+  }
+}
+```
+
+**Standard Analyzer**:
+- 일반 마크다운 링크 추적
+- 위키 링크, 이미지, 코드 블록 참조
+- 간단한 문서 구조
+
+**Fractal Analyzer**:
+- 계층적 문서 구조 분석
+- 9가지 관계 타입 추적 (parent, child, depends-on, siblings, origin, implements, references)
+- Frontmatter 기반 문서 메타데이터
+- 복잡한 문서 네트워크 구조
+
+#### `autoDetectFractal`
+- **타입**: `boolean`
+- **설명**: Fractal 형식 자동 감지
+- **기본값**: `false`
+- **예시**:
+```json
+{
+  "analyzer": {
+    "autoDetectFractal": true
+  }
+}
+```
+
+**자동 감지 로직**:
+- Frontmatter에 `id:` 와 `type:` 필드가 모두 있으면 → Fractal 분석
+- 그 외 → 표준 마크다운 분석
+
+**사용 시나리오**:
+1. **명시적 Fractal** (`markdownAnalyzer: "fractal"`):
+   - 모든 마크다운 파일이 Fractal 형식을 따르는 경우
+   - 엄격한 문서 계층 구조가 필요한 경우
+   - 지식 베이스, 설계 문서, API 문서
+
+2. **자동 감지** (`autoDetectFractal: true`):
+   - 일반 마크다운과 Fractal 문서가 혼재된 경우
+   - 점진적으로 Fractal 형식으로 마이그레이션하는 경우
+   - 레거시 문서와 신규 문서가 공존하는 경우
+
+3. **표준** (기본값):
+   - 간단한 README, 가이드 문서
+   - 전통적인 위키 스타일 문서
+   - 복잡한 관계 추적이 불필요한 경우
+
+**예제 설정**:
+
+```json
+{
+  "namespaces": {
+    "fractal-docs": {
+      "description": "Fractal 형식 기술 문서",
+      "files": ["docs/**/*.md"],
+      "enabled": true,
+      "analyzer": {
+        "markdownAnalyzer": "fractal"
+      }
+    },
+    "mixed-docs": {
+      "description": "혼합 형식 문서 (자동 감지)",
+      "files": ["**/*.md"],
+      "enabled": true,
+      "analyzer": {
+        "autoDetectFractal": true
+      }
+    },
+    "simple-guides": {
+      "description": "일반 가이드 문서",
+      "files": ["guides/**/*.md"],
+      "enabled": true
+    }
+  }
+}
+```
+
+**Fractal 문서 형식 예시**:
+
+```markdown
+---
+id: docs/architecture/overview
+type: document
+status: active
+---
+
+# Architecture Overview
+
+## #Parent
+* [System Documentation](../README.md)
+
+## #Dependencies
+* [Design Principles](../design/principles.md)
+
+## #Children
+* [Frontend Architecture](./frontend.md)
+* [Backend Architecture](./backend.md)
+```
+
 ## 성능 최적화 설정
 
 ### 1. 메모리 최적화

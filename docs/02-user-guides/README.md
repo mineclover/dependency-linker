@@ -1,6 +1,16 @@
+---
+id: "docs/user-guides"
+type: "guide"
+status: "active"
+---
+
 # User Guides
 
 dependency-linker 시스템을 효과적으로 사용하기 위한 사용자 가이드 문서들입니다.
+
+# Parent
+
+[Documentation Hub](../README.md) - Central entry point for all documentation
 
 ## 📚 문서 목록
 
@@ -67,3 +77,14 @@ dependency-linker 시스템을 효과적으로 사용하기 위한 사용자 가
 - **[Specifications](../07-specifications/README.md)** - 명세서
 - **[Glossary](../08-reference/GLOSSARY.md)** - 용어집
 - **[Package Exports](../08-reference/PACKAGE_EXPORTS.md)** - 패키지 익스포트
+
+## #Children
+* [Quick Start Guide](./QUICK-START-GUIDE.md)
+* [User Guide Complete](./USER-GUIDE-COMPLETE.md)
+* [Comprehensive Feature Guide](./COMPREHENSIVE-FEATURE-GUIDE.md)
+* [Symbol Dependency Analysis Guide](./SYMBOL-DEPENDENCY-ANALYSIS-GUIDE.md)
+* [CLI Command Reference](./CLI-COMMAND-REFERENCE.md)
+
+## #Dependencies
+* [Getting Started](../01-getting-started/README.md)
+* [Core Systems](../04-core-systems/README.md)

@@ -1,0 +1,26 @@
+{
+	"namespaces": {
+		"docs-fractal": {
+			"filePatterns": [
+				"docs/README.md",
+				"docs/01-getting-started/README.md",
+				"docs/04-core-systems/README.md",
+				"docs/05-advanced-features/README.md"
+			],
+			"excludePatterns": ["**/node_modules/**", "**/demos/**"],
+			"description": "Fractal-structured documentation files",
+			"semanticTags": ["documentation", "fractal", "guide"],
+			"scenarios": ["markdown-linking"],
+			"analyzer": {
+				"markdownAnalyzer": "fractal"
+			},
+			"projectName": "dependency-linker",
+			"scenarioConfig": {
+				"markdown-linking": {
+					"extractHashtags": true,
+					"extractHeadingSymbols": true
+				}
+			}
+		}
+	}
+}

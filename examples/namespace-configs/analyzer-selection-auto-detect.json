@@ -1,0 +1,34 @@
+{
+	"namespaces": {
+		"all-docs": {
+			"filePatterns": ["**/*.md"],
+			"excludePatterns": [
+				"**/node_modules/**",
+				"**/build/**",
+				"**/dist/**"
+			],
+			"description": "All markdown files with automatic fractal detection",
+			"semanticTags": ["documentation", "mixed-format"],
+			"scenarios": ["markdown-linking"],
+			"analyzer": {
+				"autoDetectFractal": true
+			},
+			"scenarioConfig": {
+				"markdown-linking": {
+					"extractHashtags": true,
+					"extractHeadingSymbols": true
+				}
+			}
+		},
+		"guides": {
+			"filePatterns": ["guides/**/*.md"],
+			"excludePatterns": ["**/node_modules/**"],
+			"description": "User guides - automatically detect fractal vs standard format",
+			"semanticTags": ["guides", "user-documentation"],
+			"scenarios": ["markdown-linking"],
+			"analyzer": {
+				"autoDetectFractal": true
+			}
+		}
+	}
+}
