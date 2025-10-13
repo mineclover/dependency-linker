@@ -1,0 +1,3657 @@
+{
+  "timestamp": "2025-10-13T01:01:45.708Z",
+  "totalConcepts": 1730,
+  "totalGroups": 392,
+  "topConcepts": [
+    {
+      "concept": "최적화",
+      "frequency": 160,
+      "documents": 38
+    },
+    {
+      "concept": "api",
+      "frequency": 156,
+      "documents": 40
+    },
+    {
+      "concept": "의존성",
+      "frequency": 155,
+      "documents": 36
+    },
+    {
+      "concept": "테스트",
+      "frequency": 148,
+      "documents": 20
+    },
+    {
+      "concept": "rdf",
+      "frequency": 123,
+      "documents": 20
+    },
+    {
+      "concept": "시나리오",
+      "frequency": 114,
+      "documents": 40
+    },
+    {
+      "concept": "type",
+      "frequency": 105,
+      "documents": 41
+    },
+    {
+      "concept": "프로젝트",
+      "frequency": 99,
+      "documents": 34
+    },
+    {
+      "concept": "analysis",
+      "frequency": 88,
+      "documents": 28
+    },
+    {
+      "concept": "시스템",
+      "frequency": 85,
+      "documents": 41
+    },
+    {
+      "concept": "namespace",
+      "frequency": 84,
+      "documents": 29
+    },
+    {
+      "concept": "네임스페이스",
+      "frequency": 82,
+      "documents": 18
+    },
+    {
+      "concept": "last",
+      "frequency": 81,
+      "documents": 80
+    },
+    {
+      "concept": "updated",
+      "frequency": 81,
+      "documents": 80
+    },
+    {
+      "concept": "사용법",
+      "frequency": 80,
+      "documents": 34
+    },
+    {
+      "concept": "메모리",
+      "frequency": 77,
+      "documents": 24
+    },
+    {
+      "concept": "명령어",
+      "frequency": 75,
+      "documents": 30
+    },
+    {
+      "concept": "fractal",
+      "frequency": 74,
+      "documents": 16
+    },
+    {
+      "concept": "사용자",
+      "frequency": 70,
+      "documents": 11
+    },
+    {
+      "concept": "요구사항",
+      "frequency": 70,
+      "documents": 5
+    },
+    {
+      "concept": "system",
+      "frequency": 64,
+      "documents": 35
+    },
+    {
+      "concept": "symbol",
+      "frequency": 62,
+      "documents": 20
+    },
+    {
+      "concept": "query",
+      "frequency": 58,
+      "documents": 23
+    },
+    {
+      "concept": "typescript",
+      "frequency": 54,
+      "documents": 27
+    },
+    {
+      "concept": "모니터링",
+      "frequency": 54,
+      "documents": 21
+    },
+    {
+      "concept": "프랙탈",
+      "frequency": 53,
+      "documents": 8
+    },
+    {
+      "concept": "inference",
+      "frequency": 53,
+      "documents": 22
+    },
+    {
+      "concept": "벤치마크",
+      "frequency": 51,
+      "documents": 13
+    },
+    {
+      "concept": "unknown",
+      "frequency": 50,
+      "documents": 9
+    },
+    {
+      "concept": "file",
+      "frequency": 49,
+      "documents": 26
+    },
+    {
+      "concept": "readme",
+      "frequency": 48,
+      "documents": 13
+    },
+    {
+      "concept": "가이드",
+      "frequency": 48,
+      "documents": 32
+    },
+    {
+      "concept": "performance",
+      "frequency": 44,
+      "documents": 26
+    },
+    {
+      "concept": "데이터베이스",
+      "frequency": 41,
+      "documents": 19
+    },
+    {
+      "concept": "types",
+      "frequency": 40,
+      "documents": 17
+    },
+    {
+      "concept": "node",
+      "frequency": 40,
+      "documents": 20
+    },
+    {
+      "concept": "그래프",
+      "frequency": 37,
+      "documents": 16
+    },
+    {
+      "concept": "dependency",
+      "frequency": 36,
+      "documents": 21
+    },
+    {
+      "concept": "컨텍스트",
+      "frequency": 36,
+      "documents": 9
+    },
+    {
+      "concept": "edge",
+      "frequency": 36,
+      "documents": 14
+    },
+    {
+      "concept": "cli",
+      "frequency": 35,
+      "documents": 20
+    },
+    {
+      "concept": "가이드라인",
+      "frequency": 35,
+      "documents": 5
+    },
+    {
+      "concept": "json",
+      "frequency": 35,
+      "documents": 17
+    },
+    {
+      "concept": "markdown",
+      "frequency": 34,
+      "documents": 12
+    },
+    {
+      "concept": "usage",
+      "frequency": 33,
+      "documents": 20
+    },
+    {
+      "concept": "guide",
+      "frequency": 32,
+      "documents": 19
+    },
+    {
+      "concept": "우선순위",
+      "frequency": 32,
+      "documents": 8
+    },
+    {
+      "concept": "phase",
+      "frequency": 31,
+      "documents": 7
+    },
+    {
+      "concept": "configuration",
+      "frequency": 31,
+      "documents": 12
+    },
+    {
+      "concept": "계층적",
+      "frequency": 30,
+      "documents": 23
+    },
+    {
+      "concept": "dependencies",
+      "frequency": 30,
+      "documents": 16
+    },
+    {
+      "concept": "relationships",
+      "frequency": 30,
+      "documents": 5
+    },
+    {
+      "concept": "documentation",
+      "frequency": 29,
+      "documents": 20
+    },
+    {
+      "concept": "core",
+      "frequency": 29,
+      "documents": 18
+    },
+    {
+      "concept": "reference",
+      "frequency": 28,
+      "documents": 18
+    },
+    {
+      "concept": "아키텍처",
+      "frequency": 28,
+      "documents": 22
+    },
+    {
+      "concept": "import",
+      "frequency": 28,
+      "documents": 10
+    },
+    {
+      "concept": "docs",
+      "frequency": 27,
+      "documents": 12
+    },
+    {
+      "concept": "step",
+      "frequency": 27,
+      "documents": 4
+    },
+    {
+      "concept": "issue",
+      "frequency": 26,
+      "documents": 7
+    },
+    {
+      "concept": "python",
+      "frequency": 26,
+      "documents": 18
+    },
+    {
+      "concept": "형식으로",
+      "frequency": 26,
+      "documents": 9
+    },
+    {
+      "concept": "structure",
+      "frequency": 25,
+      "documents": 16
+    },
+    {
+      "concept": "command",
+      "frequency": 25,
+      "documents": 24
+    },
+    {
+      "concept": "project",
+      "frequency": 25,
+      "documents": 14
+    },
+    {
+      "concept": "디렉토리",
+      "frequency": 25,
+      "documents": 14
+    },
+    {
+      "concept": "데이터",
+      "frequency": 24,
+      "documents": 16
+    },
+    {
+      "concept": "example",
+      "frequency": 24,
+      "documents": 10
+    },
+    {
+      "concept": "overview",
+      "frequency": 23,
+      "documents": 14
+    },
+    {
+      "concept": "document",
+      "frequency": 23,
+      "documents": 7
+    },
+    {
+      "concept": "validation",
+      "frequency": 21,
+      "documents": 11
+    },
+    {
+      "concept": "피해야",
+      "frequency": 21,
+      "documents": 7
+    },
+    {
+      "concept": "javascript",
+      "frequency": 21,
+      "documents": 16
+    },
+    {
+      "concept": "documents",
+      "frequency": 21,
+      "documents": 9
+    },
+    {
+      "concept": "guides",
+      "frequency": 20,
+      "documents": 12
+    },
+    {
+      "concept": "analyze",
+      "frequency": 20,
+      "documents": 14
+    },
+    {
+      "concept": "parser",
+      "frequency": 20,
+      "documents": 16
+    },
+    {
+      "concept": "올바른",
+      "frequency": 20,
+      "documents": 4
+    },
+    {
+      "concept": "전이적",
+      "frequency": 20,
+      "documents": 14
+    },
+    {
+      "concept": "review",
+      "frequency": 20,
+      "documents": 5
+    },
+    {
+      "concept": "troubleshooting",
+      "frequency": 19,
+      "documents": 16
+    },
+    {
+      "concept": "examples",
+      "frequency": 19,
+      "documents": 12
+    },
+    {
+      "concept": "optimization",
+      "frequency": 19,
+      "documents": 14
+    },
+    {
+      "concept": "basic",
+      "frequency": 19,
+      "documents": 13
+    },
+    {
+      "concept": "solution",
+      "frequency": 19,
+      "documents": 7
+    },
+    {
+      "concept": "1단계",
+      "frequency": 19,
+      "documents": 9
+    },
+    {
+      "concept": "cross",
+      "frequency": 19,
+      "documents": 9
+    },
+    {
+      "concept": "semantic",
+      "frequency": 19,
+      "documents": 9
+    },
+    {
+      "concept": "language",
+      "frequency": 18,
+      "documents": 7
+    },
+    {
+      "concept": "context",
+      "frequency": 18,
+      "documents": 6
+    },
+    {
+      "concept": "error",
+      "frequency": 18,
+      "documents": 13
+    },
+    {
+      "concept": "database",
+      "frequency": 18,
+      "documents": 12
+    },
+    {
+      "concept": "리포트",
+      "frequency": 18,
+      "documents": 11
+    },
+    {
+      "concept": "best",
+      "frequency": 18,
+      "documents": 16
+    },
+    {
+      "concept": "practices",
+      "frequency": 18,
+      "documents": 16
+    },
+    {
+      "concept": "2단계",
+      "frequency": 18,
+      "documents": 8
+    },
+    {
+      "concept": "커스텀",
+      "frequency": 18,
+      "documents": 15
+    },
+    {
+      "concept": "code",
+      "frequency": 18,
+      "documents": 11
+    },
+    {
+      "concept": "사용량",
+      "frequency": 18,
+      "documents": 10
+    },
+    {
+      "concept": "체크리스트",
+      "frequency": 18,
+      "documents": 10
+    }
+  ],
+  "groups": [
+    {
+      "canonical": "의존성",
+      "variants": [
+        "dependency",
+        "의존성"
+      ],
+      "frequency": 191,
+      "documents": 40
+    },
+    {
+      "canonical": "api",
+      "variants": [
+        "interface",
+        "api",
+        "인터페이스"
+      ],
+      "frequency": 177,
+      "documents": 46
+    },
+    {
+      "canonical": "namespace",
+      "variants": [
+        "namespace",
+        "네임스페이스"
+      ],
+      "frequency": 166,
+      "documents": 32
+    },
+    {
+      "canonical": "최적화",
+      "variants": [
+        "최적화"
+      ],
+      "frequency": 160,
+      "documents": 38
+    },
+    {
+      "canonical": "시스템",
+      "variants": [
+        "system",
+        "시스템"
+      ],
+      "frequency": 149,
+      "documents": 57
+    },
+    {
+      "canonical": "테스트",
+      "variants": [
+        "테스트"
+      ],
+      "frequency": 148,
+      "documents": 20
+    },
+    {
+      "canonical": "rdf",
+      "variants": [
+        "rdf"
+      ],
+      "frequency": 123,
+      "documents": 20
+    },
+    {
+      "canonical": "시나리오",
+      "variants": [
+        "시나리오"
+      ],
+      "frequency": 114,
+      "documents": 40
+    },
+    {
+      "canonical": "analysis",
+      "variants": [
+        "analysis",
+        "analyze"
+      ],
+      "frequency": 108,
+      "documents": 38
+    },
+    {
+      "canonical": "type",
+      "variants": [
+        "type"
+      ],
+      "frequency": 105,
+      "documents": 41
+    },
+    {
+      "canonical": "프로젝트",
+      "variants": [
+        "프로젝트"
+      ],
+      "frequency": 99,
+      "documents": 34
+    },
+    {
+      "canonical": "last",
+      "variants": [
+        "last"
+      ],
+      "frequency": 81,
+      "documents": 80
+    },
+    {
+      "canonical": "updated",
+      "variants": [
+        "updated"
+      ],
+      "frequency": 81,
+      "documents": 80
+    },
+    {
+      "canonical": "가이드",
+      "variants": [
+        "guide",
+        "가이드"
+      ],
+      "frequency": 80,
+      "documents": 45
+    },
+    {
+      "canonical": "사용법",
+      "variants": [
+        "사용법"
+      ],
+      "frequency": 80,
+      "documents": 34
+    },
+    {
+      "canonical": "메모리",
+      "variants": [
+        "메모리"
+      ],
+      "frequency": 77,
+      "documents": 24
+    },
+    {
+      "canonical": "명령어",
+      "variants": [
+        "명령어"
+      ],
+      "frequency": 75,
+      "documents": 30
+    },
+    {
+      "canonical": "fractal",
+      "variants": [
+        "fractal"
+      ],
+      "frequency": 74,
+      "documents": 16
+    },
+    {
+      "canonical": "사용자",
+      "variants": [
+        "사용자"
+      ],
+      "frequency": 70,
+      "documents": 11
+    },
+    {
+      "canonical": "요구사항",
+      "variants": [
+        "요구사항"
+      ],
+      "frequency": 70,
+      "documents": 5
+    },
+    {
+      "canonical": "symbol",
+      "variants": [
+        "symbol"
+      ],
+      "frequency": 62,
+      "documents": 20
+    },
+    {
+      "canonical": "query",
+      "variants": [
+        "query"
+      ],
+      "frequency": 58,
+      "documents": 23
+    },
+    {
+      "canonical": "documentation",
+      "variants": [
+        "documentation",
+        "docs"
+      ],
+      "frequency": 56,
+      "documents": 26
+    },
+    {
+      "canonical": "컨텍스트",
+      "variants": [
+        "context",
+        "컨텍스트"
+      ],
+      "frequency": 54,
+      "documents": 11
+    },
+    {
+      "canonical": "typescript",
+      "variants": [
+        "typescript"
+      ],
+      "frequency": 54,
+      "documents": 27
+    },
+    {
+      "canonical": "모니터링",
+      "variants": [
+        "모니터링"
+      ],
+      "frequency": 54,
+      "documents": 21
+    },
+    {
+      "canonical": "프랙탈",
+      "variants": [
+        "프랙탈"
+      ],
+      "frequency": 53,
+      "documents": 8
+    },
+    {
+      "canonical": "inference",
+      "variants": [
+        "inference"
+      ],
+      "frequency": 53,
+      "documents": 22
+    },
+    {
+      "canonical": "벤치마크",
+      "variants": [
+        "벤치마크"
+      ],
+      "frequency": 51,
+      "documents": 13
+    },
+    {
+      "canonical": "unknown",
+      "variants": [
+        "unknown"
+      ],
+      "frequency": 50,
+      "documents": 9
+    },
+    {
+      "canonical": "file",
+      "variants": [
+        "file"
+      ],
+      "frequency": 49,
+      "documents": 26
+    },
+    {
+      "canonical": "readme",
+      "variants": [
+        "readme"
+      ],
+      "frequency": 48,
+      "documents": 13
+    },
+    {
+      "canonical": "performance",
+      "variants": [
+        "performance"
+      ],
+      "frequency": 44,
+      "documents": 26
+    },
+    {
+      "canonical": "데이터베이스",
+      "variants": [
+        "데이터베이스"
+      ],
+      "frequency": 41,
+      "documents": 19
+    },
+    {
+      "canonical": "node",
+      "variants": [
+        "node"
+      ],
+      "frequency": 40,
+      "documents": 20
+    },
+    {
+      "canonical": "types",
+      "variants": [
+        "types"
+      ],
+      "frequency": 40,
+      "documents": 17
+    },
+    {
+      "canonical": "configuration",
+      "variants": [
+        "configuration",
+        "config"
+      ],
+      "frequency": 37,
+      "documents": 14
+    },
+    {
+      "canonical": "그래프",
+      "variants": [
+        "그래프"
+      ],
+      "frequency": 37,
+      "documents": 16
+    },
+    {
+      "canonical": "edge",
+      "variants": [
+        "edge"
+      ],
+      "frequency": 36,
+      "documents": 14
+    },
+    {
+      "canonical": "cli",
+      "variants": [
+        "cli"
+      ],
+      "frequency": 35,
+      "documents": 20
+    },
+    {
+      "canonical": "가이드라인",
+      "variants": [
+        "가이드라인"
+      ],
+      "frequency": 35,
+      "documents": 5
+    },
+    {
+      "canonical": "json",
+      "variants": [
+        "json"
+      ],
+      "frequency": 35,
+      "documents": 17
+    },
+    {
+      "canonical": "markdown",
+      "variants": [
+        "markdown"
+      ],
+      "frequency": 34,
+      "documents": 12
+    },
+    {
+      "canonical": "usage",
+      "variants": [
+        "usage"
+      ],
+      "frequency": 33,
+      "documents": 20
+    },
+    {
+      "canonical": "우선순위",
+      "variants": [
+        "우선순위"
+      ],
+      "frequency": 32,
+      "documents": 8
+    },
+    {
+      "canonical": "phase",
+      "variants": [
+        "phase"
+      ],
+      "frequency": 31,
+      "documents": 7
+    },
+    {
+      "canonical": "계층적",
+      "variants": [
+        "계층적"
+      ],
+      "frequency": 30,
+      "documents": 23
+    },
+    {
+      "canonical": "dependencies",
+      "variants": [
+        "dependencies"
+      ],
+      "frequency": 30,
+      "documents": 16
+    },
+    {
+      "canonical": "relationships",
+      "variants": [
+        "relationships"
+      ],
+      "frequency": 30,
+      "documents": 5
+    },
+    {
+      "canonical": "core",
+      "variants": [
+        "core"
+      ],
+      "frequency": 29,
+      "documents": 18
+    },
+    {
+      "canonical": "reference",
+      "variants": [
+        "reference"
+      ],
+      "frequency": 28,
+      "documents": 18
+    },
+    {
+      "canonical": "아키텍처",
+      "variants": [
+        "아키텍처"
+      ],
+      "frequency": 28,
+      "documents": 22
+    },
+    {
+      "canonical": "import",
+      "variants": [
+        "import"
+      ],
+      "frequency": 28,
+      "documents": 10
+    },
+    {
+      "canonical": "step",
+      "variants": [
+        "step"
+      ],
+      "frequency": 27,
+      "documents": 4
+    },
+    {
+      "canonical": "example",
+      "variants": [
+        "example",
+        "sample"
+      ],
+      "frequency": 26,
+      "documents": 12
+    },
+    {
+      "canonical": "issue",
+      "variants": [
+        "issue"
+      ],
+      "frequency": 26,
+      "documents": 7
+    },
+    {
+      "canonical": "python",
+      "variants": [
+        "python"
+      ],
+      "frequency": 26,
+      "documents": 18
+    },
+    {
+      "canonical": "형식으로",
+      "variants": [
+        "형식으로"
+      ],
+      "frequency": 26,
+      "documents": 9
+    },
+    {
+      "canonical": "structure",
+      "variants": [
+        "structure"
+      ],
+      "frequency": 25,
+      "documents": 16
+    },
+    {
+      "canonical": "command",
+      "variants": [
+        "command"
+      ],
+      "frequency": 25,
+      "documents": 24
+    },
+    {
+      "canonical": "project",
+      "variants": [
+        "project"
+      ],
+      "frequency": 25,
+      "documents": 14
+    },
+    {
+      "canonical": "디렉토리",
+      "variants": [
+        "디렉토리"
+      ],
+      "frequency": 25,
+      "documents": 14
+    },
+    {
+      "canonical": "데이터",
+      "variants": [
+        "데이터"
+      ],
+      "frequency": 24,
+      "documents": 16
+    },
+    {
+      "canonical": "overview",
+      "variants": [
+        "overview"
+      ],
+      "frequency": 23,
+      "documents": 14
+    },
+    {
+      "canonical": "document",
+      "variants": [
+        "document"
+      ],
+      "frequency": 23,
+      "documents": 7
+    },
+    {
+      "canonical": "validation",
+      "variants": [
+        "validation"
+      ],
+      "frequency": 21,
+      "documents": 11
+    },
+    {
+      "canonical": "피해야",
+      "variants": [
+        "피해야"
+      ],
+      "frequency": 21,
+      "documents": 7
+    },
+    {
+      "canonical": "javascript",
+      "variants": [
+        "javascript"
+      ],
+      "frequency": 21,
+      "documents": 16
+    },
+    {
+      "canonical": "documents",
+      "variants": [
+        "documents"
+      ],
+      "frequency": 21,
+      "documents": 9
+    },
+    {
+      "canonical": "parser",
+      "variants": [
+        "parser"
+      ],
+      "frequency": 20,
+      "documents": 16
+    },
+    {
+      "canonical": "guides",
+      "variants": [
+        "guides"
+      ],
+      "frequency": 20,
+      "documents": 12
+    },
+    {
+      "canonical": "올바른",
+      "variants": [
+        "올바른"
+      ],
+      "frequency": 20,
+      "documents": 4
+    },
+    {
+      "canonical": "전이적",
+      "variants": [
+        "전이적"
+      ],
+      "frequency": 20,
+      "documents": 14
+    },
+    {
+      "canonical": "review",
+      "variants": [
+        "review"
+      ],
+      "frequency": 20,
+      "documents": 5
+    },
+    {
+      "canonical": "troubleshooting",
+      "variants": [
+        "troubleshooting"
+      ],
+      "frequency": 19,
+      "documents": 16
+    },
+    {
+      "canonical": "examples",
+      "variants": [
+        "examples"
+      ],
+      "frequency": 19,
+      "documents": 12
+    },
+    {
+      "canonical": "optimization",
+      "variants": [
+        "optimization"
+      ],
+      "frequency": 19,
+      "documents": 14
+    },
+    {
+      "canonical": "basic",
+      "variants": [
+        "basic"
+      ],
+      "frequency": 19,
+      "documents": 13
+    },
+    {
+      "canonical": "solution",
+      "variants": [
+        "solution"
+      ],
+      "frequency": 19,
+      "documents": 7
+    },
+    {
+      "canonical": "1단계",
+      "variants": [
+        "1단계"
+      ],
+      "frequency": 19,
+      "documents": 9
+    },
+    {
+      "canonical": "cross",
+      "variants": [
+        "cross"
+      ],
+      "frequency": 19,
+      "documents": 9
+    },
+    {
+      "canonical": "semantic",
+      "variants": [
+        "semantic"
+      ],
+      "frequency": 19,
+      "documents": 9
+    },
+    {
+      "canonical": "language",
+      "variants": [
+        "language"
+      ],
+      "frequency": 18,
+      "documents": 7
+    },
+    {
+      "canonical": "error",
+      "variants": [
+        "error"
+      ],
+      "frequency": 18,
+      "documents": 13
+    },
+    {
+      "canonical": "database",
+      "variants": [
+        "database"
+      ],
+      "frequency": 18,
+      "documents": 12
+    },
+    {
+      "canonical": "리포트",
+      "variants": [
+        "리포트"
+      ],
+      "frequency": 18,
+      "documents": 11
+    },
+    {
+      "canonical": "best",
+      "variants": [
+        "best"
+      ],
+      "frequency": 18,
+      "documents": 16
+    },
+    {
+      "canonical": "practices",
+      "variants": [
+        "practices"
+      ],
+      "frequency": 18,
+      "documents": 16
+    },
+    {
+      "canonical": "2단계",
+      "variants": [
+        "2단계"
+      ],
+      "frequency": 18,
+      "documents": 8
+    },
+    {
+      "canonical": "커스텀",
+      "variants": [
+        "커스텀"
+      ],
+      "frequency": 18,
+      "documents": 15
+    },
+    {
+      "canonical": "code",
+      "variants": [
+        "code"
+      ],
+      "frequency": 18,
+      "documents": 11
+    },
+    {
+      "canonical": "사용량",
+      "variants": [
+        "사용량"
+      ],
+      "frequency": 18,
+      "documents": 10
+    },
+    {
+      "canonical": "체크리스트",
+      "variants": [
+        "체크리스트"
+      ],
+      "frequency": 18,
+      "documents": 10
+    },
+    {
+      "canonical": "업데이트",
+      "variants": [
+        "업데이트"
+      ],
+      "frequency": 18,
+      "documents": 6
+    },
+    {
+      "canonical": "output",
+      "variants": [
+        "result",
+        "output"
+      ],
+      "frequency": 17,
+      "documents": 14
+    },
+    {
+      "canonical": "status",
+      "variants": [
+        "status"
+      ],
+      "frequency": 17,
+      "documents": 13
+    },
+    {
+      "canonical": "level",
+      "variants": [
+        "level"
+      ],
+      "frequency": 17,
+      "documents": 8
+    },
+    {
+      "canonical": "apis",
+      "variants": [
+        "apis"
+      ],
+      "frequency": 17,
+      "documents": 5
+    },
+    {
+      "canonical": "filepath",
+      "variants": [
+        "filepath"
+      ],
+      "frequency": 17,
+      "documents": 7
+    },
+    {
+      "canonical": "pattern",
+      "variants": [
+        "pattern"
+      ],
+      "frequency": 17,
+      "documents": 8
+    },
+    {
+      "canonical": "확장자",
+      "variants": [
+        "확장자"
+      ],
+      "frequency": 17,
+      "documents": 6
+    },
+    {
+      "canonical": "리스트",
+      "variants": [
+        "리스트"
+      ],
+      "frequency": 17,
+      "documents": 7
+    },
+    {
+      "canonical": "워크플로우",
+      "variants": [
+        "워크플로우"
+      ],
+      "frequency": 17,
+      "documents": 8
+    },
+    {
+      "canonical": "방향성",
+      "variants": [
+        "방향성"
+      ],
+      "frequency": 17,
+      "documents": 1
+    },
+    {
+      "canonical": "전이성",
+      "variants": [
+        "전이성"
+      ],
+      "frequency": 17,
+      "documents": 1
+    },
+    {
+      "canonical": "stage",
+      "variants": [
+        "stage"
+      ],
+      "frequency": 17,
+      "documents": 5
+    },
+    {
+      "canonical": "files",
+      "variants": [
+        "files"
+      ],
+      "frequency": 16,
+      "documents": 10
+    },
+    {
+      "canonical": "string",
+      "variants": [
+        "string"
+      ],
+      "frequency": 16,
+      "documents": 3
+    },
+    {
+      "canonical": "options",
+      "variants": [
+        "options"
+      ],
+      "frequency": 16,
+      "documents": 5
+    },
+    {
+      "canonical": "version",
+      "variants": [
+        "version"
+      ],
+      "frequency": 16,
+      "documents": 15
+    },
+    {
+      "canonical": "analyzer",
+      "variants": [
+        "analyzer"
+      ],
+      "frequency": 16,
+      "documents": 7
+    },
+    {
+      "canonical": "time",
+      "variants": [
+        "time"
+      ],
+      "frequency": 16,
+      "documents": 15
+    },
+    {
+      "canonical": "디버깅",
+      "variants": [
+        "디버깅"
+      ],
+      "frequency": 16,
+      "documents": 10
+    },
+    {
+      "canonical": "todo",
+      "variants": [
+        "todo"
+      ],
+      "frequency": 16,
+      "documents": 3
+    },
+    {
+      "canonical": "크로스",
+      "variants": [
+        "크로스"
+      ],
+      "frequency": 16,
+      "documents": 11
+    },
+    {
+      "canonical": "parent",
+      "variants": [
+        "parent"
+      ],
+      "frequency": 16,
+      "documents": 8
+    },
+    {
+      "canonical": "hierarchical",
+      "variants": [
+        "hierarchical"
+      ],
+      "frequency": 16,
+      "documents": 13
+    },
+    {
+      "canonical": "quality",
+      "variants": [
+        "quality"
+      ],
+      "frequency": 16,
+      "documents": 6
+    },
+    {
+      "canonical": "total",
+      "variants": [
+        "total"
+      ],
+      "frequency": 15,
+      "documents": 14
+    },
+    {
+      "canonical": "tree",
+      "variants": [
+        "tree"
+      ],
+      "frequency": 15,
+      "documents": 10
+    },
+    {
+      "canonical": "integration",
+      "variants": [
+        "integration"
+      ],
+      "frequency": 15,
+      "documents": 9
+    },
+    {
+      "canonical": "scenario",
+      "variants": [
+        "scenario"
+      ],
+      "frequency": 15,
+      "documents": 6
+    },
+    {
+      "canonical": "test",
+      "variants": [
+        "test"
+      ],
+      "frequency": 15,
+      "documents": 12
+    },
+    {
+      "canonical": "use",
+      "variants": [
+        "use"
+      ],
+      "frequency": 15,
+      "documents": 9
+    },
+    {
+      "canonical": "로그인",
+      "variants": [
+        "로그인"
+      ],
+      "frequency": 15,
+      "documents": 4
+    },
+    {
+      "canonical": "java",
+      "variants": [
+        "java"
+      ],
+      "frequency": 15,
+      "documents": 12
+    },
+    {
+      "canonical": "일관성",
+      "variants": [
+        "일관성"
+      ],
+      "frequency": 15,
+      "documents": 12
+    },
+    {
+      "canonical": "문서화",
+      "variants": [
+        "문서화"
+      ],
+      "frequency": 15,
+      "documents": 12
+    },
+    {
+      "canonical": "가능한",
+      "variants": [
+        "가능한"
+      ],
+      "frequency": 15,
+      "documents": 12
+    },
+    {
+      "canonical": "dimension",
+      "variants": [
+        "dimension"
+      ],
+      "frequency": 15,
+      "documents": 7
+    },
+    {
+      "canonical": "quick",
+      "variants": [
+        "quick"
+      ],
+      "frequency": 14,
+      "documents": 12
+    },
+    {
+      "canonical": "클래스",
+      "variants": [
+        "클래스"
+      ],
+      "frequency": 14,
+      "documents": 12
+    },
+    {
+      "canonical": "메타데이터",
+      "variants": [
+        "메타데이터"
+      ],
+      "frequency": 14,
+      "documents": 9
+    },
+    {
+      "canonical": "3단계",
+      "variants": [
+        "3단계"
+      ],
+      "frequency": 14,
+      "documents": 9
+    },
+    {
+      "canonical": "architecture",
+      "variants": [
+        "architecture"
+      ],
+      "frequency": 14,
+      "documents": 10
+    },
+    {
+      "canonical": "tags",
+      "variants": [
+        "tags"
+      ],
+      "frequency": 14,
+      "documents": 8
+    },
+    {
+      "canonical": "next",
+      "variants": [
+        "next"
+      ],
+      "frequency": 13,
+      "documents": 10
+    },
+    {
+      "canonical": "start",
+      "variants": [
+        "start"
+      ],
+      "frequency": 13,
+      "documents": 12
+    },
+    {
+      "canonical": "target",
+      "variants": [
+        "target"
+      ],
+      "frequency": 13,
+      "documents": 13
+    },
+    {
+      "canonical": "graph",
+      "variants": [
+        "graph"
+      ],
+      "frequency": 13,
+      "documents": 10
+    },
+    {
+      "canonical": "custom",
+      "variants": [
+        "custom"
+      ],
+      "frequency": 13,
+      "documents": 7
+    },
+    {
+      "canonical": "definitions",
+      "variants": [
+        "definitions"
+      ],
+      "frequency": 13,
+      "documents": 3
+    },
+    {
+      "canonical": "common",
+      "variants": [
+        "common"
+      ],
+      "frequency": 13,
+      "documents": 10
+    },
+    {
+      "canonical": "with",
+      "variants": [
+        "with"
+      ],
+      "frequency": 13,
+      "documents": 8
+    },
+    {
+      "canonical": "src",
+      "variants": [
+        "src"
+      ],
+      "frequency": 13,
+      "documents": 3
+    },
+    {
+      "canonical": "리소스",
+      "variants": [
+        "리소스"
+      ],
+      "frequency": 13,
+      "documents": 11
+    },
+    {
+      "canonical": "difficulty",
+      "variants": [
+        "difficulty"
+      ],
+      "frequency": 13,
+      "documents": 13
+    },
+    {
+      "canonical": "installation",
+      "variants": [
+        "installation"
+      ],
+      "frequency": 13,
+      "documents": 5
+    },
+    {
+      "canonical": "issues",
+      "variants": [
+        "issues"
+      ],
+      "frequency": 13,
+      "documents": 5
+    },
+    {
+      "canonical": "활성화",
+      "variants": [
+        "활성화"
+      ],
+      "frequency": 13,
+      "documents": 5
+    },
+    {
+      "canonical": "스크립트",
+      "variants": [
+        "스크립트"
+      ],
+      "frequency": 13,
+      "documents": 9
+    },
+    {
+      "canonical": "초기화",
+      "variants": [
+        "초기화"
+      ],
+      "frequency": 13,
+      "documents": 11
+    },
+    {
+      "canonical": "transitive",
+      "variants": [
+        "transitive"
+      ],
+      "frequency": 13,
+      "documents": 11
+    },
+    {
+      "canonical": "imports",
+      "variants": [
+        "imports"
+      ],
+      "frequency": 13,
+      "documents": 4
+    },
+    {
+      "canonical": "레이어",
+      "variants": [
+        "레이어"
+      ],
+      "frequency": 13,
+      "documents": 9
+    },
+    {
+      "canonical": "에디터",
+      "variants": [
+        "에디터"
+      ],
+      "frequency": 13,
+      "documents": 3
+    },
+    {
+      "canonical": "컴포넌트",
+      "variants": [
+        "컴포넌트"
+      ],
+      "frequency": 13,
+      "documents": 11
+    },
+    {
+      "canonical": "execution",
+      "variants": [
+        "execution"
+      ],
+      "frequency": 12,
+      "documents": 7
+    },
+    {
+      "canonical": "batch",
+      "variants": [
+        "batch"
+      ],
+      "frequency": 12,
+      "documents": 8
+    },
+    {
+      "canonical": "setup",
+      "variants": [
+        "setup"
+      ],
+      "frequency": 12,
+      "documents": 5
+    },
+    {
+      "canonical": "create",
+      "variants": [
+        "create"
+      ],
+      "frequency": 12,
+      "documents": 7
+    },
+    {
+      "canonical": "sql",
+      "variants": [
+        "sql"
+      ],
+      "frequency": 12,
+      "documents": 7
+    },
+    {
+      "canonical": "yaml",
+      "variants": [
+        "yaml"
+      ],
+      "frequency": 12,
+      "documents": 5
+    },
+    {
+      "canonical": "inheritable",
+      "variants": [
+        "inheritable"
+      ],
+      "frequency": 12,
+      "documents": 10
+    },
+    {
+      "canonical": "key",
+      "variants": [
+        "key"
+      ],
+      "frequency": 12,
+      "documents": 7
+    },
+    {
+      "canonical": "새로운",
+      "variants": [
+        "새로운"
+      ],
+      "frequency": 12,
+      "documents": 6
+    },
+    {
+      "canonical": "기본값",
+      "variants": [
+        "기본값"
+      ],
+      "frequency": 12,
+      "documents": 3
+    },
+    {
+      "canonical": "children",
+      "variants": [
+        "children"
+      ],
+      "frequency": 12,
+      "documents": 7
+    },
+    {
+      "canonical": "플로우",
+      "variants": [
+        "플로우"
+      ],
+      "frequency": 12,
+      "documents": 3
+    },
+    {
+      "canonical": "getting",
+      "variants": [
+        "getting"
+      ],
+      "frequency": 11,
+      "documents": 8
+    },
+    {
+      "canonical": "명시적",
+      "variants": [
+        "명시적"
+      ],
+      "frequency": 11,
+      "documents": 11
+    },
+    {
+      "canonical": "sitter",
+      "variants": [
+        "sitter"
+      ],
+      "frequency": 11,
+      "documents": 8
+    },
+    {
+      "canonical": "estimated",
+      "variants": [
+        "estimated"
+      ],
+      "frequency": 11,
+      "documents": 11
+    },
+    {
+      "canonical": "prerequisites",
+      "variants": [
+        "prerequisites"
+      ],
+      "frequency": 11,
+      "documents": 10
+    },
+    {
+      "canonical": "서비스",
+      "variants": [
+        "서비스"
+      ],
+      "frequency": 11,
+      "documents": 9
+    },
+    {
+      "canonical": "실시간",
+      "variants": [
+        "실시간"
+      ],
+      "frequency": 11,
+      "documents": 7
+    },
+    {
+      "canonical": "클리어",
+      "variants": [
+        "클리어"
+      ],
+      "frequency": 11,
+      "documents": 7
+    },
+    {
+      "canonical": "최적화된",
+      "variants": [
+        "최적화된"
+      ],
+      "frequency": 11,
+      "documents": 8
+    },
+    {
+      "canonical": "마이그레이션",
+      "variants": [
+        "마이그레이션"
+      ],
+      "frequency": 11,
+      "documents": 7
+    },
+    {
+      "canonical": "시각화",
+      "variants": [
+        "시각화"
+      ],
+      "frequency": 11,
+      "documents": 9
+    },
+    {
+      "canonical": "started",
+      "variants": [
+        "started"
+      ],
+      "frequency": 10,
+      "documents": 7
+    },
+    {
+      "canonical": "유사성",
+      "variants": [
+        "유사성"
+      ],
+      "frequency": 10,
+      "documents": 6
+    },
+    {
+      "canonical": "audience",
+      "variants": [
+        "audience"
+      ],
+      "frequency": 10,
+      "documents": 10
+    },
+    {
+      "canonical": "sourcecode",
+      "variants": [
+        "sourcecode"
+      ],
+      "frequency": 10,
+      "documents": 1
+    },
+    {
+      "canonical": "promise",
+      "variants": [
+        "promise"
+      ],
+      "frequency": 10,
+      "documents": 3
+    },
+    {
+      "canonical": "engine",
+      "variants": [
+        "engine"
+      ],
+      "frequency": 10,
+      "documents": 5
+    },
+    {
+      "canonical": "count",
+      "variants": [
+        "count"
+      ],
+      "frequency": 10,
+      "documents": 10
+    },
+    {
+      "canonical": "cause",
+      "variants": [
+        "cause"
+      ],
+      "frequency": 10,
+      "documents": 3
+    },
+    {
+      "canonical": "user",
+      "variants": [
+        "user"
+      ],
+      "frequency": 10,
+      "documents": 8
+    },
+    {
+      "canonical": "마크다운",
+      "variants": [
+        "마크다운"
+      ],
+      "frequency": 10,
+      "documents": 7
+    },
+    {
+      "canonical": "자동화",
+      "variants": [
+        "자동화"
+      ],
+      "frequency": 10,
+      "documents": 8
+    },
+    {
+      "canonical": "프로세스",
+      "variants": [
+        "프로세스"
+      ],
+      "frequency": 10,
+      "documents": 6
+    },
+    {
+      "canonical": "github",
+      "variants": [
+        "github"
+      ],
+      "frequency": 10,
+      "documents": 8
+    },
+    {
+      "canonical": "memory",
+      "variants": [
+        "memory"
+      ],
+      "frequency": 10,
+      "documents": 4
+    },
+    {
+      "canonical": "일반적인",
+      "variants": [
+        "일반적인"
+      ],
+      "frequency": 10,
+      "documents": 10
+    },
+    {
+      "canonical": "메트릭",
+      "variants": [
+        "메트릭"
+      ],
+      "frequency": 10,
+      "documents": 6
+    },
+    {
+      "canonical": "선택적",
+      "variants": [
+        "선택적"
+      ],
+      "frequency": 10,
+      "documents": 8
+    },
+    {
+      "canonical": "확장성",
+      "variants": [
+        "확장성"
+      ],
+      "frequency": 10,
+      "documents": 7
+    },
+    {
+      "canonical": "일관된",
+      "variants": [
+        "일관된"
+      ],
+      "frequency": 10,
+      "documents": 6
+    },
+    {
+      "canonical": "심볼의",
+      "variants": [
+        "심볼의"
+      ],
+      "frequency": 10,
+      "documents": 8
+    },
+    {
+      "canonical": "테이블",
+      "variants": [
+        "테이블"
+      ],
+      "frequency": 10,
+      "documents": 7
+    },
+    {
+      "canonical": "리팩토링",
+      "variants": [
+        "리팩토링"
+      ],
+      "frequency": 10,
+      "documents": 7
+    },
+    {
+      "canonical": "유효성",
+      "variants": [
+        "유효성"
+      ],
+      "frequency": 10,
+      "documents": 6
+    },
+    {
+      "canonical": "graphql",
+      "variants": [
+        "graphql"
+      ],
+      "frequency": 10,
+      "documents": 5
+    },
+    {
+      "canonical": "html",
+      "variants": [
+        "html"
+      ],
+      "frequency": 10,
+      "documents": 7
+    },
+    {
+      "canonical": "expected",
+      "variants": [
+        "expected"
+      ],
+      "frequency": 10,
+      "documents": 4
+    },
+    {
+      "canonical": "스키마",
+      "variants": [
+        "스키마"
+      ],
+      "frequency": 10,
+      "documents": 6
+    },
+    {
+      "canonical": "first",
+      "variants": [
+        "first"
+      ],
+      "frequency": 10,
+      "documents": 6
+    },
+    {
+      "canonical": "depth",
+      "variants": [
+        "depth"
+      ],
+      "frequency": 10,
+      "documents": 6
+    },
+    {
+      "canonical": "storage",
+      "variants": [
+        "storage"
+      ],
+      "frequency": 10,
+      "documents": 5
+    },
+    {
+      "canonical": "concepts",
+      "variants": [
+        "concepts"
+      ],
+      "frequency": 9,
+      "documents": 7
+    },
+    {
+      "canonical": "results",
+      "variants": [
+        "results"
+      ],
+      "frequency": 9,
+      "documents": 9
+    },
+    {
+      "canonical": "카테고리",
+      "variants": [
+        "카테고리"
+      ],
+      "frequency": 9,
+      "documents": 5
+    },
+    {
+      "canonical": "commands",
+      "variants": [
+        "commands"
+      ],
+      "frequency": 9,
+      "documents": 9
+    },
+    {
+      "canonical": "specific",
+      "variants": [
+        "specific"
+      ],
+      "frequency": 9,
+      "documents": 4
+    },
+    {
+      "canonical": "mapping",
+      "variants": [
+        "mapping"
+      ],
+      "frequency": 9,
+      "documents": 5
+    },
+    {
+      "canonical": "modules",
+      "variants": [
+        "modules"
+      ],
+      "frequency": 9,
+      "documents": 2
+    },
+    {
+      "canonical": "scenarios",
+      "variants": [
+        "scenarios"
+      ],
+      "frequency": 9,
+      "documents": 3
+    },
+    {
+      "canonical": "related",
+      "variants": [
+        "related"
+      ],
+      "frequency": 9,
+      "documents": 8
+    },
+    {
+      "canonical": "태그를",
+      "variants": [
+        "태그를"
+      ],
+      "frequency": 9,
+      "documents": 3
+    },
+    {
+      "canonical": "npm",
+      "variants": [
+        "npm"
+      ],
+      "frequency": 9,
+      "documents": 4
+    },
+    {
+      "canonical": "linker",
+      "variants": [
+        "linker"
+      ],
+      "frequency": 9,
+      "documents": 7
+    },
+    {
+      "canonical": "feature",
+      "variants": [
+        "feature"
+      ],
+      "frequency": 9,
+      "documents": 7
+    },
+    {
+      "canonical": "features",
+      "variants": [
+        "features"
+      ],
+      "frequency": 9,
+      "documents": 8
+    },
+    {
+      "canonical": "대규모",
+      "variants": [
+        "대규모"
+      ],
+      "frequency": 9,
+      "documents": 8
+    },
+    {
+      "canonical": "이미지",
+      "variants": [
+        "이미지"
+      ],
+      "frequency": 9,
+      "documents": 1
+    },
+    {
+      "canonical": "operations",
+      "variants": [
+        "operations"
+      ],
+      "frequency": 9,
+      "documents": 5
+    },
+    {
+      "canonical": "레퍼런스",
+      "variants": [
+        "레퍼런스"
+      ],
+      "frequency": 9,
+      "documents": 8
+    },
+    {
+      "canonical": "format",
+      "variants": [
+        "format"
+      ],
+      "frequency": 9,
+      "documents": 6
+    },
+    {
+      "canonical": "자연어",
+      "variants": [
+        "자연어"
+      ],
+      "frequency": 9,
+      "documents": 5
+    },
+    {
+      "canonical": "based",
+      "variants": [
+        "based"
+      ],
+      "frequency": 9,
+      "documents": 5
+    },
+    {
+      "canonical": "고유성",
+      "variants": [
+        "고유성"
+      ],
+      "frequency": 9,
+      "documents": 5
+    },
+    {
+      "canonical": "시멘틱",
+      "variants": [
+        "시멘틱"
+      ],
+      "frequency": 9,
+      "documents": 2
+    },
+    {
+      "canonical": "workflow",
+      "variants": [
+        "workflow"
+      ],
+      "frequency": 9,
+      "documents": 4
+    },
+    {
+      "canonical": "symptom",
+      "variants": [
+        "symptom"
+      ],
+      "frequency": 9,
+      "documents": 4
+    },
+    {
+      "canonical": "layer",
+      "variants": [
+        "layer"
+      ],
+      "frequency": 9,
+      "documents": 6
+    },
+    {
+      "canonical": "meta",
+      "variants": [
+        "meta"
+      ],
+      "frequency": 8,
+      "documents": 6
+    },
+    {
+      "canonical": "systems",
+      "variants": [
+        "systems"
+      ],
+      "frequency": 8,
+      "documents": 5
+    },
+    {
+      "canonical": "시작하기",
+      "variants": [
+        "시작하기"
+      ],
+      "frequency": 8,
+      "documents": 7
+    },
+    {
+      "canonical": "기능별",
+      "variants": [
+        "기능별"
+      ],
+      "frequency": 8,
+      "documents": 6
+    },
+    {
+      "canonical": "프로그래밍",
+      "variants": [
+        "프로그래밍"
+      ],
+      "frequency": 8,
+      "documents": 6
+    },
+    {
+      "canonical": "functions",
+      "variants": [
+        "functions"
+      ],
+      "frequency": 8,
+      "documents": 2
+    },
+    {
+      "canonical": "management",
+      "variants": [
+        "management"
+      ],
+      "frequency": 8,
+      "documents": 5
+    },
+    {
+      "canonical": "check",
+      "variants": [
+        "check"
+      ],
+      "frequency": 8,
+      "documents": 6
+    },
+    {
+      "canonical": "handling",
+      "variants": [
+        "handling"
+      ],
+      "frequency": 8,
+      "documents": 7
+    },
+    {
+      "canonical": "single",
+      "variants": [
+        "single"
+      ],
+      "frequency": 8,
+      "documents": 8
+    },
+    {
+      "canonical": "factory",
+      "variants": [
+        "factory"
+      ],
+      "frequency": 8,
+      "documents": 3
+    },
+    {
+      "canonical": "method",
+      "variants": [
+        "method"
+      ],
+      "frequency": 8,
+      "documents": 4
+    },
+    {
+      "canonical": "필터링",
+      "variants": [
+        "필터링"
+      ],
+      "frequency": 8,
+      "documents": 6
+    },
+    {
+      "canonical": "4단계",
+      "variants": [
+        "4단계"
+      ],
+      "frequency": 8,
+      "documents": 5
+    },
+    {
+      "canonical": "사용할",
+      "variants": [
+        "사용할"
+      ],
+      "frequency": 8,
+      "documents": 3
+    },
+    {
+      "canonical": "requirements",
+      "variants": [
+        "requirements"
+      ],
+      "frequency": 8,
+      "documents": 3
+    },
+    {
+      "canonical": "1000",
+      "variants": [
+        "1000"
+      ],
+      "frequency": 8,
+      "documents": 4
+    },
+    {
+      "canonical": "완전한",
+      "variants": [
+        "완전한"
+      ],
+      "frequency": 8,
+      "documents": 7
+    },
+    {
+      "canonical": "호환성",
+      "variants": [
+        "호환성"
+      ],
+      "frequency": 8,
+      "documents": 7
+    },
+    {
+      "canonical": "pre",
+      "variants": [
+        "pre"
+      ],
+      "frequency": 8,
+      "documents": 5
+    },
+    {
+      "canonical": "declarations",
+      "variants": [
+        "declarations"
+      ],
+      "frequency": 8,
+      "documents": 1
+    },
+    {
+      "canonical": "재사용",
+      "variants": [
+        "재사용"
+      ],
+      "frequency": 8,
+      "documents": 7
+    },
+    {
+      "canonical": "siblings",
+      "variants": [
+        "siblings"
+      ],
+      "frequency": 8,
+      "documents": 3
+    },
+    {
+      "canonical": "고려사항",
+      "variants": [
+        "고려사항"
+      ],
+      "frequency": 8,
+      "documents": 4
+    },
+    {
+      "canonical": "deployment",
+      "variants": [
+        "deployment"
+      ],
+      "frequency": 8,
+      "documents": 1
+    },
+    {
+      "canonical": "errors",
+      "variants": [
+        "errors"
+      ],
+      "frequency": 7,
+      "documents": 6
+    },
+    {
+      "canonical": "hub",
+      "variants": [
+        "hub"
+      ],
+      "frequency": 7,
+      "documents": 4
+    },
+    {
+      "canonical": "extraction",
+      "variants": [
+        "extraction"
+      ],
+      "frequency": 7,
+      "documents": 5
+    },
+    {
+      "canonical": "monitoring",
+      "variants": [
+        "monitoring"
+      ],
+      "frequency": 7,
+      "documents": 3
+    },
+    {
+      "canonical": "rules",
+      "variants": [
+        "rules"
+      ],
+      "frequency": 7,
+      "documents": 5
+    },
+    {
+      "canonical": "run",
+      "variants": [
+        "run"
+      ],
+      "frequency": 7,
+      "documents": 3
+    },
+    {
+      "canonical": "initialization",
+      "variants": [
+        "initialization"
+      ],
+      "frequency": 7,
+      "documents": 3
+    },
+    {
+      "canonical": "production",
+      "variants": [
+        "production"
+      ],
+      "frequency": 7,
+      "documents": 6
+    },
+    {
+      "canonical": "function",
+      "variants": [
+        "function"
+      ],
+      "frequency": 7,
+      "documents": 5
+    },
+    {
+      "canonical": "service",
+      "variants": [
+        "service"
+      ],
+      "frequency": 7,
+      "documents": 6
+    },
+    {
+      "canonical": "nodetype",
+      "variants": [
+        "nodetype"
+      ],
+      "frequency": 7,
+      "documents": 3
+    },
+    {
+      "canonical": "incremental",
+      "variants": [
+        "incremental"
+      ],
+      "frequency": 7,
+      "documents": 4
+    },
+    {
+      "canonical": "기여하기",
+      "variants": [
+        "기여하기"
+      ],
+      "frequency": 7,
+      "documents": 3
+    },
+    {
+      "canonical": "solutions",
+      "variants": [
+        "solutions"
+      ],
+      "frequency": 7,
+      "documents": 3
+    },
+    {
+      "canonical": "package",
+      "variants": [
+        "package"
+      ],
+      "frequency": 7,
+      "documents": 4
+    },
+    {
+      "canonical": "프로젝트명",
+      "variants": [
+        "프로젝트명"
+      ],
+      "frequency": 7,
+      "documents": 4
+    },
+    {
+      "canonical": "엔드포인트",
+      "variants": [
+        "엔드포인트"
+      ],
+      "frequency": 7,
+      "documents": 3
+    },
+    {
+      "canonical": "commit",
+      "variants": [
+        "commit"
+      ],
+      "frequency": 7,
+      "documents": 4
+    },
+    {
+      "canonical": "사용하는",
+      "variants": [
+        "사용하는"
+      ],
+      "frequency": 7,
+      "documents": 7
+    },
+    {
+      "canonical": "formats",
+      "variants": [
+        "formats"
+      ],
+      "frequency": 7,
+      "documents": 7
+    },
+    {
+      "canonical": "export",
+      "variants": [
+        "export"
+      ],
+      "frequency": 7,
+      "documents": 4
+    },
+    {
+      "canonical": "references",
+      "variants": [
+        "references"
+      ],
+      "frequency": 7,
+      "documents": 5
+    },
+    {
+      "canonical": "workflows",
+      "variants": [
+        "workflows"
+      ],
+      "frequency": 7,
+      "documents": 7
+    },
+    {
+      "canonical": "scripts",
+      "variants": [
+        "scripts"
+      ],
+      "frequency": 7,
+      "documents": 6
+    },
+    {
+      "canonical": "메서드",
+      "variants": [
+        "메서드"
+      ],
+      "frequency": 7,
+      "documents": 5
+    },
+    {
+      "canonical": "for",
+      "variants": [
+        "for"
+      ],
+      "frequency": 7,
+      "documents": 2
+    },
+    {
+      "canonical": "템플릿",
+      "variants": [
+        "템플릿"
+      ],
+      "frequency": 7,
+      "documents": 5
+    },
+    {
+      "canonical": "신뢰도",
+      "variants": [
+        "신뢰도"
+      ],
+      "frequency": 7,
+      "documents": 3
+    },
+    {
+      "canonical": "circular",
+      "variants": [
+        "circular"
+      ],
+      "frequency": 7,
+      "documents": 6
+    },
+    {
+      "canonical": "metrics",
+      "variants": [
+        "metrics"
+      ],
+      "frequency": 7,
+      "documents": 6
+    },
+    {
+      "canonical": "tag",
+      "variants": [
+        "tag"
+      ],
+      "frequency": 7,
+      "documents": 5
+    },
+    {
+      "canonical": "when",
+      "variants": [
+        "when"
+      ],
+      "frequency": 7,
+      "documents": 3
+    },
+    {
+      "canonical": "명확한",
+      "variants": [
+        "명확한"
+      ],
+      "frequency": 7,
+      "documents": 5
+    },
+    {
+      "canonical": "implementation",
+      "variants": [
+        "implementation"
+      ],
+      "frequency": 6,
+      "documents": 4
+    },
+    {
+      "canonical": "summary",
+      "variants": [
+        "summary"
+      ],
+      "frequency": 6,
+      "documents": 4
+    },
+    {
+      "canonical": "수평적",
+      "variants": [
+        "수평적"
+      ],
+      "frequency": 6,
+      "documents": 6
+    },
+    {
+      "canonical": "compliance",
+      "variants": [
+        "compliance"
+      ],
+      "frequency": 6,
+      "documents": 2
+    },
+    {
+      "canonical": "analyzefile",
+      "variants": [
+        "analyzefile"
+      ],
+      "frequency": 6,
+      "documents": 2
+    },
+    {
+      "canonical": "categories",
+      "variants": [
+        "categories"
+      ],
+      "frequency": 6,
+      "documents": 5
+    },
+    {
+      "canonical": "list",
+      "variants": [
+        "list"
+      ],
+      "frequency": 6,
+      "documents": 5
+    },
+    {
+      "canonical": "methods",
+      "variants": [
+        "methods"
+      ],
+      "frequency": 6,
+      "documents": 5
+    },
+    {
+      "canonical": "validate",
+      "variants": [
+        "validate"
+      ],
+      "frequency": 6,
+      "documents": 4
+    },
+    {
+      "canonical": "mappings",
+      "variants": [
+        "mappings"
+      ],
+      "frequency": 6,
+      "documents": 2
+    },
+    {
+      "canonical": "patterns",
+      "variants": [
+        "patterns"
+      ],
+      "frequency": 6,
+      "documents": 6
+    },
+    {
+      "canonical": "class",
+      "variants": [
+        "class"
+      ],
+      "frequency": 6,
+      "documents": 4
+    },
+    {
+      "canonical": "module",
+      "variants": [
+        "module"
+      ],
+      "frequency": 6,
+      "documents": 4
+    },
+    {
+      "canonical": "파이프라인",
+      "variants": [
+        "파이프라인"
+      ],
+      "frequency": 6,
+      "documents": 4
+    },
+    {
+      "canonical": "principle",
+      "variants": [
+        "principle"
+      ],
+      "frequency": 6,
+      "documents": 2
+    },
+    {
+      "canonical": "strategy",
+      "variants": [
+        "strategy"
+      ],
+      "frequency": 6,
+      "documents": 6
+    },
+    {
+      "canonical": "testing",
+      "variants": [
+        "testing"
+      ],
+      "frequency": 6,
+      "documents": 5
+    },
+    {
+      "canonical": "date",
+      "variants": [
+        "date"
+      ],
+      "frequency": 6,
+      "documents": 5
+    },
+    {
+      "canonical": "supported",
+      "variants": [
+        "supported"
+      ],
+      "frequency": 6,
+      "documents": 6
+    },
+    {
+      "canonical": "path",
+      "variants": [
+        "path"
+      ],
+      "frequency": 6,
+      "documents": 4
+    },
+    {
+      "canonical": "not",
+      "variants": [
+        "not"
+      ],
+      "frequency": 6,
+      "documents": 4
+    },
+    {
+      "canonical": "react",
+      "variants": [
+        "react"
+      ],
+      "frequency": 6,
+      "documents": 5
+    },
+    {
+      "canonical": "구조화",
+      "variants": [
+        "구조화"
+      ],
+      "frequency": 6,
+      "documents": 3
+    },
+    {
+      "canonical": "소규모",
+      "variants": [
+        "소규모"
+      ],
+      "frequency": 6,
+      "documents": 5
+    },
+    {
+      "canonical": "중규모",
+      "variants": [
+        "중규모"
+      ],
+      "frequency": 6,
+      "documents": 5
+    },
+    {
+      "canonical": "프로파일링",
+      "variants": [
+        "프로파일링"
+      ],
+      "frequency": 6,
+      "documents": 3
+    },
+    {
+      "canonical": "cpu",
+      "variants": [
+        "cpu"
+      ],
+      "frequency": 6,
+      "documents": 3
+    },
+    {
+      "canonical": "lru",
+      "variants": [
+        "lru"
+      ],
+      "frequency": 6,
+      "documents": 4
+    },
+    {
+      "canonical": "파일별",
+      "variants": [
+        "파일별"
+      ],
+      "frequency": 6,
+      "documents": 4
+    },
+    {
+      "canonical": "디버그",
+      "variants": [
+        "디버그"
+      ],
+      "frequency": 6,
+      "documents": 4
+    },
+    {
+      "canonical": "점진적",
+      "variants": [
+        "점진적"
+      ],
+      "frequency": 6,
+      "documents": 6
+    },
+    {
+      "canonical": "텍스트",
+      "variants": [
+        "텍스트"
+      ],
+      "frequency": 6,
+      "documents": 1
+    },
+    {
+      "canonical": "파일의",
+      "variants": [
+        "파일의"
+      ],
+      "frequency": 6,
+      "documents": 4
+    },
+    {
+      "canonical": "benchmark",
+      "variants": [
+        "benchmark"
+      ],
+      "frequency": 6,
+      "documents": 3
+    },
+    {
+      "canonical": "동시성",
+      "variants": [
+        "동시성"
+      ],
+      "frequency": 6,
+      "documents": 5
+    },
+    {
+      "canonical": "frontmatter",
+      "variants": [
+        "frontmatter"
+      ],
+      "frequency": 6,
+      "documents": 3
+    },
+    {
+      "canonical": "advanced",
+      "variants": [
+        "advanced"
+      ],
+      "frequency": 6,
+      "documents": 5
+    },
+    {
+      "canonical": "타입별",
+      "variants": [
+        "타입별"
+      ],
+      "frequency": 6,
+      "documents": 5
+    },
+    {
+      "canonical": "yml",
+      "variants": [
+        "yml"
+      ],
+      "frequency": 6,
+      "documents": 6
+    },
+    {
+      "canonical": "handler",
+      "variants": [
+        "handler"
+      ],
+      "frequency": 6,
+      "documents": 3
+    },
+    {
+      "canonical": "양방향",
+      "variants": [
+        "양방향"
+      ],
+      "frequency": 6,
+      "documents": 4
+    },
+    {
+      "canonical": "domain",
+      "variants": [
+        "domain"
+      ],
+      "frequency": 6,
+      "documents": 5
+    },
+    {
+      "canonical": "sqlite",
+      "variants": [
+        "sqlite"
+      ],
+      "frequency": 6,
+      "documents": 5
+    },
+    {
+      "canonical": "유지보수",
+      "variants": [
+        "유지보수"
+      ],
+      "frequency": 6,
+      "documents": 3
+    },
+    {
+      "canonical": "사용할까",
+      "variants": [
+        "사용할까"
+      ],
+      "frequency": 6,
+      "documents": 1
+    },
+    {
+      "canonical": "improvement",
+      "variants": [
+        "improvement"
+      ],
+      "frequency": 6,
+      "documents": 3
+    },
+    {
+      "canonical": "topic",
+      "variants": [
+        "topic"
+      ],
+      "frequency": 6,
+      "documents": 4
+    },
+    {
+      "canonical": "복잡도",
+      "variants": [
+        "복잡도"
+      ],
+      "frequency": 6,
+      "documents": 6
+    },
+    {
+      "canonical": "root",
+      "variants": [
+        "root"
+      ],
+      "frequency": 6,
+      "documents": 5
+    },
+    {
+      "canonical": "expansion",
+      "variants": [
+        "expansion"
+      ],
+      "frequency": 6,
+      "documents": 4
+    },
+    {
+      "canonical": "maintenance",
+      "variants": [
+        "maintenance"
+      ],
+      "frequency": 6,
+      "documents": 3
+    },
+    {
+      "canonical": "critical",
+      "variants": [
+        "critical"
+      ],
+      "frequency": 6,
+      "documents": 3
+    },
+    {
+      "canonical": "샘플링",
+      "variants": [
+        "샘플링"
+      ],
+      "frequency": 6,
+      "documents": 2
+    },
+    {
+      "canonical": "parsermanager",
+      "variants": [
+        "parsermanager"
+      ],
+      "frequency": 6,
+      "documents": 3
+    },
+    {
+      "canonical": "report",
+      "variants": [
+        "report"
+      ],
+      "frequency": 5,
+      "documents": 5
+    },
+    {
+      "canonical": "migration",
+      "variants": [
+        "migration"
+      ],
+      "frequency": 5,
+      "documents": 5
+    },
+    {
+      "canonical": "caching",
+      "variants": [
+        "caching"
+      ],
+      "frequency": 5,
+      "documents": 2
+    },
+    {
+      "canonical": "direct",
+      "variants": [
+        "direct"
+      ],
+      "frequency": 5,
+      "documents": 5
+    },
+    {
+      "canonical": "all",
+      "variants": [
+        "all"
+      ],
+      "frequency": 5,
+      "documents": 3
+    },
+    {
+      "canonical": "init",
+      "variants": [
+        "init"
+      ],
+      "frequency": 5,
+      "documents": 5
+    },
+    {
+      "canonical": "customkeymapper",
+      "variants": [
+        "customkeymapper"
+      ],
+      "frequency": 5,
+      "documents": 3
+    },
+    {
+      "canonical": "mapper",
+      "variants": [
+        "mapper"
+      ],
+      "frequency": 5,
+      "documents": 1
+    },
+    {
+      "canonical": "predefined",
+      "variants": [
+        "predefined"
+      ],
+      "frequency": 5,
+      "documents": 2
+    },
+    {
+      "canonical": "addressing",
+      "variants": [
+        "addressing"
+      ],
+      "frequency": 5,
+      "documents": 5
+    },
+    {
+      "canonical": "returns",
+      "variants": [
+        "returns"
+      ],
+      "frequency": 5,
+      "documents": 4
+    },
+    {
+      "canonical": "languages",
+      "variants": [
+        "languages"
+      ],
+      "frequency": 5,
+      "documents": 5
+    },
+    {
+      "canonical": "post",
+      "variants": [
+        "post"
+      ],
+      "frequency": 5,
+      "documents": 4
+    },
+    {
+      "canonical": "잘못된",
+      "variants": [
+        "잘못된"
+      ],
+      "frequency": 5,
+      "documents": 3
+    },
+    {
+      "canonical": "있나요",
+      "variants": [
+        "있나요"
+      ],
+      "frequency": 5,
+      "documents": 2
+    },
+    {
+      "canonical": "steps",
+      "variants": [
+        "steps"
+      ],
+      "frequency": 5,
+      "documents": 5
+    },
+    {
+      "canonical": "multi",
+      "variants": [
+        "multi"
+      ],
+      "frequency": 5,
+      "documents": 3
+    },
+    {
+      "canonical": "mode",
+      "variants": [
+        "mode"
+      ],
+      "frequency": 5,
+      "documents": 3
+    },
+    {
+      "canonical": "projects",
+      "variants": [
+        "projects"
+      ],
+      "frequency": 5,
+      "documents": 2
+    },
+    {
+      "canonical": "정확한",
+      "variants": [
+        "정확한"
+      ],
+      "frequency": 5,
+      "documents": 4
+    },
+    {
+      "canonical": "5000",
+      "variants": [
+        "5000"
+      ],
+      "frequency": 5,
+      "documents": 3
+    },
+    {
+      "canonical": "언어별",
+      "variants": [
+        "언어별"
+      ],
+      "frequency": 5,
+      "documents": 3
+    },
+    {
+      "canonical": "피드백",
+      "variants": [
+        "피드백"
+      ],
+      "frequency": 5,
+      "documents": 1
+    },
+    {
+      "canonical": "재귀적",
+      "variants": [
+        "재귀적"
+      ],
+      "frequency": 5,
+      "documents": 5
+    },
+    {
+      "canonical": "csv",
+      "variants": [
+        "csv"
+      ],
+      "frequency": 5,
+      "documents": 5
+    },
+    {
+      "canonical": "변경된",
+      "variants": [
+        "변경된"
+      ],
+      "frequency": 5,
+      "documents": 4
+    },
+    {
+      "canonical": "category",
+      "variants": [
+        "category"
+      ],
+      "frequency": 5,
+      "documents": 3
+    },
+    {
+      "canonical": "문서만",
+      "variants": [
+        "문서만"
+      ],
+      "frequency": 5,
+      "documents": 2
+    },
+    {
+      "canonical": "인덱스",
+      "variants": [
+        "인덱스"
+      ],
+      "frequency": 5,
+      "documents": 3
+    },
+    {
+      "canonical": "userservice",
+      "variants": [
+        "userservice"
+      ],
+      "frequency": 5,
+      "documents": 2
+    },
+    {
+      "canonical": "exports",
+      "variants": [
+        "exports"
+      ],
+      "frequency": 5,
+      "documents": 3
+    },
+    {
+      "canonical": "line",
+      "variants": [
+        "line"
+      ],
+      "frequency": 5,
+      "documents": 2
+    },
+    {
+      "canonical": "의존성만",
+      "variants": [
+        "의존성만"
+      ],
+      "frequency": 5,
+      "documents": 3
+    },
+    {
+      "canonical": "에디터로",
+      "variants": [
+        "에디터로"
+      ],
+      "frequency": 5,
+      "documents": 3
+    },
+    {
+      "canonical": "무결성",
+      "variants": [
+        "무결성"
+      ],
+      "frequency": 5,
+      "documents": 3
+    },
+    {
+      "canonical": "structural",
+      "variants": [
+        "structural"
+      ],
+      "frequency": 5,
+      "documents": 5
+    },
+    {
+      "canonical": "유연한",
+      "variants": [
+        "유연한"
+      ],
+      "frequency": 5,
+      "documents": 3
+    },
+    {
+      "canonical": "커버리지",
+      "variants": [
+        "커버리지"
+      ],
+      "frequency": 5,
+      "documents": 4
+    },
+    {
+      "canonical": "verify",
+      "variants": [
+        "verify"
+      ],
+      "frequency": 5,
+      "documents": 3
+    },
+    {
+      "canonical": "self",
+      "variants": [
+        "self"
+      ],
+      "frequency": 5,
+      "documents": 5
+    },
+    {
+      "canonical": "explicit",
+      "variants": [
+        "explicit"
+      ],
+      "frequency": 5,
+      "documents": 5
+    },
+    {
+      "canonical": "orphaned",
+      "variants": [
+        "orphaned"
+      ],
+      "frequency": 5,
+      "documents": 3
+    },
+    {
+      "canonical": "소유권",
+      "variants": [
+        "소유권"
+      ],
+      "frequency": 5,
+      "documents": 1
+    },
+    {
+      "canonical": "relationship",
+      "variants": [
+        "relationship"
+      ],
+      "frequency": 4,
+      "documents": 2
+    }
+  ]
+}

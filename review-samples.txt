@@ -1,0 +1,9 @@
+docs/fractal/guides/cli/performance/performance.md
+docs/fractal/guides/getting-started/basic-configuration.md
+docs/fractal/guides/cli/analysis/dependencies.md
+docs/fractal/guides/cli/format/fractal.md
+docs/fractal/guides/getting-started/README.md
+docs/fractal/meta/quality-review-process.md
+docs/fractal/guides/cli/commands.md
+docs/fractal/guides/cli/rdf/rdf.md
+docs/fractal/systems/inference-system.md

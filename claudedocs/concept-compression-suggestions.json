@@ -1,0 +1,85 @@
+{
+  "timestamp": "2025-10-13T01:01:45.709Z",
+  "totalGroups": 392,
+  "potentialCompression": 11,
+  "suggestions": [
+    {
+      "canonical": "의존성",
+      "compress": [
+        "dependency"
+      ],
+      "impact": "191 mentions in 40 docs"
+    },
+    {
+      "canonical": "api",
+      "compress": [
+        "interface",
+        "인터페이스"
+      ],
+      "impact": "177 mentions in 46 docs"
+    },
+    {
+      "canonical": "namespace",
+      "compress": [
+        "네임스페이스"
+      ],
+      "impact": "166 mentions in 32 docs"
+    },
+    {
+      "canonical": "시스템",
+      "compress": [
+        "system"
+      ],
+      "impact": "149 mentions in 57 docs"
+    },
+    {
+      "canonical": "analysis",
+      "compress": [
+        "analyze"
+      ],
+      "impact": "108 mentions in 38 docs"
+    },
+    {
+      "canonical": "가이드",
+      "compress": [
+        "guide"
+      ],
+      "impact": "80 mentions in 45 docs"
+    },
+    {
+      "canonical": "documentation",
+      "compress": [
+        "docs"
+      ],
+      "impact": "56 mentions in 26 docs"
+    },
+    {
+      "canonical": "컨텍스트",
+      "compress": [
+        "context"
+      ],
+      "impact": "54 mentions in 11 docs"
+    },
+    {
+      "canonical": "configuration",
+      "compress": [
+        "config"
+      ],
+      "impact": "37 mentions in 14 docs"
+    },
+    {
+      "canonical": "example",
+      "compress": [
+        "sample"
+      ],
+      "impact": "26 mentions in 12 docs"
+    },
+    {
+      "canonical": "output",
+      "compress": [
+        "result"
+      ],
+      "impact": "17 mentions in 14 docs"
+    }
+  ]
+}
