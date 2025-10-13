@@ -10,26 +10,40 @@ root: true
 
 프랙탈 문서 시스템의 핵심 인프라: 태그 시스템, 파서, 검증 엔진
 
+## Parent #Parent
+
+* [Fractal Document Overview](../overview.md) @type:guide !required - 프랙탈 문서 시스템 개요
+
 # Children #Children
 
-* [Glossary](./glossary.md) @type:reference - 핵심 용어집 (50+ 용어)
-* [Tag System](./tags/README.md) @type:specification - 관계 태그 시스템 (15개 태그)
-* [Parser System](./parser/document-analyzer.md) @type:specification - 문서 분석 파서
-* [Validation Rules](./tags/validation-rules.md) @type:specification - 검증 규칙 엔진 (10개 규칙)
-* [Metadata Annotations](./metadata-annotations.md) @type:specification - 메타데이터 어노테이션 시스템
-* [Symbol System](./symbol-system.md) @type:feature - 심볼 참조 시스템
-* [Hierarchy Management](./hierarchy-management.md) @type:feature - 동적 계층 관리
-* [Workflow](./workflow.md) @type:guide - 5단계 작성 프로세스
-* [Core Principles](./core-principles.md) @type:guide - 6가지 설계 원칙
-* [Template](./template.md) @type:template - 문서 작성 템플릿
-* [Template Guide](./template-guide.md) @type:guide - 템플릿 사용법
-* [Parser Implementation](./parser-implementation.md) @type:specification - 파서 구현 명세
+* [Tag System](./tags/README.md) @type:specification !required - 6-layer 구조 태그 시스템 (15개 태그)
+* [Symbol System](./symbol-system.md) @type:feature !required - 심볼 참조 시스템
+* [Template](./template.md) @type:template !required - 문서 작성 템플릿
+* [Core Principles](./core-principles.md) @type:guide !recommended - 6가지 설계 원칙
+* [Workflow](./workflow.md) @type:guide !recommended - 5단계 작성 프로세스
+* [Template Guide](./template-guide.md) @type:guide !recommended - 템플릿 사용법
+* [Parser Implementation](./parser-implementation.md) @type:specification !optional - 파서 구현 명세
+* [Metadata Annotations](./metadata-annotations.md) @type:specification !optional - 메타데이터 어노테이션 시스템
+* [Hierarchy Management](./hierarchy-management.md) @type:feature !optional - 동적 계층 관리
+
+# Dependencies #Dependencies
+
+* [Tag System](./tags/README.md) @type:specification !required - 태그 시스템은 모든 관계의 기초
+
+# Implements #Implements
+
+* [Parser Implementation](../../src/parsers/markdown/) @type:implementation !required - 마크다운 파서 구현
+* [Fractal Analyzers](../../src/parsers/markdown/FractalDocumentAnalyzer.ts) @type:implementation !required - 문서 분석기
+
+# Tests #Tests
+
+* [Parser Tests](../../tests/parsers/) @type:test !required - 파서 단위 테스트
+* [Fractal Config Tests](../../tests/fractal-config-extensibility.test.ts) @type:test !recommended - 설정 확장성 테스트
 
 # Siblings.Related #Siblings.Related
 
-* [Overview](../overview.md) @type:guide #relation:complementary - 전체 개요
+* [Conventions](../conventions/README.md) @type:convention #relation:complementary - 컨벤션 시스템
 * [Example System](../example/README.md) @type:example #relation:complementary - 실제 적용 예시
-* [Conventions](../conventions/README.md) @type:architecture #relation:complementary - 컨벤션 시스템
 
 # References #References
 

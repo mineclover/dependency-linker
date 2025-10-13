@@ -11,30 +11,35 @@ version: 1.0.0
 
 # Parent #Parent
 
-* [Parser Implementation](../parser-implementation.md) @type:specification - 파서 구현 명세
+* [Core Systems](../README.md) @type:specification - 코어 시스템 개요
 
 # Children #Children
 
-* [Parent Tag](./parent.md) @type:specification - Parent 태그 명세
-* [Children Tag](./children.md) @type:specification - Children 태그 명세
-* [Dependencies Tag](./dependencies.md) @type:specification - Dependencies 태그 명세
-* [Tests Tag](./tests.md) @type:specification - Tests 태그 명세
-* [Examples Tag](./examples.md) @type:specification - Examples 태그 명세
-* [Implements Tag](./implements.md) @type:specification - Implements 태그 명세
-* [Siblings Tags](./siblings.md) @type:specification - Siblings 태그 그룹 명세
-* [Specifications Tag](./specifications.md) @type:specification - Specifications 태그 명세
-* [UseCases Tag](./usecases.md) @type:specification - UseCases 태그 명세
-* [Requirements Tag](./requirements.md) @type:specification - Requirements 태그 명세
-* [API Tag](./api.md) @type:specification - API 태그 명세
-* [Validation Rules](./validation-rules.md) @type:specification - 검증 규칙 명세
+* [Contracts (Layer 1)](./contracts.md) @type:specification !required - 태그 인터페이스 정의
+* [Types (Layer 2)](./types.md) @type:specification !required - 데이터 모델
+* [Functions (Layer 3)](./functions.md) @type:specification !required - 순수 로직
+* [Effects (Layer 4)](./effects.md) @type:specification !required - 부수효과
+* [Pipelines (Layer 5)](./pipelines.md) @type:specification !required - 오케스트레이션
+* [Flows (Layer 6)](./flows.md) @type:specification !required - 문서화 및 설계 이유
 
 # Dependencies #Dependencies
 
-* [Relationship Config](../parser/relationship-config.md) @type:specification !required - 관계 설정 시스템
+* [6-Layer Structure Convention](../../conventions/6-layer-structure.md) @type:convention !required - 6-layer 구조 원칙
 
-# Siblings.Related #Siblings.Related
+# Implements #Implements
 
-* [Document Analyzer](../parser/document-analyzer.md) @type:specification #relation:complementary - 문서 분석기
+* [FractalRelationshipConfig](../../../src/parsers/markdown/FractalRelationshipConfig.ts) @type:implementation !required - 태그 시스템 구현
+* [FractalDocumentAnalyzer](../../../src/parsers/markdown/FractalDocumentAnalyzer.ts) @type:implementation !required - 문서 분석 구현
+* [FractalHeadingTagParser](../../../src/parsers/markdown/FractalHeadingTagParser.ts) @type:implementation !required - 헤딩 태그 파싱 구현
+
+# Tests #Tests
+
+* [Fractal Config Tests](../../../tests/fractal-config-extensibility.test.ts) @type:test !required - 설정 확장성 테스트
+
+# References #References
+
+* [Markdown Specification](https://commonmark.org/) @external:specification - Markdown 앵커 링크 명세
+* [TypeScript Handbook](https://www.typescriptlang.org/docs/) @external:documentation - TypeScript 타입 시스템
 
 ---
 
@@ -42,14 +47,20 @@ version: 1.0.0
 
 ### 목적
 
-프랙탈 문서 시스템에서 사용 가능한 **모든 관계 태그를 중앙에서 관리**합니다.
+프랙탈 문서 시스템의 **15개 관계 태그**를 **6-Layer 구조**로 체계화하여 관리합니다.
+
+**6-Layer 구조**는:
+- ✅ **일정한 복잡도**: 태그 개수 무관하게 항상 6개 파일 (O(1) 복잡도)
+- ✅ **명확한 의존성**: Layer 1 → 2 → 3/4 → 5 → 6 단방향 흐름
+- ✅ **관심사 분리**: 각 레이어가 명확한 책임 (Contract/Type/Logic/Effect/Pipeline/Doc)
+- ✅ **자동화 가능**: contracts.md → types.md 코드 생성 가능
 
 ### 설계 원칙
 
-1. **명시적 등록**: 등록된 태그만 사용 가능
-2. **단일 진실의 원천**: tags/ 디렉토리가 유일한 태그 정의 저장소
-3. **타입 안정성**: DocumentRelationships 인터페이스와 동기화
-4. **확장성**: 새 태그 추가 시 체계적인 프로세스
+1. **Layer 기반 구조**: 파일 증가 대신 레이어 내부 확장 (O(1) 복잡도)
+2. **단방향 의존성**: 상위 레이어만 하위 레이어 참조 (순환 없음)
+3. **타입 안정성**: contracts.md ↔ types.md ↔ 구현 코드 100% 동기화
+4. **확장성**: 새 태그 = 6개 레이어 각각에 섹션 추가
 
 ---
 
@@ -89,6 +100,92 @@ version: 1.0.0
 | `Siblings.Before` | siblingsBefore | 0..N | 이전 단계 |
 | `Siblings.After` | siblingsAfter | 0..N | 다음 단계 |
 | `Siblings.Related` | siblingsRelated | 0..N | 관련 문서 |
+
+---
+
+## 🏗️ 6-Layer 구조
+
+### Layer 구성
+
+```
+Layer 6: flows.md        (Why + How + Architecture)
+          ↑ 의존
+Layer 5: pipelines.md    (Orchestration + Workflows)
+          ↑ 의존
+Layer 3: functions.md    Layer 4: effects.md
+(Pure Logic)             (Side Effects)
+          ↑ 의존 (둘 다)
+Layer 2: types.md        (Data Model)
+          ↑ 의존
+Layer 1: contracts.md    (Interface Contracts)
+```
+
+### 각 레이어 설명
+
+**Layer 1: [Contracts](./contracts.md)** - "무엇을" 정의
+- 15개 태그의 인터페이스 명세
+- 카디널리티, 의미론적 정의, Extension Contract
+- 가장 안정적 (변경 시 전체 시스템 영향)
+
+**Layer 2: [Types](./types.md)** - "어떤 데이터로" 표현
+- TypeScript 타입 정의 (RelationshipItem, DocumentRelationships, etc.)
+- Contract를 데이터 모델로 구체화
+- IDE 자동완성 + 컴파일 타임 검증
+
+**Layer 3: [Functions](./functions.md)** - "어떻게 처리" (순수 로직)
+- parseHeadingTag(), validateCardinality() 등
+- 부수효과 없는 순수 함수 (Pure Functions)
+- 100% 예측 가능, 테스트 용이
+
+**Layer 4: [Effects](./effects.md)** - "외부와 어떻게 상호작용" (부수효과)
+- readDocument(), storeAnalysisResult() 등
+- 파일 I/O, DB 접근, 네트워크 호출
+- 비결정적, 에러 가능
+
+**Layer 5: [Pipelines](./pipelines.md)** - "어떻게 조합" (오케스트레이션)
+- analyzeDocument(), analyzeDirectory() 등
+- Functions + Effects를 조합한 워크플로우
+- 재사용 가능한 분석 파이프라인
+
+**Layer 6: [Flows](./flows.md)** - "왜" + "사용법" (문서화)
+- 설계 이유, 아키텍처 다이어그램, 사용 흐름
+- 마이그레이션 가이드, Best Practices
+- 최상위 레이어 (모든 하위 레이어 의존)
+
+### 왜 6-Layer인가?
+
+**문제**: 기존 15개 개별 파일 구조
+- ❌ 새 태그 = 새 파일 (O(n) 복잡도)
+- ❌ What/How/Why 혼재
+- ❌ 의존성 불명확
+
+**해결**: 6-Layer 구조
+- ✅ 새 태그 = 6개 파일 내부 섹션 추가 (O(1) 복잡도)
+- ✅ 레이어별 관심사 분리
+- ✅ 명확한 단방향 의존성
+
+### 레이어 읽기 순서
+
+**처음 배우는 경우**:
+1. contracts.md → "15개 태그가 무엇인지" 이해
+2. flows.md → "어떻게 사용하는지" 실전 예제
+3. types.md → "데이터 구조" 파악
+4. pipelines.md → "전체 분석 워크플로우" 이해
+
+**구현하는 경우**:
+1. contracts.md → 인터페이스 확인
+2. types.md → 타입 확인
+3. functions.md → 순수 로직 구현
+4. effects.md → I/O 구현
+5. pipelines.md → 조합
+
+**확장하는 경우** (새 태그 추가):
+1. contracts.md에 새 Contract 추가
+2. types.md에 필드 추가
+3. functions.md에 파싱 로직 추가
+4. effects.md에 저장 로직 추가 (필요시)
+5. pipelines.md에 통합 (필요시)
+6. flows.md에 사용 예시 추가
 
 ---
 

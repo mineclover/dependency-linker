@@ -11,19 +11,16 @@ version: 2.0.0
 
 # Parent #Parent
 
-* [Parser Implementation](./core/parser-implementation.md) @type:specification - 파서 구현 명세
+* [Documentation Hub](../README.md) @type:index !required - 프로젝트 전체 문서 인덱스
 
 # Children #Children
 
-* [Symbol System](./core/symbol-system.md) @type:feature - 심볼 시스템
-* [Hierarchy Management](./core/hierarchy-management.md) @type:feature - 계층 관리
-* [Workflow](./core/workflow.md) @type:guide - 작업 흐름
-* [Core Principles](./core/core-principles.md) @type:guide - 핵심 원칙
-* [Template](./core/template.md) @type:template - 실제 작성용 템플릿
-* [Template Guide](./core/template-guide.md) @type:guide - 템플릿 기능 상세 설명
-* [Parser Implementation](./core/parser-implementation.md) @type:specification - 파서 구현 명세
-* [Convention Overview](./conventions/README.md) @type:architecture - 컨벤션 개요
-* [Example](./example/README.md) @type:example - 실제 적용 예시
+* [Core System](./core/README.md) @type:architecture !required - 핵심 시스템 (심볼, 계층, 원칙, 템플릿)
+* [Conventions](./conventions/README.md) @type:convention !required - 문서 작성 컨벤션
+* [CLI Tools](./cli/README.md) @type:tools !optional - 명령줄 도구
+* [Features](./features/README.md) @type:features !optional - 확장 기능
+* [Examples](./example/README.md) @type:examples !recommended - 실제 적용 예시
+* [Glossary](./glossary/README.md) @type:reference !optional - 용어 정의
 
 # Dependencies #Dependencies
 

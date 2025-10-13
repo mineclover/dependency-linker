@@ -64,6 +64,13 @@ Advanced TypeScript Dependency Analysis Tool의 완전한 문서 인덱스입니
 **프로젝트 가이드**
 - [Document Expansion Guide](./guides/document-expansion-guide.md) - 프랙탈 문서 확장 방법론
 
+### 🔷 [nextFractal](./nextFractal/)
+**Fractal Document System**
+- [Overview](./nextFractal/overview.md) - 프랙탈 문서 시스템 개요
+- [Core System](./nextFractal/core/README.md) - 핵심 시스템 (태그, 파서, 검증)
+- [Conventions](./nextFractal/conventions/README.md) - 문서 작성 컨벤션
+- [Examples](./nextFractal/example/README.md) - 실제 적용 예시
+
 ## 🚀 빠른 시작
 
 ### 새로운 사용자
@@ -133,3 +140,4 @@ Advanced TypeScript Dependency Analysis Tool의 완전한 문서 인덱스입니
 * [Reference](./08-reference/README.md)
 * [Testing Guide](./test-fractal-docs/testing-guide.md)
 * [Project Guides](./guides/README.md)
+* [Fractal Document System](./nextFractal/overview.md)

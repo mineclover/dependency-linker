@@ -1,6 +1,34 @@
+---
+id: fractal-examples
+type: example
+status: stable
+version: 1.0.0
+---
+
 # 프랙탈 문서 구조 - 예제
 
 `#labs` 태그와 심볼 참조 시스템을 보여주는 최소 예제입니다.
+
+## Parent #Parent
+
+* [Fractal Document Overview](../overview.md) @type:guide !required - 프랙탈 문서 시스템 개요
+
+## Children #Children
+
+* [Contracts](./contracts.md) @type:example !required - UserCreationFlow 계약 예제
+* [Types](./types.md) @type:example !required - User, Profile 타입 예제
+* [Functions](./functions.md) @type:example !required - 검증 함수 예제
+* [Symbol Index](./symbol.md) @type:index !optional - 자동 생성 심볼 인덱스
+
+## Dependencies #Dependencies
+
+* [Symbol System](../core/symbol-system.md) @type:feature !required - 심볼 참조 시스템
+* [6-Layer Structure](../conventions/6-layer-structure.md) @type:convention !required - 6-layer 구조 컨벤션
+
+## Siblings.Related #Siblings.Related
+
+* [Core System](../core/README.md) @type:architecture #relation:complementary - 핵심 시스템
+* [Conventions](../conventions/README.md) @type:convention #relation:complementary - 컨벤션 시스템
 
 ---
 

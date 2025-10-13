@@ -3,7 +3,6 @@ id: fractal-glossary-index
 type: reference
 status: stable
 version: 2.1.0
-root: true
 ---
 
 # 프랙탈 용어집 (Fractal Glossary)
@@ -11,6 +10,10 @@ root: true
 프랙탈 문서 시스템의 모든 용어를 문서 단위로 관리합니다. 각 용어는 독립적인 프랙탈 문서입니다.
 
 **통계**: 35개 용어 등록 (Essential: 8개, Important: 19개, Reference: 8개)
+
+## Parent #Parent
+
+* [Fractal Document Overview](../overview.md) @type:guide !required - 프랙탈 문서 시스템 개요
 
 # Children #Children
 
@@ -20,10 +23,20 @@ root: true
 * [Validation System](./validation/README.md) @type:reference - 검증 시스템 (6개)
 * [Metadata System](./metadata/README.md) @type:reference - 메타데이터 (5개)
 
+# Dependencies #Dependencies
+
+* [Tag System](../core/tags/README.md) @type:specification !required - 15개 태그 정의
+* [Core System](../core/README.md) @type:architecture !required - 핵심 시스템
+
 # Siblings.Related #Siblings.Related
 
-* [Glossary System Specification](../core/glossary-system.md) @type:specification - 용어집 시스템 명세
-* [Legacy Glossary](../core/glossary.md) @type:reference - 기존 용어집 (단일 파일)
+* [Core System](../core/README.md) @type:architecture #relation:complementary - 핵심 시스템
+* [Conventions](../conventions/README.md) @type:convention #relation:complementary - 컨벤션 시스템
+
+# References #References
+
+* [Markdown Specification](https://commonmark.org/) @external:specification - Markdown 링크 명세
+* [YAML Specification](https://yaml.org/spec/) @external:specification - Frontmatter 명세
 
 ---
 

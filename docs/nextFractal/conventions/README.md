@@ -1,6 +1,31 @@
+---
+id: fractal-conventions
+type: convention
+status: stable
+version: 1.0.0
+---
+
 # 프랙탈 문서 구조 - 컨벤션 개요
 
 프랙탈 구조를 실현하기 위한 다양한 컨벤션들을 탐색하고 정의합니다.
+
+## Parent #Parent
+
+* [Fractal Document Overview](../overview.md) @type:guide !required - 프랙탈 문서 시스템 개요
+
+## Children #Children
+
+* [Heading Tag Convention](./heading-tag-convention.md) @type:convention !required - 헤딩 태그 작성 규칙
+* [6-Layer Structure](./6-layer-structure.md) @type:convention !required - 소프트웨어 아키텍처용 6-layer 구조
+
+## Dependencies #Dependencies
+
+* [Tag System](../core/tags/README.md) @type:specification !required - 태그 시스템 명세
+
+## Siblings.Related #Siblings.Related
+
+* [Core System](../core/README.md) @type:architecture #relation:complementary - 핵심 시스템
+* [Examples](../example/README.md) @type:example #relation:complementary - 실제 적용 예시
 
 ---
 
