@@ -1,4 +1,39 @@
+---
+id: fractal-document-overview
+type: guide
+status: stable
+version: 2.0.0
+---
+
 # 프랙탈 문서 구조 - 개요
+
+프랙탈 문서 시스템의 핵심 개념과 철학을 설명합니다.
+
+# Parent #Parent
+
+* [Fractal Documentation System](../fractal/meta/parser-implementation.md) @type:specification - 프랙탈 문서 시스템 명세
+
+# Children #Children
+
+* [Template](./core/template.md) @type:template - 실제 작성용 템플릿
+* [Template Guide](./core/template-guide.md) @type:guide - 템플릿 기능 상세 설명
+* [Convention Overview](./conventions/README.md) @type:architecture - 컨벤션 개요
+* [Example](./example/README.md) @type:example - 실제 적용 예시
+
+# Dependencies #Dependencies
+
+* [FractalDocumentAnalyzer](../fractal/meta/parser-implementation.md) @type:specification !required - 문서 분석 파서 명세
+
+# Siblings.Related #Siblings.Related
+
+* [6-Layer Structure](./conventions/6-layer-structure.md) @type:convention #relation:complementary - Software architecture용 컨벤션
+
+# References #References
+
+* [Markdown Specification](https://commonmark.org/) @external:specification - Markdown 명세
+* [YAML Specification](https://yaml.org/spec/) @external:specification - YAML 명세
+
+---
 
 ## 🎯 기본 컨셉
 
@@ -238,6 +273,29 @@ feature/
 
 ---
 
+## 📋 기본 의존성 분석 호환 템플릿
+
+프랙탈 문서는 **기본적인 의존성 추적**을 지원하는 템플릿을 기반으로 합니다.
+
+### 템플릿 구성
+
+템플릿은 다음 요소로 구성됩니다:
+
+1. **YAML Frontmatter**: 문서 메타데이터 (id, type, status, version)
+2. **Heading 태그**: 문서 간 관계 정의 (`#Parent`, `#Children`, `#Dependencies` 등)
+3. **메타데이터**: 관계 항목에 추가 정보 (`@type:value`, `!strength`, `@external:domain`)
+4. **심볼 정의**: `#labs` 태그로 실험적 심볼 표시
+
+### 자동 분석 지원
+
+이 템플릿은 [FractalDocumentAnalyzer](../fractal/meta/parser-implementation.md)와 호환되어 자동으로:
+- 문서 간 의존성 그래프 생성
+- 순환 의존성 검증
+- 관계 타입별 분류
+- 메타데이터 추출 및 검증
+
+---
+
 ## 🔑 핵심 원칙
 
 ### 1. 자기 유사성 (Self-Similarity)
@@ -295,9 +353,10 @@ sub-feature/            # 새로운 심볼 포인트들
 **원칙**: 모든 의존성은 명시적으로 문서화
 
 ```markdown
-## Dependencies
-- [SymbolA](path#symbol) - 역할 설명
-- [SymbolB](path#symbol) - 역할 설명
+# Dependencies #Dependencies
+
+* [SymbolA](path#symbol) - 역할 설명
+* [SymbolB](path#symbol) - 역할 설명
 ```
 
 ---
@@ -382,13 +441,6 @@ sub-feature/            # 새로운 심볼 포인트들
 - Import/Export를 통한 명시적 의존성 관리처럼
 
 **지식도 코드처럼 관리될 수 있습니다.**
-
----
-
-## 🔗 관련 문서
-
-- **다음**: [컨벤션 개요](./conventions/README.md) - 프랙탈 구조를 실현하는 다양한 컨벤션
-- **구체적 적용**: [6-Layer 구조](./conventions/6-layer-structure.md) - Software architecture용 컨벤션
 
 ---
 

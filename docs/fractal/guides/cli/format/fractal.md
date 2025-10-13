@@ -6,11 +6,11 @@ status: "active"
 
 # fractal - Fractal 문서 검증
 
-**명령어**: Fractal 문서 구조 검증 및 그래프 생성
+**명령어**: Fractal 문서 구조 검증 및 관계 그래프 시각화
 
 ## 개요
 
-`fractal` 명령어는 Fractal 문서 시스템의 계층 구조, Parent/Children 링크, 순환 참조를 검증하고 문서 그래프를 생성합니다.
+`fractal` 명령어는 프랙탈 문서 구조를 분석하고 검증합니다. FractalDocumentAnalyzer를 기반으로 정규식 파싱을 사용하여 YAML frontmatter, 관계 태그, 링크 형식을 검증합니다.
 
 # Parent #Parent
 
@@ -21,27 +21,29 @@ status: "active"
 * [markdown](./markdown.md) - Markdown 파일 분석
 * [Namespace Commands](../namespace/README.md) - 계층 구조 관리
 
+# Dependencies #Dependencies
+
+* [Parser Implementation](../../../../meta/parser-implementation.md) @type:implementation !required - FractalDocumentAnalyzer 사용
+
 ---
 
 ## 기본 사용법
 
 ```bash
-npm run cli -- fractal [options]
+dependency-linker fractal [options]
 ```
 
-## 옵션
+## 옵션 (현재 구현)
 
-| 옵션 | 설명 | 기본값 |
-|------|------|--------|
-| `--validate <file>` | 단일 문서 검증 | - |
-| `--validate-batch <directory>` | 배치 검증 | - |
-| `--graph` | 문서 그래프 생성 | false |
-| `--check-cycles` | 순환 참조 검출 | false |
-| `--check-orphans` | 고아 문서 검출 | false |
-| `--stats` | 구조 통계 | false |
-| `--output <file>` | 출력 파일 | - |
-| `--format <format>` | 출력 형식 (json, svg, html, dot) | json |
-| `--fix` | 자동 수정 시도 | false |
+| 옵션 | 설명 | 타입 |
+|------|------|------|
+| `--validate <file>` | 단일 문서 검증 | string |
+| `--graph <file>` | 관계 그래프 출력 | string |
+| `--batch <directory>` | 배치 검증 | string |
+| `--format <format>` | 출력 형식 (text\|json) | text\|json |
+| `--local` | 3-hop 로컬 관계만 표시 | boolean |
+| `--recursive` | 디렉토리 재귀 스캔 | boolean |
+| `-v, --verbose` | 상세 출력 | boolean |
 
 ## Fractal 문서 구조
 
@@ -94,58 +96,91 @@ Main content...
 - `draft`: 작성 중인 문서
 - `deprecated`: 더 이상 사용하지 않는 문서
 
-## 사용 시나리오
+## 기능 1: 단일 문서 검증 (--validate)
 
-### 1. 단일 문서 검증
+### 목적
+
+프랙탈 문서 구조 및 관계 검증
+
+### 검증 항목
+
+- ✅ YAML frontmatter (id, type, status 필수)
+- ✅ Parent 관계 (정확히 1개, Root 제외)
+- ✅ Children 관계
+- ✅ Dependencies 관계
+- ✅ 링크 형식 (`* [Title](path) - description`)
+- ✅ 순환 참조 감지
+
+### 예시: 정상 문서
 
 ```bash
-# 기본 검증
-npm run cli -- fractal --validate "docs/fractal/guides/cli/README.md"
-
-# 자동 수정 포함
-npm run cli -- fractal --validate "docs/fractal/guides/cli/README.md" --fix
-
-# 상세 출력
-npm run cli -- fractal --validate "docs/fractal/guides/cli/README.md" --verbose
+dependency-linker fractal --validate docs/fractal/systems/README.md
 ```
 
-**출력 예시**:
+**출력**:
 ```
-✅ Fractal Document Validation: guides/cli/README.md
+🔍 Validating fractal document: docs/fractal/systems/README.md
 
-Frontmatter:
-  ✅ id: "fractal/guides/cli"
-  ✅ type: "catalog"
-  ✅ status: "active"
+📄 Document: fractal/systems/README
+   Type: category
+   Status: active
 
-Structure:
-  ✅ Title (H1): CLI Guides
-  ✅ Parent section found
-  ✅ Children section found
-  ✅ Siblings.Related section found
-  ✅ Last Updated date present
+✅ Validation: PASSED
 
-Parent Links:
-  ✅ ../README.md exists
-  ✅ Bullet format correct
-  ✅ Back-reference verified
+📊 Relationships:
+   Parent: 1
+   Dependencies: 0
+   Children: 3
+   Siblings: 0
 
-Children Links (6 children):
-  ✅ ./analysis/README.md exists
-  ✅ ./rdf/README.md exists
-  ✅ ./namespace/README.md exists
-  ✅ ./inference/README.md exists
-  ✅ ./performance/README.md exists
-  ✅ ./format/README.md exists
-  ✅ All bullet formats correct
+💡 Document Structure:
+   ↑ Parent
+     [Root Documentation](../README.md) @category
 
-Siblings Links (2 siblings):
-  ✅ ../core/README.md exists
-  ✅ ../features/README.md exists
-
-Validation Result: PASS ✅
-No issues found.
+   ↓ Children
+     [Core Systems](./core/README.md) @category
+     [Parsers](./parsers/README.md) @category
+     [Types](./types/README.md) @category
 ```
+
+### 예시: 오류 있는 문서
+
+```bash
+dependency-linker fractal --validate docs/example-broken.md -v
+```
+
+**출력**:
+```
+🔍 Validating fractal document: docs/example-broken.md
+
+📄 Document: fractal/example
+   Type: guide
+   Status: draft
+
+❌ Validation: FAILED
+
+🚨 Errors:
+   [1] Missing required frontmatter field: id
+   [2] Parent section must have exactly 1 item (found: 0)
+   [3] Invalid link format: "See also: guide.md"
+
+⚠️  Warnings:
+   [1] Missing description in parent link
+   [2] Children section is empty
+
+📋 Detailed Information:
+   Sections: 8
+   Parent links: 0
+   Dependencies: 2
+   Children: 0
+```
+
+### Verbose 모드 (-v)
+
+상세 정보 출력:
+- 섹션 수
+- 각 관계 타입별 링크 수
+- 메타데이터 상세 정보
 
 ### 2. 배치 검증
 
