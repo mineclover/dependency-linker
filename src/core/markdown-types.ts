@@ -82,6 +82,8 @@ export interface MarkdownDependency {
 		language?: string;
 		/** Anchor/hash fragment */
 		anchor?: string;
+		/** Symbol name (for symbol-reference type) */
+		symbol?: string;
 	};
 }
 
@@ -174,6 +176,48 @@ export function parseUrl(url: string): { path: string; anchor?: string } {
 		path: url.substring(0, hashIndex),
 		anchor: url.substring(hashIndex + 1),
 	};
+}
+
+/**
+ * Check if an anchor looks like a symbol reference rather than a section heading
+ * Detects patterns like: MyClass, myFunction, get_user_data, handleClick
+ */
+export function isSymbolAnchor(anchor: string): boolean {
+	if (!anchor) return false;
+
+	// Symbol patterns:
+	// 1. PascalCase: MyClass, TypeScriptParser
+	// 2. camelCase: myFunction, handleClick
+	// 3. snake_case: get_user_data, parse_markdown
+	// 4. Function signatures: myFunction(), getData(params)
+	// 5. Class members: MyClass.method, MyClass::method
+
+	// Section headings typically use kebab-case or lowercase-with-dashes
+	// Examples: installation, getting-started, api-reference
+
+	// Positive indicators (symbol-like):
+	const symbolPatterns = [
+		/^[A-Z][a-zA-Z0-9]*$/, // PascalCase (MyClass, TypeScript)
+		/^[a-z_][a-zA-Z0-9_]*\([^)]*\)$/, // function with parens (myFunc(), getData(x, y))
+		/^[a-z_][a-z0-9_]*_[a-z0-9_]+$/, // snake_case with underscores (get_user_data)
+		/^[A-Z][a-zA-Z0-9]*\.[a-zA-Z0-9]+/, // Class.method
+		/^[A-Z][a-zA-Z0-9]*::[a-zA-Z0-9]+/, // Class::method
+		/^[a-z][a-zA-Z0-9]*[A-Z]/, // camelCase with uppercase (myFunction, handleClick)
+	];
+
+	// Negative indicators (section heading-like):
+	const headingPatterns = [
+		/^[a-z][a-z0-9-]*$/, // kebab-case or all lowercase (installation, api-reference)
+		/^[a-z\s]+$/, // all lowercase with only spaces (typical prose section heading)
+	];
+
+	// If matches heading pattern, not a symbol
+	if (headingPatterns.some(pattern => pattern.test(anchor))) {
+		return false;
+	}
+
+	// If matches symbol pattern, it's a symbol
+	return symbolPatterns.some(pattern => pattern.test(anchor));
 }
 
 /**

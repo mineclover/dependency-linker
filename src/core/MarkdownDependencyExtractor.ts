@@ -18,6 +18,7 @@ import {
 	extractFrontMatter,
 	isAnchorLink,
 	isExternalUrl,
+	isSymbolAnchor,
 	MARKDOWN_PATTERNS,
 	normalizeMarkdownPath,
 	parseUrl,
@@ -157,6 +158,24 @@ function extractLinks(filePath: string, lines: string[]): MarkdownDependency[] {
 			// Parse path and anchor
 			const { path, anchor } = parseUrl(url);
 			const normalizedPath = normalizeMarkdownPath(path);
+
+			// Check if anchor looks like a symbol reference
+			// Examples: [MyClass](./file.ts#MyClass), [method](./api.md#handleClick)
+			if (anchor && isSymbolAnchor(anchor)) {
+				return {
+					from: filePath,
+					to: normalizedPath,
+					type: "symbol-reference" as MarkdownDependencyType,
+					location: { line: lineNum, column: col },
+					text,
+					metadata: {
+						symbol: anchor,
+						title,
+						// Keep anchor for backward compatibility
+						anchor
+					},
+				};
+			}
 
 			return {
 				from: filePath,

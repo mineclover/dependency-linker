@@ -23,35 +23,65 @@
 ### 1. 주제 결정
 작업, 연구, 계획 수립 등에 대한 특정 주제가 결정됩니다.
 
-### 2. Lab Node (연구 노드) 생성
-주제 안에서 여러 **Lab Node**를 생성하면서 Reflection을 진행합니다.
+### 2. 실험적 심볼 생성 (`#labs` 태그)
+Layer 파일 내에서 **`#labs` 태그**를 붙여 실험적 노드를 표시합니다.
 
-```
-주제/
-├── lab-node-1.md    # 탐색 및 실험
-├── lab-node-2.md    # 대안 검토
-└── lab-node-3.md    # 프로토타입
-```
+```markdown
+<!-- contracts.md -->
+## CreateUserCommand #labs
 
-### 3. 노드 안정화 → 심볼 적용
-선정된 대상은 **노드 안정화**를 거친 후 **심볼**에 적용됩니다.
+실험적인 사용자 생성 커맨드입니다. (탐색 중)
 
-```
-주제/
-├── labs/            # 연구 노드들
-└── symbol.md        # 안정화된 심볼
+**대안 1**: 단일 필드 커맨드
+**대안 2**: 다중 단계 커맨드
 ```
 
-### 4. 기능 확장
+### 3. 노드 안정화 → 태그 제거
+선정된 대상은 **노드 안정화**를 거친 후 **`#labs` 태그를 제거**합니다.
+
+```markdown
+<!-- contracts.md -->
+## CreateUserCommand
+
+사용자 생성 요청을 나타내는 커맨드입니다. (안정화됨)
+
+**구현**: [코드 참조](../../src/commands/CreateUserCommand.ts)
+```
+
+### 4. 심볼 인덱스 자동 생성 (`symbol.md`)
+`symbol.md`는 **자동 생성되는 인덱스 파일**로, 모든 심볼을 경로와 함께 모읍니다.
+
+```markdown
+<!-- symbol.md (자동 생성) -->
+# Symbol Index
+
+## Labs (실험적)
+- [CreateUserCommand #labs](./contracts.md#createusercommand) - `contracts.md`
+- [ExperimentalValidator #labs](./types.md#experimentalvalidator) - `types.md`
+
+## Stable (안정화)
+- [User](./types.md#user) - `types.md`
+- [Address](./types.md#address) - `types.md`
+- [createUser](./functions.md#createuser) - `functions.md`
+- [saveUser](./effects.md#saveuser) - `effects.md`
+
+**목적**:
+- 중복 심볼 검지
+- 전체 심볼 목록 한눈에 파악
+- 실험적/안정 심볼 구분
+```
+
+### 5. 기능 확장
 내부적으로 기능의 고도화가 필요해지면, 또 다른 **심볼 포인트**를 생성하며 확장합니다.
 
 ```
-symbol/
+feature/
 ├── contracts.md
 ├── types.md
 ├── functions.md
-├── sub-symbol-1/    # 새로운 심볼 포인트
-└── sub-symbol-2/    # 새로운 심볼 포인트
+├── symbol.md          # 자동 생성 인덱스
+├── sub-feature-1/     # 새로운 심볼 포인트
+└── sub-feature-2/     # 새로운 심볼 포인트
 ```
 
 ---
@@ -113,16 +143,73 @@ shared/
 
 코드에서 메서드를 노출하듯, 문서에서도 **심볼을 명시적으로 노출**합니다.
 
-**형식**:
+**형식**: 마크다운 heading을 심볼로 활용
 ```markdown
-[symbol](path/to/document.md#symbol-name)
+## User Type           ← 심볼 정의 (Heading)
+
+[User Type](./types.md#user-type)   ← 심볼 참조 (Heading anchor)
 ```
 
-**예시**:
-```markdown
-이 기능은 [UserValidator](../validators/user.md#validate) 심볼을 사용합니다.
+### Layer 파일 내용 구성
 
-구현은 [createUser](./functions.md#createUser) 참조.
+각 Layer 파일(예: `contracts.md`, `types.md`)은 다음과 같이 구성됩니다:
+
+**구조**:
+- **Heading**: 심볼 정의 (`#labs` 태그로 실험적 노드 표시)
+- **설명**: 심볼에 대한 상세 설명
+- **참조 링크**: 문서 또는 코드 참조
+
+**실험적 심볼 예시** (`#labs` 태그):
+```markdown
+<!-- contracts.md -->
+## CreateUserCommand #labs
+
+실험적인 사용자 생성 커맨드입니다. (탐색 중)
+
+**대안 1**: 단일 필드 커맨드
+**대안 2**: 다중 단계 커맨드
+
+### 필드 (임시)
+- `username`: 사용자명
+- `email`: 이메일 주소
+```
+
+**안정화된 심볼 예시** (태그 없음):
+```markdown
+<!-- contracts.md -->
+## UpdateUserCommand
+
+사용자 정보 업데이트 커맨드입니다. (안정화됨)
+
+**구현**: [코드 참조](../../src/commands/UpdateUserCommand.ts)
+**타입 의존성**: [User](./types.md#user)
+
+### 필드
+- `userId`: 사용자 ID
+- `updates`: 업데이트할 필드 맵
+```
+
+**자동 생성되는 심볼 인덱스** (`symbol.md`):
+```markdown
+<!-- symbol.md (자동 생성) -->
+# Symbol Index
+
+## Labs (실험적)
+- [CreateUserCommand #labs](./contracts.md#createusercommand) - `contracts.md`
+- [ExperimentalValidator #labs](./types.md#experimentalvalidator) - `types.md`
+
+## Stable (안정화)
+- [UpdateUserCommand](./contracts.md#updateusercommand) - `contracts.md`
+- [User](./types.md#user) - `types.md`
+- [Address](./types.md#address) - `types.md`
+- [createUser](./functions.md#createuser) - `functions.md`
+- [updateUser](./functions.md#updateuser) - `functions.md`
+
+**목적**:
+- 중복 심볼 검지
+- 전체 심볼 목록 한눈에 파악
+- 실험적/안정 심볼 구분
+- 심볼별 경로 추적
 ```
 
 ### 계층적 심볼 접근
@@ -130,13 +217,23 @@ shared/
 ```
 feature/
 ├── contracts.md
-│   └── #CreateUserCommand       # 심볼 노출
+│   ## CreateUserCommand         # Heading = 심볼
+│
 ├── types.md
-│   └── #User                    # 심볼 노출
+│   ## User                       # Heading = 심볼
+│
 └── functions.md
-    └── #createUser              # 심볼 노출
-        → [User](./types.md#User)                    # 같은 컨테이너
-        → [Validator](../shared/validators.md#User)  # 상위 컨테이너
+    ## createUser                 # Heading = 심볼
+    Uses:
+    - [User](./types.md#user)                          # 같은 컨테이너
+    - [Validator](../shared/validators.md#uservalidator)  # 상위 컨테이너
+```
+
+**Heading anchor 규칙**:
+```markdown
+## User Type      → #user-type
+## createUser     → #createuser
+## API Endpoint   → #api-endpoint
 ```
 
 ---
@@ -182,14 +279,16 @@ Container (Depth N):
 ```
 
 ### 5. Lab-Symbol 흐름 (Lab-Symbol Flow)
-**원칙**: 탐색 → 안정화 → 심볼화
+**원칙**: 탐색 → 안정화 → 인덱스화
 
 ```
-labs/              # 실험 및 탐색
-    ↓ (선정 및 안정화)
-symbol.md          # 안정화된 구현
+contracts.md
+├── ## SymbolA #labs    # 실험 및 탐색
+├── ## SymbolB          # 안정화된 구현
+    ↓
+symbol.md (자동 생성)   # 전체 심볼 인덱스
     ↓ (기능 고도화 필요시)
-sub-symbols/       # 새로운 심볼 포인트들
+sub-feature/            # 새로운 심볼 포인트들
 ```
 
 ### 6. 명시적 의존성 (Explicit Dependency)
@@ -215,7 +314,7 @@ sub-symbols/       # 새로운 심볼 포인트들
 
 ### 3. 탐색과 구현의 혼재
 **문제**: 실험적 내용과 안정화된 구현이 섞여 혼란
-**해결**: Lab Node와 Symbol의 명확한 분리
+**해결**: `#labs` 태그로 실험적/안정 심볼 명확히 구분
 
 ### 4. 추상화 수준 불일치
 **문제**: 너무 세세하거나 너무 추상적인 문서들이 뒤섞임
@@ -235,9 +334,10 @@ sub-symbols/       # 새로운 심볼 포인트들
 - **재사용 극대화**: 공유 심볼 쉽게 발견
 
 ### 아키텍트 관점
-- **지식 구조화**: Lab Node → Symbol 흐름으로 체계적 정리
+- **지식 구조화**: `#labs` 태그 → 안정화 흐름으로 체계적 정리
 - **확장 용이성**: 심볼 포인트 기반 모듈화
 - **리팩토링 가능**: 계층 조정으로 구조 개선
+- **자동 인덱싱**: `symbol.md`로 중복 검지 및 전체 파악
 
 ### 조직 관점
 - **지식 공유**: 공유 심볼로 중복 작업 방지
@@ -255,8 +355,9 @@ sub-symbols/       # 새로운 심볼 포인트들
 시스템 전체 개요에서 시작해, 필요한 심볼까지 계층적 탐색 가능
 
 ### 동적 진화
-- Lab Node에서 실험
-- 안정화 후 Symbol로 승격
+- `#labs` 태그로 실험
+- 안정화 후 태그 제거
+- `symbol.md`로 자동 인덱싱
 - 재사용성 발견 시 계층 상승
 - 지속적 구조 개선
 
@@ -269,7 +370,8 @@ sub-symbols/       # 새로운 심볼 포인트들
 프랙탈 문서 구조는 단순히 정적인 문서 조직이 아닙니다.
 
 **동적으로 진화하는 지식 시스템**입니다:
-- 실험 → 안정화 (Lab → Symbol)
+- 실험 → 안정화 (`#labs` 태그 → 태그 제거)
+- 인덱스 자동 생성 (`symbol.md`)
 - 지역 → 공유 (계층 상승)
 - 추상 → 구체 (계층 하강)
 - 의존성 추적 (심볼 참조)

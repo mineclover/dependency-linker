@@ -1,7 +1,8 @@
 # Glossary
 
 **Generated**: 2025-10-13
-**Total Terms**: 392
+**Total Terms**: 394
+**Last Updated**: 2025-10-13 (Phase 8: Symbol Anchor Detection)
 
 This glossary contains key concepts extracted from the documentation with their frequencies and definitions.
 
@@ -3146,6 +3147,41 @@ Appears in 1 documents with 5 mentions.
 ---
 
 ## Parser
+
+### symbol anchor
+**Also known as**: 심볼 앵커, code symbol anchor
+
+**Usage**: New in Phase 8
+
+A hash-anchor in a markdown link that references a specific code symbol rather than a document section. Detected by pattern matching for naming conventions like PascalCase, camelCase, snake_case, and function signatures.
+
+**Examples**:
+- `[MyClass](./parser.ts#MyClass)` - PascalCase class name
+- `[getUserData](./utils.ts#getUserData)` - camelCase function
+- `[parse_markdown](./parser.py#parse_markdown)` - snake_case function
+- `[Parser.parse](./parser.ts#Parser.parse)` - Class method
+
+**Related**: section heading anchor, markdown dependency, symbol reference
+
+---
+
+### section heading anchor
+**Also known as**: 섹션 헤딩 앵커, section anchor
+
+**Usage**: New in Phase 8
+
+A hash-anchor in a markdown link that references a document section heading rather than a code symbol. Typically uses kebab-case or lowercase naming conventions.
+
+**Examples**:
+- `[Installation](#installation)` - lowercase section
+- `[Getting Started](#getting-started)` - kebab-case section
+- `[API Reference](./docs.md#api-reference)` - kebab-case in other file
+
+**Detection**: Anchors using kebab-case, lowercase-only, or containing spaces are treated as section headings, not code symbols.
+
+**Related**: symbol anchor, markdown link, documentation navigation
+
+---
 
 ### last
 

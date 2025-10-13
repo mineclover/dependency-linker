@@ -471,6 +471,42 @@ features/rdf-addressing/
 
 ---
 
+### 11. [Dependency Rules System](./dependency-rules/)
+**핵심**: 아키텍처 규칙 검증 시스템 - 의존성 규칙 정의, 검증, 리포팅
+
+**Status**: 🚧 In Development (Phase 1: Discovery 완료)
+
+**CLI Commands**:
+- `npm run cli -- rules --validate` - 의존성 규칙 검증 (예정)
+- `npm run cli -- rules --report` - 위반 사항 리포트 생성 (예정)
+- `npm run cli -- rules --list` - 정의된 규칙 목록 조회 (예정)
+
+**Implementation** (예정):
+- **CLI Entry**: `src/cli/main.ts#rules` - 규칙 검증 명령어
+- **Rule Engine**: `src/rules/RuleEngine.ts` - 규칙 실행 엔진
+- **Rule Definitions**: `features/dependency-rules/discovery/rules/` - 규칙 정의 (Fractal 형식)
+- **Violation Reporter**: `src/rules/ViolationReporter.ts` - 위반 사항 리포팅
+
+**Rule Catalog** (Phase 1 완료):
+- **No Circular Dependencies** (🔴 Critical) - 순환 의존성 검증
+- **Layer Direction** (🟡 Warning) - 계층 간 의존성 방향 검증
+- **Namespace Isolation** (🟡 Warning) - 네임스페이스 격리 검증
+
+**Key Features**:
+- **Fractal 문서 형식**: 규칙을 자기 서술적 마크다운으로 정의
+- **명세 기반 검증**: 코드 변경 없이 규칙 추가 가능
+- **수평적 확장**: 새 규칙 = 새 .rule.md 파일 추가
+- **심각도 분류**: Critical/Warning/Info 수준 지원
+- **자동화 가능**: CI/CD 파이프라인 통합 가능
+
+**Use Cases**:
+- 아키텍처 규칙 자동 검증 (순환 의존성 금지)
+- 계층형 아키텍처 강제 (Domain → Presentation 의존성 금지)
+- 네임스페이스 격리 검증 (config → source 의존성 금지)
+- 의존성 품질 게이트 (CI/CD 통합)
+
+---
+
 ## 🔄 **CLI 핵심 기능**
 
 ### **1. 분석 환경 설정 (Namespace Config)**
@@ -779,6 +815,7 @@ Symbols → Group by RDF → Check Duplicates → Resolve Conflicts
 - **[Type Management](./type-management/)** - 🆕 노드 타입 & 엣지 타입 관리 컨벤션
 - [Scenario System](./scenario-system/) - 시나리오 기반 분석 아키텍처
 - [Namespace-Scenario Integration](./namespace-scenario-integration/) - 수평적 확장 시스템
+- **[Dependency Rules System](./dependency-rules/)** - 🆕 아키텍처 규칙 검증 시스템
 
 ### Technical Documentation
 - [Pipeline Integration](./PIPELINE_INTEGRATION.md) - 🆕 파이프라인 통합 계획 (RDF/Unknown/Inference)

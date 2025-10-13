@@ -1,6 +1,6 @@
 {
 	"name": "@context-action/dependency-linker",
-	"version": "2.3.0",
+	"version": "3.1.0",
 	"description": "Advanced TypeScript Dependency Analysis Tool - High-performance AST analysis with type safety, namespace management, compliance checking, and intelligent caching. Built for large-scale projects with 10,000+ files/sec processing capability.",
 	"main": "dist/index.js",
 	"types": "dist/index.d.ts",

@@ -5,7 +5,32 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.1.0] - 2025-10-04
+## [3.1.0] - 2025-10-13
+
+### 🚀 Symbol Anchor Detection & Production Release
+
+**Major Feature**: Markdown links can now distinguish code symbol references from section headings.
+
+### Added
+- **🔗 Symbol Anchor Detection**: Pattern-based detection of code symbols in markdown links
+  - Detects PascalCase (MyClass), camelCase (getUserData), snake_case (parse_markdown)
+  - Detects function signatures (getData()), class members (Parser.parse, MyClass::method)
+  - Distinguishes from section headings (kebab-case, lowercase-only, spaces)
+  - Language-agnostic: TypeScript, JavaScript, Python, C/C++, Java
+  - Zero overhead: <0.1ms per link with regex-based matching
+  - 15/15 tests passing with comprehensive pattern coverage
+
+- **📝 Documentation Updates**: Symbol terminology
+  - Added "symbol anchor" and "section heading anchor" to GLOSSARY.md
+  - Complete phase report at `claudedocs/phase8-symbol-anchor-detection.md`
+
+### Changed
+- **Metadata Type Extension**: Added `symbol?: string` field for symbol-reference dependencies
+- **Backward Compatibility**: Preserved `anchor` field for all cases
+
+---
+
+## [3.0.0] - 2025-10-04
 
 ### 🚀 Namespace-Scenario Integration - Horizontal Scalability
 

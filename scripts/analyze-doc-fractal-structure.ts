@@ -69,8 +69,13 @@ async function analyzeDocument(
 
 async function main() {
   console.log("🔍 Analyzing Fractal Documentation Structure...\n");
-  
-  const docsDir = path.join(__dirname, "../docs");
+
+  // CLI 인자로 디렉토리 지정 가능 (기본값: docs/)
+  const targetDir = process.argv[2] || path.join(__dirname, "../docs");
+  const docsDir = path.isAbsolute(targetDir) ? targetDir : path.join(__dirname, "..", targetDir);
+
+  console.log(`📁 Target directory: ${path.relative(path.join(__dirname, ".."), docsDir)}\n`);
+
   const analyzer = new FractalDocumentAnalyzer();
   
   // Find all markdown files

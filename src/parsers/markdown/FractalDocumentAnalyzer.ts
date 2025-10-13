@@ -6,6 +6,10 @@
 import * as path from "node:path";
 import * as yaml from "js-yaml";
 import { FractalHeadingTagParser, type Section } from "./FractalHeadingTagParser";
+import {
+	FractalRelationshipConfigManager,
+	globalFractalConfig,
+} from "./FractalRelationshipConfig";
 
 /**
  * 관계 메타데이터
@@ -86,9 +90,11 @@ export interface FractalAnalysisResult {
  */
 export class FractalDocumentAnalyzer {
 	private parser: FractalHeadingTagParser;
+	private config: FractalRelationshipConfigManager;
 
-	constructor() {
+	constructor(config: FractalRelationshipConfigManager = globalFractalConfig) {
 		this.parser = new FractalHeadingTagParser();
+		this.config = config;
 	}
 
 	/**
@@ -166,7 +172,7 @@ export class FractalDocumentAnalyzer {
 	}
 
 	/**
-	 * 관계 파싱
+	 * 관계 파싱 (설정 기반)
 	 */
 	async parseRelationships(
 		markdown: string,
@@ -187,68 +193,17 @@ export class FractalDocumentAnalyzer {
 		// 태그별 섹션 그룹화
 		const sectionsByTag = await this.parser.groupSectionsByTag(markdown);
 
-		// 각 태그에 대해 처리
-		if (sectionsByTag.has("Parent")) {
-			relationships.parent = this.parseSection(
-				sectionsByTag.get("Parent")![0],
-				filePath,
-			);
-		}
-
-		if (sectionsByTag.has("Dependencies")) {
-			relationships.dependencies = this.parseSection(
-				sectionsByTag.get("Dependencies")![0],
-				filePath,
-			);
-		}
-
-		if (sectionsByTag.has("Siblings.Before")) {
-			relationships.siblingsBefore = this.parseSection(
-				sectionsByTag.get("Siblings.Before")![0],
-				filePath,
-			);
-		}
-
-		if (sectionsByTag.has("Siblings.After")) {
-			relationships.siblingsAfter = this.parseSection(
-				sectionsByTag.get("Siblings.After")![0],
-				filePath,
-			);
-		}
-
-		if (sectionsByTag.has("Siblings.Related")) {
-			relationships.siblingsRelated = this.parseSection(
-				sectionsByTag.get("Siblings.Related")![0],
-				filePath,
-			);
-		}
-
-		if (sectionsByTag.has("Children")) {
-			relationships.children = this.parseSection(
-				sectionsByTag.get("Children")![0],
-				filePath,
-			);
-		}
-
-		if (sectionsByTag.has("Origin")) {
-			relationships.origin = this.parseSection(
-				sectionsByTag.get("Origin")![0],
-				filePath,
-			);
-		}
-
-		if (sectionsByTag.has("Implements")) {
-			relationships.implements = this.parseSection(
-				sectionsByTag.get("Implements")![0],
-				filePath,
-			);
-		}
-
-		if (sectionsByTag.has("References")) {
-			relationships.references = this.parseSection(
-				sectionsByTag.get("References")![0],
-				filePath,
-			);
+		// 설정된 관계 타입에 대해 처리
+		const relationshipTypes = this.config.getRelationshipTypes();
+		for (const relationshipType of relationshipTypes) {
+			const tag = relationshipType.tag;
+			if (sectionsByTag.has(tag)) {
+				const sections = sectionsByTag.get(tag)!;
+				relationships[relationshipType.field] = this.parseSection(
+					sections[0],
+					filePath,
+				);
+			}
 		}
 
 		return relationships;
@@ -299,7 +254,7 @@ export class FractalDocumentAnalyzer {
 	}
 
 	/**
-	 * 메타데이터 라인 파싱
+	 * 메타데이터 라인 파싱 (플러그인 기반)
 	 */
 	private parseMetadataLine(
 		line: string,
@@ -307,35 +262,18 @@ export class FractalDocumentAnalyzer {
 	): void {
 		const trimmed = line.trim().replace(/^\*\s+/, "");
 
-		// @external:domain (check before @type to avoid conflict)
-		const externalMatch = /^@external:([\w-]+)/.exec(trimmed);
-		if (externalMatch) {
-			metadata.external = externalMatch[1];
-			return;
+		// 설정된 메타데이터 파서로 파싱 (우선순위 순서대로)
+		const parsers = this.config.getMetadataParsers();
+		for (const parser of parsers) {
+			const match = parser.pattern.exec(trimmed);
+			if (match) {
+				const extracted = parser.extract(match);
+				Object.assign(metadata, extracted);
+				return; // 첫 번째 매칭된 파서만 적용
+			}
 		}
 
-		// @type
-		const typeMatch = /^@(\w+)/.exec(trimmed);
-		if (typeMatch) {
-			metadata.type = typeMatch[1];
-			return;
-		}
-
-		// #relation
-		const relationMatch = /^#([\w-]+)/.exec(trimmed);
-		if (relationMatch) {
-			metadata.relation = relationMatch[1];
-			return;
-		}
-
-		// !strength
-		const strengthMatch = /^!(required|recommended|optional)/.exec(trimmed);
-		if (strengthMatch) {
-			metadata.strength = strengthMatch[1] as any;
-			return;
-		}
-
-		// 설명 (plain text)
+		// 설명 (plain text) - 어떤 파서에도 매칭되지 않은 경우
 		if (!metadata.description && !trimmed.startsWith("@") && !trimmed.startsWith("#") && !trimmed.startsWith("!")) {
 			metadata.description = trimmed;
 		}
@@ -355,20 +293,24 @@ export class FractalDocumentAnalyzer {
 	}
 
 	/**
-	 * 검증
+	 * 검증 (규칙 기반)
 	 */
 	private validate(
 		relationships: DocumentRelationships,
 		warnings: string[],
 		errors: string[],
 	): void {
-		// Parent 검증 (1개 필수, 루트 제외)
-		if (relationships.parent.length === 0) {
-			warnings.push("Missing parent document (required for non-root documents)");
-		}
-
-		if (relationships.parent.length > 1) {
-			warnings.push("Multiple parent documents found (should have only one)");
+		// 설정된 검증 규칙 실행
+		const rules = this.config.getValidationRules();
+		for (const rule of rules) {
+			const passed = rule.check(relationships);
+			if (!passed) {
+				if (rule.level === "error") {
+					errors.push(rule.message);
+				} else {
+					warnings.push(rule.message);
+				}
+			}
 		}
 
 		// 링크 유효성은 파일 시스템 체크 필요 (나중에)
