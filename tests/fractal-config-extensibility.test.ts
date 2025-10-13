@@ -25,10 +25,12 @@ describe("FractalRelationshipConfigManager", () => {
 	describe("관계 타입 관리", () => {
 		it("기본 관계 타입을 로드해야 함", () => {
 			const types = config.getRelationshipTypes();
-			expect(types.length).toBe(9);
+			expect(types.length).toBe(15);
 			expect(types.map((t) => t.field)).toContain("parent");
 			expect(types.map((t) => t.field)).toContain("dependencies");
 			expect(types.map((t) => t.field)).toContain("children");
+			expect(types.map((t) => t.field)).toContain("tests");
+			expect(types.map((t) => t.field)).toContain("api");
 		});
 
 		it("새로운 관계 타입을 추가할 수 있어야 함", () => {
@@ -42,7 +44,7 @@ describe("FractalRelationshipConfigManager", () => {
 
 			config.addRelationshipType(newType);
 			const types = config.getRelationshipTypes();
-			expect(types.length).toBe(10);
+			expect(types.length).toBe(16);
 			expect(types.map((t) => t.field)).toContain("extends");
 		});
 

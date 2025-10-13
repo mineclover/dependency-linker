@@ -3,16 +3,16 @@
  */
 
 import { describe, it, expect, beforeAll, afterAll } from "@jest/globals";
-import { MarkdownParser } from "../src/parsers/markdown/MarkdownParser";
-import { MarkdownLinkTracker } from "../src/parsers/markdown/MarkdownLinkTracker";
-import { MarkdownHeadingExtractor } from "../src/parsers/markdown/MarkdownHeadingExtractor";
-import { MarkdownTagCollector } from "../src/parsers/markdown/MarkdownTagCollector";
-import { MarkdownTagHeadingMapper } from "../src/parsers/markdown/MarkdownTagHeadingMapper";
-import { MarkdownTagConventionManager } from "../src/parsers/markdown/MarkdownTagConventionManager";
-import { MarkdownTagDocumentGenerator } from "../src/parsers/markdown/MarkdownTagDocumentGenerator";
-import { MarkdownTagTypeValidator } from "../src/parsers/markdown/MarkdownTagTypeValidator";
-import { MarkdownTagTypeDocumentationGenerator } from "../src/parsers/markdown/MarkdownTagTypeDocumentation";
-import { globalTagTypeContainer } from "../src/parsers/markdown/MarkdownTagTypeDefinitions";
+import { MarkdownParser } from "../../src/parsers/markdown/MarkdownParser";
+import { MarkdownLinkTracker } from "../../src/parsers/markdown/MarkdownLinkTracker";
+import { MarkdownHeadingExtractor } from "../../src/parsers/markdown/MarkdownHeadingExtractor";
+import { MarkdownTagCollector } from "../../src/parsers/markdown/MarkdownTagCollector";
+import { MarkdownTagHeadingMapper } from "../../src/parsers/markdown/MarkdownTagHeadingMapper";
+import { MarkdownTagConventionManager } from "../../src/parsers/markdown/MarkdownTagConventionManager";
+import { MarkdownTagDocumentGenerator } from "../../src/parsers/markdown/MarkdownTagDocumentGenerator";
+import { MarkdownTagTypeValidator } from "../../src/parsers/markdown/MarkdownTagTypeValidator";
+import { MarkdownTagTypeDocumentationGenerator } from "../../src/parsers/markdown/MarkdownTagTypeDocumentation";
+import { globalTagTypeContainer } from "../../src/parsers/markdown/MarkdownTagTypeDefinitions";
 import * as fs from "fs";
 import * as path from "path";
 

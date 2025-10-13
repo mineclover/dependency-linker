@@ -8,14 +8,15 @@ import { describe, it, expect, beforeAll, afterAll } from "@jest/globals";
 import {
 	extractMarkdownDependencies,
 	createMarkdownDependencyExtractor,
-} from "../src/core/MarkdownDependencyExtractor";
+} from "../../src/core/MarkdownDependencyExtractor";
+import type { MarkdownDependency } from "../../src/core/markdown-types";
 import {
 	markdownResultToGraph,
 	registerMarkdownEdgeTypes,
 	queryMarkdownDependencies,
-} from "../src/integration/MarkdownToGraph";
-import { createGraphDatabase } from "../src/database/GraphDatabase";
-import type { GraphDatabase } from "../src/database/GraphDatabase";
+} from "../../src/integration/MarkdownToGraph";
+import { createGraphDatabase } from "../../src/database/GraphDatabase";
+import type { GraphDatabase } from "../../src/database/GraphDatabase";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import * as os from "node:os";
@@ -54,7 +55,7 @@ Check [GitHub](https://github.com/example/repo) for source code.
 
 			// API reference link (normalized: ./api.md → ./api)
 			const apiLink = result.dependencies.find(
-				(d) => d.to === "api" || d.to === "./api",
+				(d: MarkdownDependency) => d.to === "api" || d.to === "./api",
 			);
 			expect(apiLink).toBeDefined();
 			expect(apiLink?.type).toBe("link");
@@ -62,7 +63,7 @@ Check [GitHub](https://github.com/example/repo) for source code.
 			expect(apiLink?.isExternal).toBeFalsy();
 
 			// GitHub link
-			const githubLink = result.dependencies.find((d) =>
+			const githubLink = result.dependencies.find((d: MarkdownDependency) =>
 				d.to.includes("github"),
 			);
 			expect(githubLink).toBeDefined();
@@ -82,7 +83,7 @@ Check [GitHub](https://github.com/example/repo) for source code.
 
 			expect(result.dependencies).toHaveLength(2);
 
-			const localImage = result.dependencies.find((d) =>
+			const localImage = result.dependencies.find((d: MarkdownDependency) =>
 				d.to.includes("system"),
 			);
 			expect(localImage).toBeDefined();
@@ -90,7 +91,7 @@ Check [GitHub](https://github.com/example/repo) for source code.
 			expect(localImage?.text).toBe("System Diagram");
 			expect(localImage?.metadata?.title).toBe("Architecture Overview");
 
-			const externalImage = result.dependencies.find((d) =>
+			const externalImage = result.dependencies.find((d: MarkdownDependency) =>
 				d.to.includes("example.com"),
 			);
 			expect(externalImage).toBeDefined();
@@ -112,7 +113,7 @@ Content here.
 			const result = extractMarkdownDependencies("README.md", content);
 
 			const anchorLinks = result.dependencies.filter(
-				(d) => d.type === "anchor",
+				(d: MarkdownDependency) => d.type === "anchor",
 			);
 			expect(anchorLinks).toHaveLength(3);
 			expect(anchorLinks[0].metadata?.anchor).toBe("introduction");
@@ -131,12 +132,12 @@ Related: [[OtherDocument]] and [[SomeFile|Custom Text]]
 
 			expect(result.dependencies).toHaveLength(2);
 
-			const link1 = result.dependencies.find((d) => d.to === "OtherDocument");
+			const link1 = result.dependencies.find((d: MarkdownDependency) => d.to === "OtherDocument");
 			expect(link1).toBeDefined();
 			expect(link1?.type).toBe("wikilink");
 			expect(link1?.text).toBe("OtherDocument");
 
-			const link2 = result.dependencies.find((d) => d.to === "SomeFile");
+			const link2 = result.dependencies.find((d: MarkdownDependency) => d.to === "SomeFile");
 			expect(link2).toBeDefined();
 			expect(link2?.text).toBe("Custom Text");
 		});
@@ -153,7 +154,7 @@ The @Logger interface provides logging capabilities.
 			const result = extractMarkdownDependencies("docs/code.md", content);
 
 			const symbolRefs = result.dependencies.filter(
-				(d) => d.type === "symbol-reference",
+				(d: MarkdownDependency) => d.type === "symbol-reference",
 			);
 			expect(symbolRefs).toHaveLength(3);
 
@@ -174,7 +175,7 @@ Related to #backend-api and #frontend components.
 
 			const result = extractMarkdownDependencies("notes.md", content);
 
-			const hashtags = result.dependencies.filter((d) => d.type === "hashtag");
+			const hashtags = result.dependencies.filter((d: MarkdownDependency) => d.type === "hashtag");
 			expect(hashtags.length).toBeGreaterThanOrEqual(4);
 
 			const tagNames = hashtags.map((h) => h.to);
@@ -194,7 +195,7 @@ Related to #backend-api and #frontend components.
 
 			const result = extractMarkdownDependencies("memo.md", content);
 
-			const hashtags = result.dependencies.filter((d) => d.type === "hashtag");
+			const hashtags = result.dependencies.filter((d: MarkdownDependency) => d.type === "hashtag");
 			expect(hashtags.length).toBeGreaterThanOrEqual(5);
 
 			const tagNames = hashtags.map((h) => h.to);
@@ -214,7 +215,7 @@ Content with #actualtag here.
 
 			const result = extractMarkdownDependencies("test.md", content);
 
-			const hashtags = result.dependencies.filter((d) => d.type === "hashtag");
+			const hashtags = result.dependencies.filter((d: MarkdownDependency) => d.type === "hashtag");
 			expect(hashtags).toHaveLength(1);
 			expect(hashtags[0].to).toBe("#actualtag");
 		});
@@ -230,16 +231,16 @@ Related: [[Security]] #security-best-practices
 
 			const result = extractMarkdownDependencies("doc.md", content);
 
-			const hashtags = result.dependencies.filter((d) => d.type === "hashtag");
+			const hashtags = result.dependencies.filter((d: MarkdownDependency) => d.type === "hashtag");
 			expect(hashtags.length).toBeGreaterThanOrEqual(3);
 
 			// Should also have other dependency types
-			const links = result.dependencies.filter((d) => d.type === "link");
+			const links = result.dependencies.filter((d: MarkdownDependency) => d.type === "link");
 			const symbols = result.dependencies.filter(
-				(d) => d.type === "symbol-reference",
+				(d: MarkdownDependency) => d.type === "symbol-reference",
 			);
 			const wikilinks = result.dependencies.filter(
-				(d) => d.type === "wikilink",
+				(d: MarkdownDependency) => d.type === "wikilink",
 			);
 
 			expect(links.length).toBeGreaterThanOrEqual(1);
@@ -267,7 +268,7 @@ export const add = (a, b) => a + b;
 			const result = extractMarkdownDependencies("examples.md", content);
 
 			const codeRefs = result.dependencies.filter(
-				(d) => d.type === "code-block-reference",
+				(d: MarkdownDependency) => d.type === "code-block-reference",
 			);
 			expect(codeRefs).toHaveLength(2);
 
@@ -291,7 +292,7 @@ Main content here.
 
 			const result = extractMarkdownDependencies("main.md", content);
 
-			const includes = result.dependencies.filter((d) => d.type === "include");
+			const includes = result.dependencies.filter((d: MarkdownDependency) => d.type === "include");
 			expect(includes).toHaveLength(2);
 			expect(includes[0].to).toBe("header");
 			expect(includes[1].to).toBe("footer");
@@ -477,7 +478,7 @@ Reference to @TestClass in code.
 			const deps = await queryMarkdownDependencies(db, "query-test.md");
 
 			expect(deps.length).toBeGreaterThanOrEqual(2);
-			expect(deps.some((d) => d.type === "md-link")).toBe(true);
+			expect(deps.some((d: MarkdownDependency) => d.type === "md-link")).toBe(true);
 		});
 	});
 
@@ -762,18 +763,18 @@ Steps here.
 
 			// Should have all dependency types (13 total: 2 links, 1 image, 2 wiki, 2 symbols, 1 code, 1 include, 1 anchor, 3 hashtags)
 			expect(result.dependencies.length).toBeGreaterThanOrEqual(13);
-			expect(result.dependencies.some((d) => d.type === "link")).toBe(true);
-			expect(result.dependencies.some((d) => d.type === "image")).toBe(true);
-			expect(result.dependencies.some((d) => d.type === "wikilink")).toBe(true);
+			expect(result.dependencies.some((d: MarkdownDependency) => d.type === "link")).toBe(true);
+			expect(result.dependencies.some((d: MarkdownDependency) => d.type === "image")).toBe(true);
+			expect(result.dependencies.some((d: MarkdownDependency) => d.type === "wikilink")).toBe(true);
 			expect(
-				result.dependencies.some((d) => d.type === "symbol-reference"),
+				result.dependencies.some((d: MarkdownDependency) => d.type === "symbol-reference"),
 			).toBe(true);
 			expect(
-				result.dependencies.some((d) => d.type === "code-block-reference"),
+				result.dependencies.some((d: MarkdownDependency) => d.type === "code-block-reference"),
 			).toBe(true);
-			expect(result.dependencies.some((d) => d.type === "include")).toBe(true);
-			expect(result.dependencies.some((d) => d.type === "anchor")).toBe(true);
-			expect(result.dependencies.some((d) => d.type === "hashtag")).toBe(true);
+			expect(result.dependencies.some((d: MarkdownDependency) => d.type === "include")).toBe(true);
+			expect(result.dependencies.some((d: MarkdownDependency) => d.type === "anchor")).toBe(true);
+			expect(result.dependencies.some((d: MarkdownDependency) => d.type === "hashtag")).toBe(true);
 
 			// Front matter
 			expect(result.frontMatter?.title).toBe("Comprehensive Test");

@@ -15,6 +15,7 @@ import * as path from "node:path";
 import { FileBatchProcessor } from "../batch/BatchProcessor";
 import { AdvancedCache } from "../cache/AdvancedCache";
 import type { SupportedLanguage } from "../core/types";
+import { getDatabasePath } from "../config/database";
 import { GraphDatabase } from "../database/GraphDatabase";
 import {
 	FileDependencyAnalyzer,
@@ -110,7 +111,7 @@ export class OptimizedGraphAnalysis {
 		};
 
 		// 데이터베이스 초기화
-		this.database = new GraphDatabase(".dependency-linker/graph.db");
+		this.database = new GraphDatabase(getDatabasePath(".dependency-linker/graph.db"));
 
 		// 캐시 초기화
 		if (this.options.enableCaching) {

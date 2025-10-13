@@ -28,6 +28,21 @@ import {
 } from "./handlers/markdown-handler";
 import { NamespaceHandler } from "./handlers/namespace-handler";
 import {
+	runFractalValidation,
+	runFractalGraph,
+	runFractalBatchValidation,
+	runSectionBodyExtraction,
+	runFreeTextExtraction,
+	runCoreSummaryExtraction,
+	runDocumentTreeTraversal,
+	runDocumentHealthCheck,
+	runBatchHealthCheck,
+	runFeatureTraceability,
+	runBatchFeatureTraceability,
+	runImplementationCoverageReport,
+	runConnectionStrengthAnalysis,
+} from "./handlers/fractal-handler";
+import {
 	runTypeScriptAnalysis,
 	runTypeScriptPerformanceBenchmark,
 } from "./handlers/typescript-handler";
@@ -441,6 +456,144 @@ function createSimpleCLI(): Command {
 				process.exit(0);
 			} catch (error) {
 				console.error("❌ Benchmark operation failed:", error);
+				process.exit(1);
+			}
+		});
+
+	program
+		.command("fractal")
+		.description("Fractal document operations")
+		.option("-v, --validate <file>", "Validate fractal document")
+		.option("-g, --graph <file>", "Show relationship graph")
+		.option("-b, --batch <directory>", "Batch validate directory")
+		.option("-s, --sections <file>", "Extract section bodies")
+		.option("-f, --free-text <file>", "Extract free text (content not in defined sections)")
+		.option("--summary <file>", "Extract core summary (definition + hierarchy)")
+		.option("--traverse <file>", "Traverse document tree from root")
+		.option("--health-check <file>", "Check document quality (free text ratio, definition, broken links)")
+		.option("--batch-health <directory>", "Batch health check for directory")
+		.option("--trace-feature <file>", "Validate feature-implementation traceability for single feature")
+		.option("--trace-features <directory>", "Batch validate feature-implementation traceability")
+		.option("--coverage-report", "Analyze implementation coverage in feature documents (requires --source-dir and --feature-dir)")
+		.option("--connection-strength", "Analyze document-code connection strength (bidirectional traceability, requires --source-dir and --feature-dir)")
+		.option("--feature-dir <directory>", "Feature documents directory (for --coverage-report and --connection-strength)")
+		.option("-t, --tag <tag>", "Filter by specific section tag")
+		.option("-c, --content-only", "Show only content sections (exclude relationships)")
+		.option("-r, --recursive", "Recursive directory scan (for batch)")
+		.option("--max-depth <depth>", "Maximum traversal depth (default: 10)")
+		.option("--free-text-threshold <ratio>", "Free text ratio threshold (default: 0.3)")
+		.option("--min-definition-length <length>", "Minimum definition length (default: 10)")
+		.option("--source-dir <directory>", "Source code directory for orphaned implementation detection and connection strength")
+		.option("--tests-dir <directory>", "Tests directory for test validation")
+		.option("--matrix", "Generate traceability matrix (for --trace-features)")
+		.option("--format <format>", "Output format (text, json)")
+		.option("--verbose", "Verbose output")
+		.action(async (options) => {
+			try {
+				if (options.validate) {
+					await runFractalValidation(options.validate, { verbose: options.verbose });
+					console.log("✅ Fractal validation completed");
+				} else if (options.graph) {
+					await runFractalGraph(options.graph, {
+						format: options.format || "text",
+						local: true
+					});
+					console.log("✅ Fractal graph completed");
+				} else if (options.batch) {
+					await runFractalBatchValidation(options.batch, {
+						recursive: options.recursive
+					});
+					console.log("✅ Fractal batch validation completed");
+				} else if (options.sections) {
+					await runSectionBodyExtraction(options.sections, {
+						tag: options.tag,
+						contentOnly: options.contentOnly,
+						format: options.format || "text"
+					});
+					console.log("✅ Section extraction completed");
+				} else if (options.freeText) {
+					await runFreeTextExtraction(options.freeText, {
+						format: options.format || "text"
+					});
+					console.log("✅ Free text extraction completed");
+				} else if (options.summary) {
+					await runCoreSummaryExtraction(options.summary, {
+						format: options.format || "text"
+					});
+					console.log("✅ Core summary extraction completed");
+				} else if (options.traverse) {
+					await runDocumentTreeTraversal(options.traverse, {
+						maxDepth: options.maxDepth ? parseInt(options.maxDepth) : 10,
+						format: options.format || "text"
+					});
+					console.log("✅ Document tree traversal completed");
+				} else if (options.healthCheck) {
+					await runDocumentHealthCheck(options.healthCheck, {
+						format: options.format || "text",
+						thresholds: {
+							freeTextRatio: options.freeTextThreshold ? parseFloat(options.freeTextThreshold) : 0.3,
+							minDefinitionLength: options.minDefinitionLength ? parseInt(options.minDefinitionLength) : 10
+						}
+					});
+					console.log("✅ Document health check completed");
+				} else if (options.batchHealth) {
+					await runBatchHealthCheck(options.batchHealth, {
+						recursive: options.recursive,
+						format: options.format || "text",
+						thresholds: {
+							freeTextRatio: options.freeTextThreshold ? parseFloat(options.freeTextThreshold) : 0.3,
+							minDefinitionLength: options.minDefinitionLength ? parseInt(options.minDefinitionLength) : 10
+						}
+					});
+					console.log("✅ Batch health check completed");
+				} else if (options.traceFeature) {
+					await runFeatureTraceability(options.traceFeature, {
+						format: options.format || "text",
+						sourceDir: options.sourceDir,
+						testsDir: options.testsDir
+					});
+					console.log("✅ Feature traceability validation completed");
+				} else if (options.traceFeatures) {
+					await runBatchFeatureTraceability(options.traceFeatures, {
+						format: options.format || "text",
+						sourceDir: options.sourceDir,
+						testsDir: options.testsDir,
+						matrix: options.matrix
+					});
+					console.log("✅ Batch feature traceability validation completed");
+				} else if (options.coverageReport) {
+					if (!options.sourceDir || !options.featureDir) {
+						console.log("❌ --coverage-report requires both --source-dir and --feature-dir");
+						process.exit(1);
+					}
+					await runImplementationCoverageReport(
+						options.sourceDir,
+						options.featureDir,
+						{
+							format: options.format || "text"
+						}
+					);
+					console.log("✅ Implementation coverage analysis completed");
+				} else if (options.connectionStrength) {
+					if (!options.sourceDir || !options.featureDir) {
+						console.log("❌ --connection-strength requires both --source-dir and --feature-dir");
+						process.exit(1);
+					}
+					await runConnectionStrengthAnalysis(
+						options.sourceDir,
+						options.featureDir,
+						{
+							format: options.format || "text"
+						}
+					);
+					console.log("✅ Document-code connection strength analysis completed");
+				} else {
+					console.log("❌ Please specify operation (--validate, --graph, --batch, --sections, --free-text, --summary, --traverse, --health-check, --batch-health, --trace-feature, --trace-features, --coverage-report, --connection-strength)");
+					process.exit(1);
+				}
+				process.exit(0);
+			} catch (error) {
+				console.error("❌ Fractal operation failed:", error);
 				process.exit(1);
 			}
 		});

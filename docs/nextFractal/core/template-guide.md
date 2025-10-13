@@ -16,7 +16,7 @@ version: 1.0.0
 # Dependencies #Dependencies
 
 * [Template](./template.md) @type:template !required - 실제 작성용 템플릿
-* [FractalDocumentAnalyzer](../../fractal/meta/parser-implementation.md) @type:specification !required - 문서 분석 파서
+* [Parser Implementation](./parser-implementation.md) @type:specification !required - 문서 분석 파서
 
 # Siblings.Related #Siblings.Related
 
@@ -114,11 +114,28 @@ version: {{1.0.0}}
 문서 간 관계를 명시적으로 정의하여 의존성 그래프를 생성합니다.
 
 ### 기본 형식
+
+#### 한 줄 형식
 ```markdown
 # RelationshipType #RelationshipType
 
 * [Document Title](path/to/document.md) @metadata - Description
 ```
+
+#### 여러 줄 형식 (상세 설명)
+```markdown
+# RelationshipType #RelationshipType
+
+* [Document Title](path/to/document.md) @type:value - 첫 줄 설명
+  * 추가 설명이나 상세 정보
+  * 또 다른 보충 설명
+  * @metadata - 추가 메타데이터
+```
+
+**규칙**:
+- 첫 줄: `* [Title](path)` 로 시작 (들여쓰기 없음)
+- 추가 줄: **들여쓰기 + `*`** 로 시작 (공백 2칸 권장)
+- 추가 줄은 해당 항목의 메타데이터 또는 설명으로 파싱됨
 
 ### 관계 타입 상세
 
@@ -134,6 +151,8 @@ version: {{1.0.0}}
 
   * [Security Layer](../security/README.md) @type:architecture - 보안 계층의 일부
   * [Authentication System](../auth/overview.md) @type:system - 인증 시스템 내 구성요소
+    * JWT 기반 인증 메커니즘
+    * 세션 관리 및 토큰 갱신 포함
   ```
 
 #### `#Children`

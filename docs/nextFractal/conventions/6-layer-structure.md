@@ -570,7 +570,7 @@ Documentation (Why)
 
 ---
 
-## 🔗 관련 문서
+## RelatedDocuments #RelatedDocuments
 
 - **상위**: [컨벤션 개요](./README.md)
 - **참조**: [Overview](../overview.md) - 프랙탈 핵심 원칙

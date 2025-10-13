@@ -79,8 +79,8 @@ export class FractalHeadingTagParser {
 		for (let i = 0; i < lines.length; i++) {
 			const line = lines[i];
 
-			// Check for code fence (``` or ````)
-			const fenceMatch = /^(`{3,4})/.exec(line);
+			// Check for code fence (``` or ````) with optional indentation
+			const fenceMatch = /^\s*(`{3,4})/.exec(line);
 			if (fenceMatch) {
 				if (!inCodeBlock) {
 					// Entering code block
@@ -258,5 +258,109 @@ export class FractalHeadingTagParser {
 		}
 
 		return grouped;
+	}
+
+	/**
+	 * 정의된 섹션에 속하지 않은 자유 텍스트 추출
+	 * (프론트매터와 헤딩으로 구획되지 않은 임의의 텍스트)
+	 *
+	 * 알고리즘:
+	 * 1. 프론트매터 영역 제외
+	 * 2. 모든 헤딩 위치 파악 (레벨 상관없이)
+	 * 3. 헤딩과 헤딩 사이의 텍스트만 추출
+	 * 4. 마지막 헤딩 이후의 텍스트도 추출
+	 */
+	async extractFreeText(markdown: string): Promise<Array<{
+		content: string;
+		startLine: number;
+		endLine: number;
+	}>> {
+		const lines = markdown.split("\n");
+		const headingTags = await this.parseHeadingTags(markdown);
+		const freeTexts: Array<{
+			content: string;
+			startLine: number;
+			endLine: number;
+		}> = [];
+
+		// 프론트매터 영역 찾기
+		let frontmatterEnd = 0;
+		if (lines[0]?.trim() === "---") {
+			for (let i = 1; i < lines.length; i++) {
+				if (lines[i]?.trim() === "---") {
+					frontmatterEnd = i + 1;
+					break;
+				}
+			}
+		}
+
+		// 헤딩이 없으면 전체가 자유 텍스트
+		if (headingTags.length === 0) {
+			const content = lines.slice(frontmatterEnd).join("\n").trim();
+			if (content.length > 0) {
+				freeTexts.push({
+					content,
+					startLine: frontmatterEnd,
+					endLine: lines.length - 1,
+				});
+			}
+			return freeTexts;
+		}
+
+		// 헤딩 위치 (0-indexed)
+		const headingLines = headingTags.map(h => h.location.line - 1).sort((a, b) => a - b);
+
+		// 프론트매터 끝부터 첫 헤딩 전까지
+		const firstHeadingLine = headingLines[0];
+		if (frontmatterEnd < firstHeadingLine) {
+			const segmentLines = lines.slice(frontmatterEnd, firstHeadingLine);
+			const content = segmentLines.join("\n").trim();
+			if (content.length > 0) {
+				freeTexts.push({
+					content,
+					startLine: frontmatterEnd,
+					endLine: firstHeadingLine - 1,
+				});
+			}
+		}
+
+		// 헤딩과 헤딩 사이의 간격
+		for (let i = 0; i < headingLines.length - 1; i++) {
+			const currentHeadingLine = headingLines[i];
+			const nextHeadingLine = headingLines[i + 1];
+
+			// 현재 헤딩의 다음 줄부터 다음 헤딩 전까지
+			const start = currentHeadingLine + 1;
+			const end = nextHeadingLine;
+
+			if (start < end) {
+				const segmentLines = lines.slice(start, end);
+				const content = segmentLines.join("\n").trim();
+				if (content.length > 0) {
+					freeTexts.push({
+						content,
+						startLine: start,
+						endLine: end - 1,
+					});
+				}
+			}
+		}
+
+		// 마지막 헤딩 이후
+		const lastHeadingLine = headingLines[headingLines.length - 1];
+		const start = lastHeadingLine + 1;
+		if (start < lines.length) {
+			const segmentLines = lines.slice(start);
+			const content = segmentLines.join("\n").trim();
+			if (content.length > 0) {
+				freeTexts.push({
+					content,
+					startLine: start,
+					endLine: lines.length - 1,
+				});
+			}
+		}
+
+		return freeTexts;
 	}
 }

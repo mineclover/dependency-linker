@@ -40,13 +40,26 @@ export interface ValidationRule {
 	/** 규칙 이름 */
 	name: string;
 	/** 검증 함수 */
-	check: (relationships: DocumentRelationships) => boolean;
+	check: (relationships: DocumentRelationships, metadata?: DocumentMetadata) => boolean;
 	/** 에러/경고 메시지 */
 	message: string;
 	/** 심각도 */
 	level: "error" | "warning";
 	/** 활성화 여부 */
 	enabled: boolean;
+}
+
+/**
+ * 문서 메타데이터 (프론트매터)
+ */
+export interface DocumentMetadata {
+	id?: string;
+	type?: string;
+	status?: string;
+	version?: string;
+	root?: boolean;
+	tags?: string[];
+	[key: string]: unknown;
 }
 
 /**
@@ -121,6 +134,48 @@ export const DEFAULT_RELATIONSHIP_TYPES: RelationshipTypeConfig[] = [
 		description: "참조 문서",
 		required: false,
 	},
+	{
+		field: "tests",
+		tag: "Tests",
+		cardinality: "0..N",
+		description: "테스트 파일 및 검증 코드",
+		required: false,
+	},
+	{
+		field: "examples",
+		tag: "Examples",
+		cardinality: "0..N",
+		description: "사용 예시 및 데모 코드",
+		required: false,
+	},
+	{
+		field: "specifications",
+		tag: "Specifications",
+		cardinality: "0..N",
+		description: "상세 기능 명세 문서",
+		required: false,
+	},
+	{
+		field: "useCases",
+		tag: "UseCases",
+		cardinality: "0..N",
+		description: "사용 사례 및 시나리오",
+		required: false,
+	},
+	{
+		field: "requirements",
+		tag: "Requirements",
+		cardinality: "0..N",
+		description: "요구사항 문서",
+		required: false,
+	},
+	{
+		field: "api",
+		tag: "API",
+		cardinality: "0..N",
+		description: "API 문서 및 인터페이스 명세",
+		required: false,
+	},
 ];
 
 /**
@@ -157,9 +212,16 @@ export const DEFAULT_METADATA_PARSERS: MetadataParser[] = [
  * 기본 검증 규칙
  */
 export const DEFAULT_VALIDATION_RULES: ValidationRule[] = [
+	// Parent 관련 규칙
 	{
 		name: "parent-required",
-		check: (relationships) => relationships.parent.length > 0,
+		check: (relationships, metadata) => {
+			// Root 문서는 Parent 필수 아님
+			if (metadata?.root === true) {
+				return true;
+			}
+			return relationships.parent.length > 0;
+		},
 		message: "Missing parent document (required for non-root documents)",
 		level: "warning",
 		enabled: true,
@@ -171,6 +233,101 @@ export const DEFAULT_VALIDATION_RULES: ValidationRule[] = [
 		level: "warning",
 		enabled: true,
 	},
+
+	// Children 관련 규칙
+	{
+		name: "children-parent-consistency",
+		check: (relationships) => {
+			// Children이 있으면 자식 문서들이 이 문서를 Parent로 참조해야 함 (향후 구현)
+			// 현재는 항상 통과 (파일 시스템 접근 필요)
+			return true;
+		},
+		message: "Children documents should reference this document as parent",
+		level: "warning",
+		enabled: false, // 파일 시스템 접근이 필요하므로 비활성화
+	},
+
+	// Dependencies 관련 규칙
+	{
+		name: "no-circular-dependencies",
+		check: (relationships) => {
+			// 순환 의존성 검사 (향후 구현)
+			// 현재는 항상 통과 (전체 그래프 분석 필요)
+			return true;
+		},
+		message: "Circular dependency detected",
+		level: "error",
+		enabled: false, // 전체 그래프 분석이 필요하므로 비활성화
+	},
+
+	// Feature Specification 관련 규칙
+	{
+		name: "feature-needs-requirements",
+		check: (relationships, metadata) => {
+			// type이 "feature"인 문서는 Requirements가 있어야 함
+			if (metadata?.type === "feature") {
+				return relationships.requirements.length > 0;
+			}
+			return true;
+		},
+		message: "Feature documents should have requirements",
+		level: "warning",
+		enabled: true,
+	},
+	{
+		name: "api-system-needs-docs",
+		check: (relationships, metadata) => {
+			// tags에 "api-server"가 있는 문서는 API 문서가 있어야 함
+			if (metadata?.tags?.includes("api-server") || metadata?.tags?.includes("api-system")) {
+				return relationships.api.length > 0;
+			}
+			return true;
+		},
+		message: "API systems should have API documentation",
+		level: "error",
+		enabled: true,
+	},
+	{
+		name: "specification-needs-tests",
+		check: (relationships, metadata) => {
+			// type이 "specification"인 문서는 Tests가 권장됨
+			if (metadata?.type === "specification") {
+				return relationships.tests.length > 0;
+			}
+			return true;
+		},
+		message: "Specification documents should have tests",
+		level: "warning",
+		enabled: false, // 권장 사항이므로 기본 비활성화
+	},
+	{
+		name: "implementation-needs-specification",
+		check: (relationships, metadata) => {
+			// type이 "implementation"인 문서는 Specifications가 있어야 함
+			if (metadata?.type === "implementation") {
+				return relationships.specifications.length > 0;
+			}
+			return true;
+		},
+		message: "Implementation documents should reference specifications",
+		level: "warning",
+		enabled: true,
+	},
+	{
+		name: "usecase-needs-requirements",
+		check: (relationships, metadata) => {
+			// UseCases가 있으면 Requirements도 있어야 함 (추적성)
+			if (relationships.useCases.length > 0) {
+				return relationships.requirements.length > 0;
+			}
+			return true;
+		},
+		message: "Documents with use cases should also have requirements for traceability",
+		level: "warning",
+		enabled: true,
+	},
+
+	// 일반 관계 규칙
 	{
 		name: "no-empty-relationships",
 		check: (relationships) => {

@@ -483,6 +483,37 @@ program
 	});
 
 // ============================================================================
+// 🎯 rules: Dependency rules validation
+// ============================================================================
+
+import { runRulesCheck } from "./handlers/rules-handler";
+
+program
+	.command("rules")
+	.description("Dependency rules validation")
+	.option("--check [rule]", "Check all rules or specific rule")
+	.option("--namespace <name>", "Check specific namespace")
+	.option("--format <format>", "Output format (text|json)", "text")
+	.option("--fail-on-error", "Exit with error code on violations")
+	.option("--max-violations <n>", "Maximum violations to report", parseInt)
+	.option("-v, --verbose", "Verbose output")
+	.action(async (options) => {
+		try {
+			await runRulesCheck({
+				rule: typeof options.check === "string" ? options.check : undefined,
+				namespace: options.namespace,
+				format: options.format,
+				failOnError: options.failOnError,
+				verbose: options.verbose,
+				maxViolations: options.maxViolations,
+			});
+		} catch (error) {
+			console.error("❌ Rules validation failed:", error);
+			process.exit(1);
+		}
+	});
+
+// ============================================================================
 // CLI 실행
 // ============================================================================
 

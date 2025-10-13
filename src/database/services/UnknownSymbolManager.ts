@@ -1,4 +1,5 @@
 import { RDFDatabaseAPI } from "../../api/rdf-analysis";
+import { getDatabasePath } from "../../config/database";
 import { parseRDFAddress } from "../../core/RDFAddress";
 import { GraphDatabase } from "../GraphDatabase";
 
@@ -40,7 +41,7 @@ export class UnknownSymbolManager {
 	private rdfAPI: RDFDatabaseAPI;
 
 	constructor() {
-		this.database = new GraphDatabase("dependency-linker.db");
+		this.database = new GraphDatabase(getDatabasePath());
 		this.rdfAPI = new RDFDatabaseAPI();
 	}
 

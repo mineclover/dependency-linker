@@ -106,7 +106,7 @@ UserCreationFlow (#labs)  →  User  ←  validateUserInput
 
 ---
 
-## 🔗 관련 문서
+## RelatedDocuments #RelatedDocuments
 
 - **상위**: [프랙탈 개요](../overview.md)
 - **컨벤션**: [6-Layer 구조](../conventions/6-layer-structure.md)

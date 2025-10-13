@@ -16,7 +16,7 @@ version: 1.0.0
 # Dependencies #Dependencies
 
 * [Template](./template.md) @type:template !required - 템플릿 구조
-* [FractalDocumentAnalyzer](../../fractal/meta/parser-implementation.md) @type:specification !required - 문서 분석 파서
+* [Parser Implementation](./parser-implementation.md) @type:specification !required - 문서 분석 파서
 
 # Siblings.Related #Siblings.Related
 
@@ -228,7 +228,7 @@ feature/
 
 ---
 
-## 💡 핵심 가치
+## CoreValues #CoreValues
 
 ### 명시적 노출
 코드의 export/import처럼 문서도 명시적으로 심볼을 노출하고 참조합니다.

@@ -5,6 +5,7 @@
 
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
+import { getDatabasePath } from "../config/database";
 import type { SupportedLanguage } from "../core/types";
 import { GraphDatabase } from "../database/GraphDatabase";
 import {
@@ -148,7 +149,7 @@ export async function analyzeGraph(
 	const fileInfo = await getFileInfo(filePath);
 
 	// 데이터베이스 초기화
-	const database = new GraphDatabase(".dependency-linker/graph.db");
+	const database = new GraphDatabase(getDatabasePath(".dependency-linker/graph.db"));
 	await database.initialize();
 
 	// 분석기 초기화
@@ -247,7 +248,7 @@ export async function analyzeAdvancedGraph(
 export async function analyzeGraphDatabase(
 	options: GraphDBAnalysisOptions,
 ): Promise<GraphDBAnalysisResult> {
-	const database = new GraphDatabase(".dependency-linker/graph.db");
+	const database = new GraphDatabase(getDatabasePath(".dependency-linker/graph.db"));
 	await database.initialize();
 
 	try {

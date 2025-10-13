@@ -10,6 +10,11 @@ import {
 	FractalRelationshipConfigManager,
 	globalFractalConfig,
 } from "./FractalRelationshipConfig";
+import type { ValidationContext, DocumentLoader } from "./FractalValidationContext";
+import {
+	validateBidirectionalConsistency,
+	detectCircularDependencies,
+} from "./FractalValidationContext";
 
 /**
  * 관계 메타데이터
@@ -63,6 +68,18 @@ export interface DocumentRelationships {
 	implements: RelationshipItem[];
 	/** 참조 */
 	references: RelationshipItem[];
+	/** 테스트 */
+	tests: RelationshipItem[];
+	/** 예시 */
+	examples: RelationshipItem[];
+	/** 기능 명세 */
+	specifications: RelationshipItem[];
+	/** 사용 사례 */
+	useCases: RelationshipItem[];
+	/** 요구사항 */
+	requirements: RelationshipItem[];
+	/** API 문서 */
+	api: RelationshipItem[];
 }
 
 /**
@@ -91,10 +108,22 @@ export interface FractalAnalysisResult {
 export class FractalDocumentAnalyzer {
 	private parser: FractalHeadingTagParser;
 	private config: FractalRelationshipConfigManager;
+	private documentLoader?: DocumentLoader;
 
-	constructor(config: FractalRelationshipConfigManager = globalFractalConfig) {
+	constructor(
+		config: FractalRelationshipConfigManager = globalFractalConfig,
+		documentLoader?: DocumentLoader,
+	) {
 		this.parser = new FractalHeadingTagParser();
 		this.config = config;
+		this.documentLoader = documentLoader;
+	}
+
+	/**
+	 * 문서 로더 설정
+	 */
+	setDocumentLoader(loader: DocumentLoader): void {
+		this.documentLoader = loader;
 	}
 
 	/**
@@ -116,8 +145,8 @@ export class FractalDocumentAnalyzer {
 		// 관계 파싱
 		const relationships = await this.parseRelationships(markdown, filePath);
 
-		// 검증
-		this.validate(relationships, warnings, errors);
+		// 검증 (메타데이터 전달) - async로 변경
+		await this.validate(filePath, relationships, frontmatter, warnings, errors);
 
 		return {
 			id: frontmatter.id || this.inferIdFromPath(filePath),
@@ -188,6 +217,12 @@ export class FractalDocumentAnalyzer {
 			origin: [],
 			implements: [],
 			references: [],
+			tests: [],
+			examples: [],
+			specifications: [],
+			useCases: [],
+			requirements: [],
+			api: [],
 		};
 
 		// 태그별 섹션 그룹화
@@ -211,18 +246,41 @@ export class FractalDocumentAnalyzer {
 
 	/**
 	 * 섹션에서 관계 항목 파싱
+	 *
+	 * ⚠️ 중요: 코드 블록 내부의 링크는 건너뜀 (예시 코드의 false positive 방지)
 	 */
 	private parseSection(section: Section, filePath: string): RelationshipItem[] {
 		const items: RelationshipItem[] = [];
 		const lines = section.content.split("\n");
 
+		// Track code fence state to skip links inside code blocks
+		let inCodeBlock = false;
+		let codeFenceMarker = '';
 		let currentItem: Partial<RelationshipItem> | null = null;
 
 		for (let i = 0; i < lines.length; i++) {
 			const line = lines[i];
 
-			// 링크 라인: * [Title](path)
-			const linkMatch = /^\s*\*\s+\[([^\]]+)\]\(([^)]+)\)/.exec(line);
+			// Check for code fence (``` or ````) with optional indentation
+			const fenceMatch = /^\s*(`{3,4})/.exec(line);
+			if (fenceMatch) {
+				if (!inCodeBlock) {
+					// Entering code block
+					inCodeBlock = true;
+					codeFenceMarker = fenceMatch[1];
+				} else if (fenceMatch[1] === codeFenceMarker) {
+					// Exiting code block (fence must match opening fence)
+					inCodeBlock = false;
+					codeFenceMarker = '';
+				}
+				continue;
+			}
+
+			// Skip all content inside code blocks (including links in examples)
+			if (inCodeBlock) continue;
+
+			// 링크 라인: * [Title](path) @type:value !strength #relation - description
+			const linkMatch = /^\s*\*\s+\[([^\]]+)\]\(([^)]+)\)(.*)/.exec(line);
 			if (linkMatch) {
 				// 이전 항목 저장
 				if (currentItem && currentItem.title && currentItem.path) {
@@ -236,6 +294,13 @@ export class FractalDocumentAnalyzer {
 					metadata: {},
 					sourceLine: section.startLine + i + 1,
 				};
+
+				// 같은 라인의 메타데이터 파싱
+				const remainder = linkMatch[3].trim();
+				if (remainder) {
+					this.parseInlineMetadata(remainder, currentItem.metadata!);
+				}
+
 				continue;
 			}
 
@@ -254,7 +319,51 @@ export class FractalDocumentAnalyzer {
 	}
 
 	/**
-	 * 메타데이터 라인 파싱 (플러그인 기반)
+	 * 인라인 메타데이터 파싱 (링크와 같은 라인)
+	 * 예: @type:interface !required #relation:complementary - description
+	 */
+	private parseInlineMetadata(
+		text: string,
+		metadata: RelationshipMetadata,
+	): void {
+		// @external:domain 파싱 (가장 먼저 - 우선순위 높음)
+		const externalMatch = /@external:([\w-]+)/.exec(text);
+		if (externalMatch) {
+			metadata.external = externalMatch[1];
+		}
+
+		// @type:value 또는 @value 파싱 (하이픈 허용)
+		const typeMatch = /@type:([\w-]+)/.exec(text) || /@([\w-]+)/.exec(text);
+		if (typeMatch) {
+			metadata.type = typeMatch[1];
+		}
+
+		// !strength 파싱
+		const strengthMatch = /!(required|recommended|optional)/.exec(text);
+		if (strengthMatch) {
+			metadata.strength = strengthMatch[1] as "required" | "recommended" | "optional";
+		}
+
+		// #relation:value 파싱
+		const relationMatch = /#relation:([\w-]+)/.exec(text) || /#([\w-]+)/.exec(text);
+		if (relationMatch) {
+			metadata.relation = relationMatch[1];
+		}
+
+		// 설명 파싱 (- 이후 텍스트)
+		const descMatch = /\s+-\s+(.+)$/.exec(text);
+		if (descMatch) {
+			metadata.description = descMatch[1].trim();
+		}
+	}
+
+	/**
+	 * 메타데이터 라인 파싱 (들여쓰기 형식 지원)
+	 *
+	 * 들여쓰기 형식:
+	 *   * @type:interface
+	 *   * !required
+	 *   * description text
 	 */
 	private parseMetadataLine(
 		line: string,
@@ -262,7 +371,37 @@ export class FractalDocumentAnalyzer {
 	): void {
 		const trimmed = line.trim().replace(/^\*\s+/, "");
 
-		// 설정된 메타데이터 파서로 파싱 (우선순위 순서대로)
+		// 1. 인라인 어노테이션 파싱 (들여쓰기 형식에서도 동일한 문법 사용)
+
+		// @external:domain (가장 먼저 체크 - 우선순위 높음)
+		const externalMatch = /@external:([\w-]+)/.exec(trimmed);
+		if (externalMatch) {
+			metadata.external = externalMatch[1];
+			return;
+		}
+
+		// @type:value 또는 @value (하이픈 허용)
+		const typeMatch = /@type:([\w-]+)/.exec(trimmed) || /^@([\w-]+)$/.exec(trimmed);
+		if (typeMatch) {
+			metadata.type = typeMatch[1];
+			return; // 한 라인에 하나의 어노테이션만
+		}
+
+		// !strength
+		const strengthMatch = /^!(required|recommended|optional)$/.exec(trimmed);
+		if (strengthMatch) {
+			metadata.strength = strengthMatch[1] as "required" | "recommended" | "optional";
+			return;
+		}
+
+		// #relation:value 또는 #value
+		const relationMatch = /#relation:([\w-]+)/.exec(trimmed) || /^#([\w-]+)$/.exec(trimmed);
+		if (relationMatch) {
+			metadata.relation = relationMatch[1];
+			return;
+		}
+
+		// 2. 설정된 메타데이터 파서로 파싱 (플러그인 기반 - 우선순위 순서대로)
 		const parsers = this.config.getMetadataParsers();
 		for (const parser of parsers) {
 			const match = parser.pattern.exec(trimmed);
@@ -273,7 +412,7 @@ export class FractalDocumentAnalyzer {
 			}
 		}
 
-		// 설명 (plain text) - 어떤 파서에도 매칭되지 않은 경우
+		// 3. 설명 (plain text) - 어떤 파서에도 매칭되지 않은 경우
 		if (!metadata.description && !trimmed.startsWith("@") && !trimmed.startsWith("#") && !trimmed.startsWith("!")) {
 			metadata.description = trimmed;
 		}
@@ -295,15 +434,17 @@ export class FractalDocumentAnalyzer {
 	/**
 	 * 검증 (규칙 기반)
 	 */
-	private validate(
+	private async validate(
+		filePath: string,
 		relationships: DocumentRelationships,
+		metadata: Record<string, unknown>,
 		warnings: string[],
 		errors: string[],
-	): void {
-		// 설정된 검증 규칙 실행
+	): Promise<void> {
+		// 기본 검증 규칙 실행
 		const rules = this.config.getValidationRules();
 		for (const rule of rules) {
-			const passed = rule.check(relationships);
+			const passed = rule.check(relationships, metadata);
 			if (!passed) {
 				if (rule.level === "error") {
 					errors.push(rule.message);
@@ -313,7 +454,37 @@ export class FractalDocumentAnalyzer {
 			}
 		}
 
-		// 링크 유효성은 파일 시스템 체크 필요 (나중에)
+		// 고급 검증 (ValidationContext 필요)
+		if (this.documentLoader) {
+			const context: ValidationContext = {
+				currentFilePath: filePath,
+				currentRelationships: relationships,
+				currentMetadata: metadata,
+				documentLoader: this.documentLoader,
+			};
+
+			// 양방향 일관성 검증 (children-parent-consistency 규칙이 활성화된 경우)
+			const consistencyRule = rules.find((r) => r.name === "children-parent-consistency");
+			if (consistencyRule && consistencyRule.enabled) {
+				const result = await validateBidirectionalConsistency(context);
+				if (!result.valid) {
+					for (const issue of result.issues) {
+						warnings.push(`Bidirectional consistency: ${issue}`);
+					}
+				}
+			}
+
+			// 순환 의존성 검증 (no-circular-dependencies 규칙이 활성화된 경우)
+			const circularRule = rules.find((r) => r.name === "no-circular-dependencies");
+			if (circularRule && circularRule.enabled && context.documentGraph) {
+				const result = detectCircularDependencies(context);
+				if (!result.valid) {
+					for (const cycle of result.cycles) {
+						errors.push(`Circular dependency: ${cycle.join(" → ")}`);
+					}
+				}
+			}
+		}
 	}
 
 	/**
