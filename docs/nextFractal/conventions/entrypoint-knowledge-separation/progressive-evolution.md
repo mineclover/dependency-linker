@@ -17,7 +17,7 @@ version: 1.0.0
 ## Dependencies #Dependencies
 
 * [Writing Principles](../../../writing-principles.md) @type:reference !required - 문서 작성 원칙
-* [Core Principles](../../core/core-principles.md) @type:reference !required - 프랙탈 원칙
+* [Core Principles](../../core/04-core-principles.md) @type:reference !required - 프랙탈 원칙
 
 ---
 

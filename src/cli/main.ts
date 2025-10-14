@@ -36,6 +36,8 @@ import {
 	runFractalSummarize,
 	runFractalSyncRdfIds,
 	runFractalValidation,
+	runSectionComplexityCheck,
+	runBatchSectionComplexityCheck,
 } from "./handlers/fractal-handler";
 import {
 	runTypeScriptAnalysis,
@@ -465,6 +467,8 @@ program
 	.option("--query-referenced-by <file>", "Find documents that reference this file")
 	.option("--query-impact <file>", "Analyze impact of modifying this file")
 	.option("--sync-rdf-ids <directory>", "Sync RDF IDs to frontmatter (auto-managed)")
+	.option("--section-complexity <file>", "Check section complexity of a document")
+	.option("--batch-section-complexity <directory>", "Batch check section complexity of all documents")
 	.option("--format <format>", "Output format (text|json)", "text")
 	.option("--local", "Show only local relationships (3-hop)")
 	.option("--recursive", "Scan directory recursively")
@@ -538,9 +542,19 @@ program
 					dryRun: options.dryRun,
 					verbose: options.verbose,
 				});
+			} else if (options.sectionComplexity) {
+				await runSectionComplexityCheck(options.sectionComplexity, {
+					format: options.format as "text" | "json",
+					verbose: options.verbose,
+				});
+			} else if (options.batchSectionComplexity) {
+				await runBatchSectionComplexityCheck(options.batchSectionComplexity, {
+					format: options.format as "text" | "json",
+					recursive: options.recursive,
+				});
 			} else {
 				console.log(
-					"❌ Please specify operation (--validate, --graph, --batch, --analyze, --analyze-dir, --summarize, --store, --store-dir, --query-referenced-by, --query-impact, --sync-rdf-ids)",
+					"❌ Please specify operation (--validate, --graph, --batch, --analyze, --analyze-dir, --summarize, --store, --store-dir, --query-referenced-by, --query-impact, --sync-rdf-ids, --section-complexity, --batch-section-complexity)",
 				);
 				process.exit(1);
 			}

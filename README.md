@@ -13,31 +13,47 @@ A production-ready TypeScript dependency analysis tool with robust parsing, perf
 
 ### 📁 Project Structure
 
-This project follows a well-organized, convention-compliant structure:
+This project follows a **knowledge management-centric structure** with 5 core layers:
 
 ```
 dependency-linker/
-├── 📁 src/                    # Core source code (194 files)
+├── 📁 specs/                   # Development environment specification
+│   ├── 001-root-docs-api/      # Spec: Documentation API
+│   ├── 002-api-modularization/ # Spec: API structure
+│   └── ...                     # Other specifications
+├── 📁 docs/                    # Knowledge & feature documentation
+│   ├── nextFractal/            # Fractal document system (official)
+│   ├── feature/                # Feature docs (1:1 with src/)
+│   └── ...                     # Technical documentation
+├── 📁 src/                     # Implementation (code layer)
 │   ├── api/                    # API layer
-│   ├── cli/                    # CLI interface with declarative config
-│   ├── config/                 # Centralized configuration
+│   ├── cli/                    # CLI interface
 │   ├── core/                   # Core engine components
 │   ├── database/               # Graph database system
 │   ├── parsers/                # Multi-language parsers
-│   └── ...                     # Other modules
-├── 📁 tests/                   # Comprehensive test suite (254 files)
-├── 📁 docs/                    # Structured documentation
-├── 📁 examples/                # Usage examples (29 files)
-├── 📁 scripts/                 # Utility scripts
-└── 📁 tools/                   # Development tools
+│   └── ...                     # Context-specific modules
+├── 📁 tests/                   # Test & verification layer
+│   ├── unit/                   # Unit tests
+│   ├── integration/            # Integration tests
+│   └── ...                     # Test suites
+└── 📁 scripts/                 # Development & maintenance scripts
+    ├── analyze-*.ts            # Analysis scripts
+    ├── validate-*.ts           # Validation scripts
+    └── ...                     # Utility scripts
 ```
 
-**🏗️ Architecture Highlights:**
-- **Modular Design**: Clear separation of concerns with 15+ specialized modules
-- **Type Safety**: Full TypeScript strict mode compliance
-- **Declarative Configuration**: Centralized, environment-aware settings
-- **Comprehensive Testing**: 254 test files with high coverage
-- **Extensive Documentation**: Structured docs with user guides and API references
+**🏗️ Knowledge Management Architecture:**
+- **specs/**: How to develop, CICD setup, tool definitions (linked with scripts/)
+- **docs/**: Feature docs (1:1 mapped with src/) + knowledge base (Fractal convention)
+- **src/**: Implementation following context boundaries (shared/ + context modules)
+- **tests/**: Verification flow (feature → code → test)
+- **scripts/**: Environment setup & maintenance (linked with specs/)
+
+**📖 Documentation Philosophy:**
+- **Docs-Code Integration**: 1:1 mapping between docs/feature/ and src/
+- **Entry Point Concept**: Every component (docs, code, knowledge) is an entry point
+- **Fractal Convention**: Self-describing documents with explicit relationships
+- **Context Engineering**: Track requirements, decisions, and dependencies through docs
 
 ## 🌟 Key Features
 

@@ -1,7 +1,9 @@
 ---
+rdfId: dependency-linker/docs/fractal/systems/pipeline-overview.md
 id: "fractal/systems/pipeline-overview"
 type: "guide"
 status: "active"
+version: "1.0.0"
 ---
 
 # Pipeline Overview

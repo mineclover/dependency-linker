@@ -1,12 +1,60 @@
 ---
-id: "docs/hub"
-type: "document"
-status: "active"
+rdfId: dependency-linker/docs/README.md
+id: documentation-hub
+title: Documentation Hub
+type: index
+status: stable
+version: 2.0.0
 ---
 
 # Documentation Hub
 
 Advanced TypeScript Dependency Analysis Tool의 완전한 문서 인덱스입니다.
+
+이 프로젝트는 **지식 관리 철학**을 따르며, 문서와 코드가 1:1로 매핑되는 구조를 지향합니다.
+
+# Parent #Parent
+
+* [Project Root](../README.md) @type:index !required - 프로젝트 루트
+
+# Siblings.Related #Siblings.Related
+
+* [CLAUDE.md](../CLAUDE.md) @type:guide #relation:complementary - AI 개발 컨텍스트
+* [DEVELOPMENT.md](../DEVELOPMENT.md) @type:guide #relation:complementary - 개발 환경 설정
+* [CONTRIBUTING.md](../CONTRIBUTING.md) @type:guide #relation:complementary - 기여 가이드
+
+---
+
+## 📚 Knowledge Management Structure
+
+### 지식 관리 원칙
+
+이 프로젝트는 **docs-code 1:1 매핑** 원칙을 따릅니다:
+- **docs/**: 의사결정 과정, 요구사항, 히스토리 문서화
+- **src/**: 문서화된 설계의 구현
+- **관계**: Fractal Document Structure로 명시적 관계 표현
+
+### Docs-Code Mapping
+
+| Documentation | Implementation | Relationship |
+|---------------|----------------|--------------|
+| [nextFractal/](./nextFractal/) | - | **Knowledge Base** - Fractal 문서 시스템 정의 |
+| [04-core-systems/](./04-core-systems/) | [src/core/](../src/core/), [src/parsers/](../src/parsers/), [src/queries/](../src/queries/) | **1:1** - 핵심 시스템 설계 및 구현 |
+| [05-advanced-features/](./05-advanced-features/) | [src/namespace/](../src/namespace/), [src/scenarios/](../src/scenarios/), [src/performance/](../src/performance/) | **1:1** - 고급 기능 설계 및 구현 |
+| [03-api-reference/](./03-api-reference/) | [src/api/](../src/api/) | **1:1** - API 명세 및 구현 |
+| [06-development/](./06-development/) | [tests/](../tests/), [scripts/](../scripts/) | **Supporting** - 개발 프로세스 및 도구 |
+| [07-specifications/](./07-specifications/) | - | **Reference** - 기술 명세 및 규격 |
+| [08-reference/](./08-reference/) | - | **Reference** - 용어 정의 및 참조 |
+
+### 5-Layer Project Structure
+
+이 프로젝트는 5가지 계층으로 구성됩니다:
+
+1. **specs/**: 개발 환경 정의 (CICD, 도구 선택) → scripts/와 연계
+2. **docs/**: 지식 베이스 + 기능 문서 (src/와 1:1 매핑)
+3. **src/**: 구현 코드 (docs/와 1:1 매핑)
+4. **tests/**: 검증 (feature → code → test 흐름)
+5. **scripts/**: 개발 환경 관리 (specs/와 연계)
 
 ## 📚 문서 구조
 
@@ -66,7 +114,7 @@ Advanced TypeScript Dependency Analysis Tool의 완전한 문서 인덱스입니
 
 ### 🔷 [nextFractal](./nextFractal/)
 **Fractal Document System**
-- [Overview](./nextFractal/overview.md) - 프랙탈 문서 시스템 개요
+- [Overview](./nextFractal/README.md) - 프랙탈 문서 시스템 개요
 - [Core System](./nextFractal/core/README.md) - 핵심 시스템 (태그, 파서, 검증)
 - [Conventions](./nextFractal/conventions/README.md) - 문서 작성 컨벤션
 - [Examples](./nextFractal/example/README.md) - 실제 적용 예시
@@ -140,4 +188,4 @@ Advanced TypeScript Dependency Analysis Tool의 완전한 문서 인덱스입니
 * [Reference](./08-reference/README.md)
 * [Testing Guide](./test-fractal-docs/testing-guide.md)
 * [Project Guides](./guides/README.md)
-* [Fractal Document System](./nextFractal/overview.md)
+* [Fractal Document System](./nextFractal/README.md)

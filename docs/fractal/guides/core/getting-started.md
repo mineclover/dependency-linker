@@ -1,7 +1,9 @@
 ---
+rdfId: dependency-linker/docs/fractal/guides/core/getting-started.md
 id: "fractal/guides/core/getting-started"
 type: "guide"
 status: "active"
+version: "1.0.0"
 ---
 
 # Getting Started

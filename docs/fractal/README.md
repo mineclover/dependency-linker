@@ -1,7 +1,9 @@
 ---
+rdfId: dependency-linker/docs/fractal/README.md
 id: "fractal"
 type: "hub"
 status: "active"
+version: "2.0.0"
 ---
 
 # Documentation Hub (Fractal Structure)

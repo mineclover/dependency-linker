@@ -41,6 +41,9 @@ import {
 	runBatchFeatureTraceability,
 	runImplementationCoverageReport,
 	runConnectionStrengthAnalysis,
+	runDocumentConventionExtraction,
+	runSectionComplexityCheck,
+	runBatchSectionComplexityCheck,
 } from "./handlers/fractal-handler";
 import {
 	runTypeScriptAnalysis,
@@ -476,6 +479,12 @@ function createSimpleCLI(): Command {
 		.option("--trace-features <directory>", "Batch validate feature-implementation traceability")
 		.option("--coverage-report", "Analyze implementation coverage in feature documents (requires --source-dir and --feature-dir)")
 		.option("--connection-strength", "Analyze document-code connection strength (bidirectional traceability, requires --source-dir and --feature-dir)")
+		.option("--extract-conventions [output]", "Extract documentation conventions from project to docs/guide/documentation-management.md")
+		.option("--check-section-complexity <file>", "Check section complexity for excessive content")
+		.option("--batch-section-complexity <directory>", "Batch check section complexity for all files in directory")
+		.option("--max-lines <number>", "Maximum lines threshold for section complexity (default: 100)")
+		.option("--max-chars <number>", "Maximum characters threshold for section complexity (default: 3000)")
+		.option("--max-list-items <number>", "Maximum list items threshold for section complexity (default: 20)")
 		.option("--feature-dir <directory>", "Feature documents directory (for --coverage-report and --connection-strength)")
 		.option("-t, --tag <tag>", "Filter by specific section tag")
 		.option("-c, --content-only", "Show only content sections (exclude relationships)")
@@ -587,8 +596,39 @@ function createSimpleCLI(): Command {
 						}
 					);
 					console.log("✅ Document-code connection strength analysis completed");
+				} else if (options.extractConventions !== undefined) {
+					// extractConventions can be true (no value) or a string (custom output path)
+					const outputPath = typeof options.extractConventions === 'string'
+						? options.extractConventions
+						: undefined;
+					await runDocumentConventionExtraction(outputPath, {
+						verbose: options.verbose
+					});
+					console.log("✅ Documentation conventions extraction completed");
+				} else if (options.checkSectionComplexity) {
+					await runSectionComplexityCheck(options.checkSectionComplexity, {
+						format: options.format || "text",
+						thresholds: {
+							maxLines: options.maxLines ? parseInt(options.maxLines) : undefined,
+							maxChars: options.maxChars ? parseInt(options.maxChars) : undefined,
+							maxListItems: options.maxListItems ? parseInt(options.maxListItems) : undefined
+						},
+						verbose: options.verbose
+					});
+					console.log("✅ Section complexity check completed");
+				} else if (options.batchSectionComplexity) {
+					await runBatchSectionComplexityCheck(options.batchSectionComplexity, {
+						format: options.format || "text",
+						thresholds: {
+							maxLines: options.maxLines ? parseInt(options.maxLines) : undefined,
+							maxChars: options.maxChars ? parseInt(options.maxChars) : undefined,
+							maxListItems: options.maxListItems ? parseInt(options.maxListItems) : undefined
+						},
+						recursive: options.recursive
+					});
+					console.log("✅ Batch section complexity check completed");
 				} else {
-					console.log("❌ Please specify operation (--validate, --graph, --batch, --sections, --free-text, --summary, --traverse, --health-check, --batch-health, --trace-feature, --trace-features, --coverage-report, --connection-strength)");
+					console.log("❌ Please specify operation (--validate, --graph, --batch, --sections, --free-text, --summary, --traverse, --health-check, --batch-health, --trace-feature, --trace-features, --coverage-report, --connection-strength, --extract-conventions, --check-section-complexity, --batch-section-complexity)");
 					process.exit(1);
 				}
 				process.exit(0);

@@ -1,7 +1,9 @@
 ---
+rdfId: dependency-linker/docs/fractal/guides/core/README.md
 id: "fractal/guides/core"
 type: "catalog"
 status: "active"
+version: "1.0.0"
 ---
 
 # Core Guides

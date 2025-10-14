@@ -16,7 +16,7 @@ version: 1.0.0
 
 ## Dependencies #Dependencies
 
-* [Tag System](../../core/tags/README.md) @type:specification !required - 태그 시스템 명세
+* [Tag System](../../core/01-tags/README.md) @type:specification !required - 태그 시스템 명세
 
 ---
 

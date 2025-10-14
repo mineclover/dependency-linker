@@ -1,7 +1,9 @@
 ---
+rdfId: dependency-linker/docs/fractal/getting-started/README.md
 id: "fractal/getting-started"
 type: "catalog"
 status: "active"
+version: "1.0.0"
 ---
 
 # Getting Started

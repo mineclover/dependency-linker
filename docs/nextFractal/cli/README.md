@@ -16,14 +16,14 @@ version: 1.0.0
 
 ## Children #Children
 
-* [Document Migration](./migration.md) @type:guide !required - 파일/폴더 이동 및 경로 보정
-* [Document Analysis](./analysis.md) @type:guide !required - 문서 분석 기능
-* [Document Validation](./validation.md) @type:guide !required - 문서 검증 기능
-* [CLI Rules](./rules.md) @type:specification !required - CLI 명령어 규칙
+* [Document Migration](./01-migration.md) @type:guide !required - 파일/폴더 이동 및 경로 보정
+* [Document Analysis](./02-analysis.md) @type:guide !required - 문서 분석 기능
+* [Document Validation](./03-validation.md) @type:guide !required - 문서 검증 기능
+* [CLI Rules](./04-rules.md) @type:specification !required - CLI 명령어 규칙
 
 ## Dependencies #Dependencies
 
-* [Parser Implementation](../core/parser-implementation.md) @type:specification !required - 파서 구현 명세
+* [Parser Implementation](../core/07-parser-implementation.md) @type:specification !required - 파서 구현 명세
 * [FractalDocumentMigrator](../../../src/parsers/markdown/FractalDocumentMigrator.ts) @type:implementation !required - 마이그레이션 구현체
 
 ---
@@ -50,6 +50,18 @@ version: 1.0.0
 - 순환 의존성 감지
 - Parent 카디널리티 검증
 - 링크 유효성 확인
+
+### 4. Convention Extraction
+프로젝트의 문서 관리 컨벤션을 추출하고 통합합니다.
+- 여러 소스에서 컨벤션 수집
+- 통합 문서 자동 생성
+- 계층 구조 넘버링 규칙 포함
+
+### 5. Section Complexity Check
+문서의 섹션별 복잡도를 분석하고 과도한 내용을 검출합니다.
+- 줄 수, 문자 수, 리스트 항목 수 분석
+- 임계값 초과 섹션 감지
+- 리팩토링 권장 사항 제시
 
 ---
 
@@ -86,6 +98,33 @@ npm run cli -- fractal --validate <file-path>
 
 # 디렉토리 배치 검증
 npm run cli -- fractal --batch <directory-path> --recursive
+```
+
+### 컨벤션 추출
+
+```bash
+# 문서 관리 컨벤션 추출
+npm run extract:conventions
+
+# 커스텀 출력 경로
+npm run cli -- fractal --extract-conventions custom/path.md
+```
+
+### 섹션 복잡도 검사
+
+```bash
+# 단일 파일 검사
+npm run check:section-complexity docs/guide.md
+
+# 디렉토리 배치 검사
+npm run check:section-complexity:batch docs/guides --recursive
+
+# 임계값 커스터마이징
+npm run cli -- fractal --check-section-complexity docs/guide.md \
+  --max-lines 150 --max-chars 5000 --max-list-items 30
+
+# JSON 출력
+npm run cli -- fractal --check-section-complexity docs/guide.md --format json
 ```
 
 ---

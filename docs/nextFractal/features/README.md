@@ -16,14 +16,14 @@ version: 1.0.0
 
 ## Children #Children
 
-* [Document Health Check](./document-health-check.md) @type:feature !recommended - 문서 건강 체크
-* [Section Body Extraction](./section-body-extraction.md) @type:feature !recommended - 섹션 본문 추출
-* [CLI Reference](./cli-reference.md) @type:reference !optional - CLI 상세 레퍼런스
+* [Document Health Check](./01-document-health-check.md) @type:feature !recommended - 문서 건강 체크
+* [Section Body Extraction](./02-section-body-extraction.md) @type:feature !recommended - 섹션 본문 추출
+* [CLI Reference](./03-cli-reference.md) @type:reference !optional - CLI 상세 레퍼런스
 
 ## Dependencies #Dependencies
 
-* [Tag System](../core/tags/README.md) @type:specification !required - 태그 시스템 명세
-* [Parser Implementation](../core/parser-implementation.md) @type:specification !required - 파서 구현
+* [Tag System](../core/01-tags/README.md) @type:specification !required - 태그 시스템 명세
+* [Parser Implementation](../core/07-parser-implementation.md) @type:specification !required - 파서 구현
 
 ---
 

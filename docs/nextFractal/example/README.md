@@ -16,15 +16,15 @@ Minimal examples demonstrating `#labs` tags and symbol reference system.
 
 ## Children #Children
 
-* [Contracts](./contracts.md) @type:example !required - UserCreationFlow 계약 예제
-* [Types](./types.md) @type:example !required - User, Profile 타입 예제
-* [Functions](./functions.md) @type:example !required - 검증 함수 예제
-* [Symbol Index](./symbol.md) @type:index !optional - 자동 생성 심볼 인덱스
+* [Contracts](./01-contracts.md) @type:example !required - UserCreationFlow 계약 예제
+* [Types](./02-types.md) @type:example !required - User, Profile 타입 예제
+* [Functions](./03-functions.md) @type:example !required - 검증 함수 예제
+* [Symbol Index](./04-symbol.md) @type:index !optional - 자동 생성 심볼 인덱스
 
 ## Dependencies #Dependencies
 
-* [Symbol System](../core/symbol-system.md) @type:feature !required - 심볼 참조 시스템
-* [6-Layer Structure](../conventions/6-layer-structure.md) @type:convention !required - 6-layer 구조 컨벤션
+* [Symbol System](../core/02-symbol-system.md) @type:feature !required - 심볼 참조 시스템
+* [6-Layer Structure](../conventions/02-6-layer-structure.md) @type:convention !required - 6-layer 구조 컨벤션
 
 ## Siblings.Related #Siblings.Related
 
@@ -33,10 +33,10 @@ Minimal examples demonstrating `#labs` tags and symbol reference system.
 
 ## Files
 
-- [contracts.md](./contracts.md) - Experimental symbol (UserCreationFlow #labs)
-- [types.md](./types.md) - Stable types (User, Profile)
-- [functions.md](./functions.md) - Stable functions
-- [symbol.md](./symbol.md) - Auto-generated index
+- [contracts.md](./01-contracts.md) - Experimental symbol (UserCreationFlow #labs)
+- [types.md](./02-types.md) - Stable types (User, Profile)
+- [functions.md](./03-functions.md) - Stable functions
+- [symbol.md](./04-symbol.md) - Auto-generated index
 
 ## Key Concepts
 

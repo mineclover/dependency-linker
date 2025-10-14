@@ -1,7 +1,9 @@
 ---
+rdfId: dependency-linker/docs/fractal/meta/README.md
 id: "fractal/meta"
 type: "guide"
 status: "active"
+version: "1.0.0"
 ---
 
 # Fractal Documentation System

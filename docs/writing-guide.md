@@ -27,11 +27,11 @@ convention: entrypoint-knowledge-separation
 
 * [Writing Principles](./writing-principles.md) @type:reference !required
   - Doumont의 5가지 작성 원칙 (Simplicity, Clarity, Structure, Precision, Examples)
-* [Fractal Core Principles](./nextFractal/core/core-principles.md) @type:reference !required
+* [Fractal Core Principles](./nextFractal/core/04-core-principles.md) @type:reference !required
   - 프랙탈 문서 시스템의 7가지 핵심 원칙
 * [Conventions Overview](./nextFractal/conventions/README.md) @type:reference !required
   - 실천 가능한 컨벤션 모음 (Heading Tag, Entry Point-Knowledge Separation, 6-Layer Structure)
-* [Heading Tag Convention](./nextFractal/conventions/heading-tag-convention.md) @type:reference !required
+* [Heading Tag Convention](./nextFractal/conventions/01-heading-tag-convention.md) @type:reference !required
   - 헤딩 태그 작성 규칙 (`## Heading #Tag` 형식)
 
 ---
@@ -55,7 +55,7 @@ convention: entrypoint-knowledge-separation
 ---
 
 ### 2. 프랙탈 문서 원칙
-→ [Fractal Core Principles](./nextFractal/core/core-principles.md)
+→ [Fractal Core Principles](./nextFractal/core/04-core-principles.md)
 
 **핵심 7가지**:
 1. 자기 유사성 (Self-Similarity)
@@ -74,7 +74,7 @@ convention: entrypoint-knowledge-separation
 → [Conventions Overview](./nextFractal/conventions/README.md)
 
 **필수 컨벤션**:
-- [Heading Tag Convention](./nextFractal/conventions/heading-tag-convention.md) - `## Heading #Tag` 형식
+- [Heading Tag Convention](./nextFractal/conventions/01-heading-tag-convention.md) - `## Heading #Tag` 형식
 - 디렉토리 README 필수 - 모든 디렉토리에 README.md
 
 **선택 컨벤션**:
@@ -145,8 +145,8 @@ convention: entrypoint-knowledge-separation
 
 **참조 순서**:
 1. [Writing Principles](./writing-principles.md) → 기본 작성법
-2. [Heading Tag Convention](./nextFractal/conventions/heading-tag-convention.md) → 헤딩 형식
-3. [Fractal Core Principles](./nextFractal/core/core-principles.md) → 관계 정의
+2. [Heading Tag Convention](./nextFractal/conventions/01-heading-tag-convention.md) → 헤딩 형식
+3. [Fractal Core Principles](./nextFractal/core/04-core-principles.md) → 관계 정의
 
 **결과**: 간결하고 명확한 CLI 문서
 
@@ -182,7 +182,7 @@ convention: entrypoint-knowledge-separation
 | 질문 | 참조 문서 | 섹션 |
 |------|----------|------|
 | 문장을 어떻게 간결하게? | [Writing Principles](./writing-principles.md#1-simplicity) | Simplicity |
-| 헤딩 형식은? | [Heading Tag Convention](./nextFractal/conventions/heading-tag-convention.md) | 전체 |
+| 헤딩 형식은? | [Heading Tag Convention](./nextFractal/conventions/01-heading-tag-convention.md) | 전체 |
 | 예제를 언제 삭제? | [Writing Principles](./writing-principles.md#examples) | Examples |
 | 의존성을 어떻게 표시? | [Fractal Core Principles](./nextFractal/core/core-principles.md#6-명시적-의존성) | Explicit Dependency |
 | 디렉토리 구조는? | [Conventions](./nextFractal/conventions/README.md#디렉토리-readme-컨벤션) | Directory README |

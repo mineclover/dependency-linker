@@ -1,6 +1,7 @@
 ---
 rdfId: dependency-linker/docs/nextFractal/core/README.md
 id: fractal-core-system
+title: 프랙탈 Core 시스템
 type: architecture
 status: stable
 version: 1.0.0
@@ -13,23 +14,23 @@ root: true
 
 ## Parent #Parent
 
-* [Fractal Document Overview](../overview.md) @type:guide !required - 프랙탈 문서 시스템 개요
+* [Fractal Document System](../README.md) @type:guide !required - 프랙탈 문서 시스템 개요
 
 # Children #Children
 
-* [Tag System](./tags/README.md) @type:specification !required - 6-layer 구조 태그 시스템 (15개 태그)
-* [Symbol System](./symbol-system.md) @type:feature !required - 심볼 참조 시스템
-* [Template](./template.md) @type:template !required - 문서 작성 템플릿
-* [Core Principles](./core-principles.md) @type:guide !recommended - 6가지 설계 원칙
-* [Workflow](./workflow.md) @type:guide !recommended - 5단계 작성 프로세스
-* [Template Guide](./template-guide.md) @type:guide !recommended - 템플릿 사용법
-* [Parser Implementation](./parser-implementation.md) @type:specification !optional - 파서 구현 명세
-* [Metadata Annotations](./metadata-annotations.md) @type:specification !optional - 메타데이터 어노테이션 시스템
-* [Hierarchy Management](./hierarchy-management.md) @type:feature !optional - 동적 계층 관리
+* [Tag System](./01-tags/README.md) @type:specification !required - 6-layer 구조 태그 시스템 (15개 태그)
+* [Symbol System](./02-symbol-system.md) @type:feature !required - 심볼 참조 시스템
+* [Template](./03-template.md) @type:template !required - 문서 작성 템플릿
+* [Core Principles](./04-core-principles.md) @type:guide !recommended - 6가지 설계 원칙
+* [Workflow](./05-workflow.md) @type:guide !recommended - 5단계 작성 프로세스
+* [Template Guide](./06-template-guide.md) @type:guide !recommended - 템플릿 사용법
+* [Parser Implementation](./07-parser-implementation.md) @type:specification !optional - 파서 구현 명세
+* [Metadata Annotations](./08-metadata-annotations.md) @type:specification !optional - 메타데이터 어노테이션 시스템
+* [Hierarchy Management](./09-hierarchy-management.md) @type:feature !optional - 동적 계층 관리
 
 # Dependencies #Dependencies
 
-* [Tag System](./tags/README.md) @type:specification !required - 태그 시스템은 모든 관계의 기초
+* [Tag System](./01-tags/README.md) @type:specification !required - 태그 시스템은 모든 관계의 기초
 
 # Implements #Implements
 
@@ -70,7 +71,7 @@ root: true
 
 ### 1. 태그 시스템 (Tag System)
 
-**문서**: [tags/README.md](./tags/README.md)
+**문서**: [tags/README.md](./01-tags/README.md)
 
 **목적**: 문서 간 관계를 명시적으로 표현
 
@@ -105,7 +106,7 @@ root: true
 * [Overview](../overview.md) @type:guide
 
 # Children #Children
-* [Symbol System](./symbol-system.md) @type:feature
+* [Symbol System](./02-symbol-system.md) @type:feature
 
 # Dependencies #Dependencies
 * [Parser System](./parser/document-analyzer.md) @type:specification !required
@@ -152,7 +153,7 @@ console.log(result.relationships.dependencies);
 
 ### 3. 검증 시스템 (Validation System)
 
-**문서**: [tags/validation-rules.md](./tags/validation-rules.md)
+**문서**: [tags/validation-rules.md](./01-tags/validation-rules.md)
 
 **목적**: 문서 품질 자동 검증
 
@@ -180,7 +181,7 @@ console.log(result.relationships.dependencies);
 
 ### 4. 메타데이터 시스템 (Metadata Annotations)
 
-**문서**: [metadata-annotations.md](./metadata-annotations.md)
+**문서**: [metadata-annotations.md](./08-metadata-annotations.md)
 
 **목적**: 관계 항목에 추가 정보 표현
 
@@ -200,23 +201,6 @@ console.log(result.relationships.dependencies);
   * 문서 분석 파서 제공
   * 필수 의존성
 ```
-
----
-
-### 5. 용어집 (Glossary)
-
-**문서**: [glossary.md](./glossary.md)
-
-**목적**: 50+ 핵심 용어 정의 및 참조
-
-**카테고리**:
-- 문서 구조 (Fractal Document, Frontmatter, Root Document)
-- 관계 태그 (15개 태그 정의)
-- 메타데이터 (@type, #relation, !strength)
-- 검증 시스템 (Validation Rule, Circular Dependency)
-- 파서 시스템 (FractalDocumentAnalyzer, FractalRelationshipConfig)
-- 배치 분석 (DocumentGraph, DocumentLoader)
-- 문서 타입 (specification, implementation, guide)
 
 ---
 
@@ -308,37 +292,27 @@ for (const [filePath, node] of graph.entries()) {
 
 ## GettingStarted #GettingStarted
 
-### Step 1: 용어 이해하기
+### Step 1: 태그 시스템 파악하기
 
-[Glossary](./glossary.md)에서 핵심 용어 학습:
-- Fractal Document
-- Relationship Tag
-- DocumentRelationships
-- Validation Rule
-
----
-
-### Step 2: 태그 시스템 파악하기
-
-[Tag System](./tags/README.md)에서 15개 태그 학습:
+[Tag System](./01-tags/README.md)에서 15개 태그 학습:
 - 어떤 태그가 있는지
 - 각 태그의 목적과 카디널리티
 - 사용 예시
 
 ---
 
-### Step 3: 문서 작성해보기
+### Step 2: 문서 작성해보기
 
-[Template](./template.md)을 복사하여 첫 문서 작성:
+[Template](./03-template.md)을 복사하여 첫 문서 작성:
 ```bash
 cp docs/nextFractal/core/template.md docs/my-document.md
 ```
 
-[Template Guide](./template-guide.md)로 템플릿 기능 학습
+[Template Guide](./06-template-guide.md)로 템플릿 기능 학습
 
 ---
 
-### Step 4: 검증 실행하기
+### Step 3: 검증 실행하기
 
 ```bash
 npm run build
@@ -347,9 +321,9 @@ node dist/cli/fractal-analyzer.js --validate docs/my-document.md
 
 ---
 
-### Step 5: 워크플로우 적용하기
+### Step 4: 워크플로우 적용하기
 
-[Workflow](./workflow.md)로 5단계 작성 프로세스 학습
+[Workflow](./05-workflow.md)로 5단계 작성 프로세스 학습
 
 ---
 
@@ -363,7 +337,6 @@ node dist/cli/fractal-analyzer.js --validate docs/my-document.md
 | 파서 시스템 | 3/3 컴포넌트 | ✅ 100% |
 | 검증 규칙 | 10/10 규칙 | ✅ 100% |
 | 메타데이터 | 5/5 어노테이션 | ✅ 100% |
-| 용어집 | 50+ 용어 | ✅ 100% |
 
 ---
 
@@ -422,28 +395,27 @@ config.addRelationshipType({
 
 ### 초보자 (Beginner)
 
-1. [Overview](../overview.md) - 프랙탈 문서란?
-2. [Glossary](./glossary.md) - 핵심 용어 10개
-3. [Template Guide](./template-guide.md) - 템플릿 사용법
-4. [Workflow](./workflow.md) - 5단계 프로세스
+1. [Overview](../README.md) - 프랙탈 문서란?
+2. [Template Guide](./06-template-guide.md) - 템플릿 사용법
+3. [Workflow](./05-workflow.md) - 5단계 프로세스
 
 ---
 
 ### 중급자 (Intermediate)
 
-1. [Tag System](./tags/README.md) - 15개 태그 마스터
-2. [Validation Rules](./tags/validation-rules.md) - 10개 규칙 이해
-3. [Metadata Annotations](./metadata-annotations.md) - 메타데이터 활용
+1. [Tag System](./01-tags/README.md) - 15개 태그 마스터
+2. [Validation Rules](./01-tags/validation-rules.md) - 10개 규칙 이해
+3. [Metadata Annotations](./08-metadata-annotations.md) - 메타데이터 활용
 4. [Example System](../example/README.md) - 실전 적용
 
 ---
 
 ### 고급자 (Advanced)
 
-1. [Parser Implementation](./parser-implementation.md) - 파서 구현 명세
+1. [Parser Implementation](./07-parser-implementation.md) - 파서 구현 명세
 2. [Document Analyzer](./parser/document-analyzer.md) - 분석기 API
 3. [Validation Context](./tags/validation-rules.md#advanced) - 고급 검증
-4. [Symbol System](./symbol-system.md) - 심볼 참조 시스템
+4. [Symbol System](./02-symbol-system.md) - 심볼 참조 시스템
 
 ---
 
@@ -451,7 +423,7 @@ config.addRelationshipType({
 
 ### Q1: 태그가 인식되지 않아요
 
-**A**: [Tag System README](./tags/README.md)에서 등록된 태그인지 확인
+**A**: [Tag System README](./01-tags/README.md)에서 등록된 태그인지 확인
 - 15개 등록 태그 목록 확인
 - `FractalRelationshipConfig.ts`에 등록 여부 확인
 
@@ -459,7 +431,7 @@ config.addRelationshipType({
 
 ### Q2: 검증 경고가 나와요
 
-**A**: [Validation Rules](./tags/validation-rules.md)에서 규칙 확인
+**A**: [Validation Rules](./01-tags/validation-rules.md)에서 규칙 확인
 - 어떤 규칙이 위반되었는지
 - 해결 방법 섹션 참고
 
@@ -504,7 +476,6 @@ type:specification # 공백 누락
 - ✅ 15개 태그 명세 작성
 - ✅ 10개 검증 규칙 구현
 - ✅ 고급 검증 인프라 (양방향 일관성, 순환 의존성)
-- ✅ 용어집 작성 (50+ 용어)
 
 ---
 
@@ -527,18 +498,17 @@ type:specification # 공백 누락
 ## RelatedDocuments #RelatedDocuments
 
 ### Core 시스템 상세
-* [Glossary](./glossary.md) @type:reference - 50+ 핵심 용어
-* [Tag System](./tags/README.md) @type:specification - 15개 관계 태그
+* [Tag System](./01-tags/README.md) @type:specification - 15개 관계 태그
 * [Parser System](./parser/document-analyzer.md) @type:specification - 문서 분석 파서
-* [Validation Rules](./tags/validation-rules.md) @type:specification - 10개 검증 규칙
+* [Validation Rules](./01-tags/validation-rules.md) @type:specification - 10개 검증 규칙
 
 ### 사용 가이드
-* [Workflow](./workflow.md) @type:guide - 5단계 작성 프로세스
-* [Template Guide](./template-guide.md) @type:guide - 템플릿 사용법
-* [Core Principles](./core-principles.md) @type:guide - 6가지 설계 원칙
+* [Workflow](./05-workflow.md) @type:guide - 5단계 작성 프로세스
+* [Template Guide](./06-template-guide.md) @type:guide - 템플릿 사용법
+* [Core Principles](./04-core-principles.md) @type:guide - 6가지 설계 원칙
 
 ### 전체 시스템
-* [Overview](../overview.md) @type:guide - 프랙탈 문서 시스템 개요
+* [Overview](../README.md) @type:guide - 프랙탈 문서 시스템 개요
 * [Examples](../example/README.md) @type:example - 실제 적용 예시
 * [Conventions](../conventions/README.md) @type:architecture - 컨벤션 시스템
 

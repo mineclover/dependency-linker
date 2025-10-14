@@ -1,7 +1,9 @@
 ---
+rdfId: dependency-linker/docs/fractal/systems/README.md
 id: "fractal/systems"
 type: "catalog"
 status: "active"
+version: "1.0.0"
 ---
 
 # Core Systems

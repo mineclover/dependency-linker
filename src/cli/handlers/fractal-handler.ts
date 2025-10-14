@@ -2219,6 +2219,53 @@ export async function runFractalSyncRdfIds(
 }
 
 /**
+ * 문서 관리 컨벤션 추출
+ * 프로젝트의 여러 문서에서 문서 관리 및 작성 컨벤션 관련 내용만 선택적으로 추출
+ *
+ * NOTE: Currently disabled due to import path outside src/ directory
+ */
+export async function runDocumentConventionExtraction(
+	outputPath?: string,
+	options: {
+		verbose?: boolean;
+	} = {},
+): Promise<void> {
+	console.log('\n📚 Extracting documentation conventions\n');
+	console.error('❌ This feature is currently disabled (script file outside src/ directory)');
+	process.exit(1);
+
+	// try {
+	// 	// DocumentationConventionExtractor 동적 임포트
+	// 	const { DocumentationConventionExtractor } = await import(
+	// 		'../../../scripts/extract-documentation-conventions'
+	// 	);
+
+	// 	const projectRoot = process.cwd();
+	// 	const extractor = new DocumentationConventionExtractor(projectRoot);
+
+	// 	// 출력 경로 결정
+	// 	const finalOutputPath = outputPath || path.join(projectRoot, 'docs/guide/documentation-management.md');
+
+	// 	console.log(`Project Root: ${projectRoot}`);
+	// 	console.log(`Output Path: ${finalOutputPath}\n`);
+
+	// 	// 추출 및 저장
+	// 	await extractor.save(finalOutputPath);
+
+	// 	console.log('\n✅ Documentation conventions extraction completed');
+	// 	console.log(`📄 Output: ${finalOutputPath}`);
+
+	// 	if (options.verbose) {
+	// 		console.log('\n💡 View the generated document:');
+	// 		console.log(`   cat ${path.relative(projectRoot, finalOutputPath)}`);
+	// 	}
+	// } catch (error) {
+	// 	console.error('❌ Convention extraction failed:', error);
+	// 	process.exit(1);
+	// }
+}
+
+/**
  * 문서 수정 시 영향 분석 (Transitive Relationship 활용)
  */
 export async function runFractalQueryImpact(
@@ -2450,3 +2497,11 @@ export async function runFractalQueryImpact(
 		process.exit(1);
 	}
 }
+
+/**
+ * Re-export Section Complexity Check Functions
+ */
+export {
+	runSectionComplexityCheck,
+	runBatchSectionComplexityCheck,
+} from "./fractal-handler-section-complexity";

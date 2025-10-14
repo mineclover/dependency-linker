@@ -1,7 +1,9 @@
 ---
+rdfId: dependency-linker/docs/fractal/reference/README.md
 id: "fractal/reference"
 type: "catalog"
 status: "active"
+version: "1.0.0"
 ---
 
 # Reference
