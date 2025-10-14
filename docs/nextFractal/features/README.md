@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/features/README.md
 id: fractal-features
 type: features
 status: stable

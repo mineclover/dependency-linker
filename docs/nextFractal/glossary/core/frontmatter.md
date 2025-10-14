@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/glossary/core/frontmatter.md
 id: term-frontmatter
 type: glossary-term
 glossary:

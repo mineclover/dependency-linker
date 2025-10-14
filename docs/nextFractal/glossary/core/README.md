@@ -1,3 +1,7 @@
+---
+rdfId: dependency-linker/docs/nextFractal/glossary/core/README.md
+---
+
 # Core Concepts
 
 핵심 개념 용어 (5개)

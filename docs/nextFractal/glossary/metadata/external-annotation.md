@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/glossary/metadata/external-annotation.md
 id: term-external-annotation
 type: glossary-term
 glossary:

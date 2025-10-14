@@ -1,0 +1,348 @@
+/**
+ * Feature-Implementation Traceability
+ */
+
+import * as path from "node:path";
+import { getGradeDescription } from "./utils";
+
+/**
+ * Validate feature-to-implementation traceability
+ */
+export async function runFeatureTraceability(
+	featurePath: string,
+	options: {
+		format?: "text" | "json";
+		sourceDir?: string;
+		testsDir?: string;
+	} = {},
+): Promise<void> {
+	console.log(`\n🔍 Feature Traceability Report\n`);
+
+	try {
+		const { FeatureTraceabilityValidator } = await import(
+			"../../../validators/FeatureTraceabilityValidator"
+		);
+		const validator = new FeatureTraceabilityValidator();
+
+		// 단일 기능 검증
+		const result = await validator.validateFeature(featurePath);
+
+		if (options.format === "json") {
+			console.log(JSON.stringify(result, null, 2));
+		} else {
+			// 텍스트 출력
+			console.log(`📄 Feature: ${result.id || path.basename(featurePath)}`);
+			console.log(`   File: ${featurePath}`);
+			if (result.type) console.log(`   Type: ${result.type}`);
+			if (result.status) console.log(`   Status: ${result.status}`);
+			console.log("");
+
+			console.log(
+				`📊 Traceability Score: ${result.score}/100 (${result.grade} - ${getGradeDescription(result.grade)})`,
+			);
+			console.log("");
+
+			// Implementation links
+			if (result.implementations.length > 0) {
+				console.log(`✅ Implementation Links (${result.implementations.length}):`);
+				result.implementations.forEach((impl, index) => {
+					const statusIcon = impl.exists
+						? impl.hasTest
+							? "✅"
+							: "⚠️ "
+						: "❌";
+					const implPath = path.relative(process.cwd(), impl.path);
+
+					console.log(`   ${index + 1}. ${statusIcon} ${implPath}`);
+
+					if (impl.symbol) {
+						console.log(
+							`      - Symbol: ${impl.symbol} ${impl.symbolFound ? "✅" : "❌ (not found)"}`,
+						);
+					}
+
+					if (!impl.exists) {
+						console.log("      - File NOT found");
+					} else {
+						console.log(`      - File exists: ✅`);
+						if (impl.hasTest && impl.testFile) {
+							console.log(
+								`      - Test coverage: ✅ ${path.relative(process.cwd(), impl.testFile)}`,
+							);
+						} else {
+							console.log("      - Test coverage: ❌ No test file found");
+						}
+					}
+				});
+				console.log("");
+			} else {
+				console.log("❌ No implementation links found\n");
+			}
+
+			// Test links
+			if (result.tests.length > 0) {
+				console.log(`🧪 Test Coverage (${result.tests.length}):`);
+				result.tests.forEach((test, index) => {
+					const statusIcon = test.exists ? "✅" : "❌";
+					const testPath = path.relative(process.cwd(), test.path);
+					console.log(`   ${index + 1}. ${statusIcon} ${testPath}`);
+				});
+				console.log("");
+			}
+
+			// Issues
+			if (result.issues.length > 0) {
+				console.log(`🔍 Issues (${result.issues.length}):`);
+
+				const errors = result.issues.filter((i) => i.severity === "error");
+				const warnings = result.issues.filter((i) => i.severity === "warning");
+				const infos = result.issues.filter((i) => i.severity === "info");
+
+				if (errors.length > 0) {
+					console.log(`   ❌ Errors (${errors.length}):`);
+					errors.forEach((issue) => {
+						console.log(`      [${issue.category}] ${issue.message}`);
+					});
+				}
+
+				if (warnings.length > 0) {
+					console.log(`   ⚠️  Warnings (${warnings.length}):`);
+					warnings.forEach((issue) => {
+						console.log(`      [${issue.category}] ${issue.message}`);
+					});
+				}
+
+				if (infos.length > 0) {
+					console.log(`   ℹ️  Info (${infos.length}):`);
+					infos.forEach((issue) => {
+						console.log(`      [${issue.category}] ${issue.message}`);
+					});
+				}
+
+				console.log("");
+			} else {
+				console.log("✅ No issues found!\n");
+			}
+
+			// Recommendations
+			if (result.score < 90) {
+				console.log("💡 Recommendations:");
+
+				if (!result.hasImplementsSection) {
+					console.log("   - Add #Implements section with implementation references");
+				}
+
+				if (!result.hasTestsSection) {
+					console.log("   - Add #Tests section with test file references");
+				}
+
+				const untestedImpls = result.implementations.filter((i) => !i.hasTest);
+				if (untestedImpls.length > 0) {
+					console.log(
+						`   - Add test files for ${untestedImpls.length} implementation(s)`,
+					);
+					untestedImpls.forEach((impl) => {
+						const fileName = path.basename(impl.path);
+						const testName = fileName.replace(/\.ts$/, ".test.ts");
+						console.log(`     → tests/${testName}`);
+					});
+				}
+
+				console.log("");
+			}
+		}
+
+		// Exit with error if score is too low
+		if (result.score < 60) {
+			process.exit(1);
+		}
+	} catch (error) {
+		console.error("❌ Feature traceability check failed:", error);
+		process.exit(1);
+	}
+}
+
+/**
+ * Validate traceability for all features in directory
+ */
+export async function runBatchFeatureTraceability(
+	featureDir: string,
+	options: {
+		format?: "text" | "json";
+		sourceDir?: string;
+		testsDir?: string;
+		matrix?: boolean;
+	} = {},
+): Promise<void> {
+	console.log(`\n🔍 Batch Feature Traceability Report\n`);
+
+	try {
+		const { FeatureTraceabilityValidator } = await import(
+			"../../../validators/FeatureTraceabilityValidator"
+		);
+		const validator = new FeatureTraceabilityValidator();
+
+		// Batch validation
+		const features = await validator.validateBatch(featureDir);
+
+		if (options.format === "json") {
+			const summary = validator.generateBatchSummary(features);
+			console.log(
+				JSON.stringify(
+					{
+						features,
+						summary,
+					},
+					null,
+					2,
+				),
+			);
+		} else {
+			console.log(`Found ${features.length} feature documents\n`);
+
+			// Sort by score (lowest first)
+			features.sort((a, b) => a.score - b.score);
+
+			// Results table
+			console.log("📊 Traceability Results:\n");
+			console.log("─".repeat(80));
+			console.log("Score  Grade  Errors  Warnings  Feature".padEnd(80));
+			console.log("─".repeat(80));
+
+			for (const feature of features) {
+				const scoreStr = feature.score.toString().padStart(3);
+				const gradeStr = feature.grade.padEnd(5);
+				const errorCount = feature.issues.filter((i) => i.severity === "error")
+					.length;
+				const warningCount = feature.issues.filter(
+					(i) => i.severity === "warning",
+				).length;
+				const errorStr = errorCount.toString().padStart(6);
+				const warningStr = warningCount.toString().padStart(8);
+				const icon = feature.score >= 80 ? "✅" : feature.score >= 60 ? "⚠️ " : "❌";
+				const fileName = path.basename(feature.featureDoc);
+
+				console.log(
+					`${icon} ${scoreStr}  ${gradeStr}  ${errorStr}  ${warningStr}    ${fileName}`,
+				);
+			}
+
+			console.log("─".repeat(80));
+
+			// Summary
+			const summary = validator.generateBatchSummary(features);
+
+			console.log("");
+			console.log("📈 Summary:");
+			console.log(`   Total Features: ${summary.totalFeatures}`);
+			console.log(`   Average Score: ${summary.averageScore.toFixed(1)}/100`);
+			console.log("");
+			console.log(`   Implementation Coverage: ${(summary.implementationCoverage * 100).toFixed(1)}% (${features.filter(f => f.implementations.length > 0).length}/${summary.totalFeatures} features)`);
+			console.log(
+				`   Test Coverage: ${(summary.testCoverage * 100).toFixed(1)}% (${features.reduce((sum, f) => sum + f.implementations.filter(i => i.hasTest).length, 0)}/${features.reduce((sum, f) => sum + f.implementations.length, 0)} implementations)`,
+			);
+			console.log("");
+			console.log("   Distribution:");
+			console.log(`     A (90-100): ${summary.gradeDistribution.A} features`);
+			console.log(`     B (80-89):  ${summary.gradeDistribution.B} features`);
+			console.log(`     C (70-79):  ${summary.gradeDistribution.C} features`);
+			console.log(`     D (60-69):  ${summary.gradeDistribution.D} features`);
+			console.log(`     F (0-59):   ${summary.gradeDistribution.F} features`);
+			console.log("");
+
+			// Orphaned implementations check
+			if (options.sourceDir) {
+				console.log("🔍 Checking for orphaned implementations...\n");
+				const orphaned = await validator.findOrphanedImplementations(
+					options.sourceDir,
+					features,
+				);
+
+				if (orphaned.length > 0) {
+					console.log(`⚠️  Orphaned Implementations (${orphaned.length}):`);
+					orphaned.forEach((file) => {
+						const relativePath = path.relative(process.cwd(), file.file);
+						console.log(`   - ${relativePath}`);
+						console.log(`     Reason: ${file.reason}`);
+					});
+					console.log("");
+				} else {
+					console.log("✅ No orphaned implementations found\n");
+				}
+			}
+
+			// Traceability matrix
+			if (options.matrix) {
+				console.log("📊 Feature-Implementation-Test Traceability Matrix\n");
+				const matrix = validator.generateTraceabilityMatrix(features);
+
+				console.log("┌─────────────────────────┬────────────────────────┬──────────────────────┐");
+				console.log("│ Feature                 │ Implementation         │ Tests                │");
+				console.log("├─────────────────────────┼────────────────────────┼──────────────────────┤");
+
+				for (const entry of matrix) {
+					const featureName = entry.featureId.substring(0, 23).padEnd(23);
+					const implName = path
+						.basename(entry.implementation)
+						.substring(0, 22)
+						.padEnd(22);
+					const testStatus = entry.testExists
+						? `✅ ${path.basename(entry.testFile || "")}`
+						: "❌ (no test)";
+					const testName = testStatus.substring(0, 20).padEnd(20);
+
+					console.log(`│ ${featureName} │ ${implName} │ ${testName} │`);
+				}
+
+				console.log("└─────────────────────────┴────────────────────────┴──────────────────────┘");
+				console.log("");
+			}
+
+			// Priority actions
+			const criticalFeatures = features.filter((f) => f.score < 60);
+			const untestedTotal = features.reduce(
+				(sum, f) => sum + f.implementations.filter((i) => !i.hasTest).length,
+				0,
+			);
+
+			if (criticalFeatures.length > 0 || untestedTotal > 0) {
+				console.log("💡 Priority Actions:");
+
+				if (criticalFeatures.length > 0) {
+					console.log(
+						`   1. Fix ${criticalFeatures.length} critical (F-grade) feature(s)`,
+					);
+				}
+
+				if (untestedTotal > 0) {
+					console.log(`   2. Add tests for ${untestedTotal} untested implementation(s)`);
+				}
+
+				if (options.sourceDir) {
+					const orphaned = await validator.findOrphanedImplementations(
+						options.sourceDir,
+						features,
+					);
+					if (orphaned.length > 0) {
+						console.log(
+							`   3. Document ${orphaned.length} orphaned implementation(s)`,
+						);
+					}
+				}
+
+				console.log("");
+			} else {
+				console.log("🎉 Excellent! All features have proper traceability.\n");
+			}
+		}
+
+		// Exit with error if average score is too low
+		const summary = validator.generateBatchSummary(features);
+		if (summary.averageScore < 75) {
+			process.exit(1);
+		}
+	} catch (error) {
+		console.error("❌ Batch feature traceability check failed:", error);
+		process.exit(1);
+	}
+}

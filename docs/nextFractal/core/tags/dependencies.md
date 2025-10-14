@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/core/tags/dependencies.md
 id: fractal-tag-dependencies
 type: specification
 status: stable

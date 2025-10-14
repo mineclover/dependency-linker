@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/core/parser/relationship-config.md
 id: fractal-relationship-config
 type: specification
 status: stable

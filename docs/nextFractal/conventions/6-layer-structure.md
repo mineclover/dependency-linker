@@ -1,3 +1,7 @@
+---
+rdfId: dependency-linker/docs/nextFractal/conventions/6-layer-structure.md
+---
+
 # 6-Layer 구조 컨벤션
 
 **Parent**: [컨벤션 개요](./README.md)

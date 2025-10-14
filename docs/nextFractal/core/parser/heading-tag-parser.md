@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/core/parser/heading-tag-parser.md
 id: fractal-heading-tag-parser
 type: specification
 status: stable

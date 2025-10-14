@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/glossary/README.md
 id: fractal-glossary-index
 type: reference
 status: stable

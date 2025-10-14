@@ -1,0 +1,129 @@
+/**
+ * Implementation Coverage Analysis
+ */
+
+/**
+ * Analyze implementation-to-documentation coverage
+ */
+export async function runImplementationCoverageReport(
+	sourceDir: string,
+	featureDir: string,
+	options: {
+		format?: "text" | "json";
+	} = {},
+): Promise<void> {
+	console.log(`\n📊 Implementation Coverage Analysis\n`);
+
+	try {
+		// Import validators
+		const { FeatureTraceabilityValidator } = await import(
+			"../../../validators/FeatureTraceabilityValidator"
+		);
+		const { ImplementationCoverageAnalyzer } = await import(
+			"../../../validators/ImplementationCoverageAnalyzer"
+		);
+
+		const featureValidator = new FeatureTraceabilityValidator();
+		const coverageAnalyzer = new ImplementationCoverageAnalyzer();
+
+		// 1. Collect all feature traceability data
+		console.log(`📂 Scanning features in: ${featureDir}`);
+		const features = await featureValidator.validateBatch(featureDir);
+		console.log(`   Found ${features.length} feature documents\n`);
+
+		// 2. Analyze implementation coverage
+		console.log(`📂 Scanning implementations in: ${sourceDir}`);
+		const coverage = await coverageAnalyzer.analyzeCoverage(
+			sourceDir,
+			features,
+		);
+		console.log(`   Found ${coverage.totalFiles} implementation files\n`);
+
+		// 3. Generate report
+		if (options.format === "json") {
+			console.log(coverageAnalyzer.generateJSONReport(coverage));
+		} else {
+			console.log(coverageAnalyzer.generateReport(coverage));
+		}
+
+		// Exit with warning if coverage is low
+		if (coverage.coverageRatio < 0.5) {
+			console.log("⚠️  Coverage is below 50% - consider improving documentation");
+			process.exit(1);
+		}
+	} catch (error) {
+		console.error("❌ Implementation coverage analysis failed:", error);
+		process.exit(1);
+	}
+}
+
+/**
+ * Analyze bidirectional document-code connection strength
+ */
+export async function runConnectionStrengthAnalysis(
+	sourceDir: string,
+	featureDir: string,
+	options: {
+		format?: "text" | "json";
+	} = {},
+): Promise<void> {
+	console.log(`\n🔗 Document-Code Connection Strength Analysis\n`);
+
+	try {
+		// Import validators
+		const { FeatureTraceabilityValidator } = await import(
+			"../../../validators/FeatureTraceabilityValidator"
+		);
+		const { ImplementationCoverageAnalyzer } = await import(
+			"../../../validators/ImplementationCoverageAnalyzer"
+		);
+		const { DocumentCodeConnectionAnalyzer } = await import(
+			"../../../validators/DocumentCodeConnectionAnalyzer"
+		);
+
+		const featureValidator = new FeatureTraceabilityValidator();
+		const coverageAnalyzer = new ImplementationCoverageAnalyzer();
+		const connectionAnalyzer = new DocumentCodeConnectionAnalyzer();
+
+		// 1. Forward traceability (doc → code)
+		console.log(`📂 Phase 1: Forward Traceability (doc → code)`);
+		console.log(`   Scanning features in: ${featureDir}`);
+		const features = await featureValidator.validateBatch(featureDir);
+		console.log(`   Found ${features.length} feature documents\n`);
+
+		// 2. Reverse traceability (code → doc)
+		console.log(`📂 Phase 2: Reverse Traceability (code → doc)`);
+		console.log(`   Scanning implementations in: ${sourceDir}`);
+		const coverage = await coverageAnalyzer.analyzeCoverage(
+			sourceDir,
+			features,
+		);
+		console.log(`   Found ${coverage.totalFiles} implementation files\n`);
+
+		// 3. Connection strength analysis
+		console.log(`🔗 Phase 3: Connection Strength Analysis`);
+		const result = connectionAnalyzer.analyzeConnectionStrength(
+			features,
+			coverage,
+		);
+		console.log("   Completed bidirectional analysis\n");
+
+		// 4. Generate report
+		if (options.format === "json") {
+			console.log(connectionAnalyzer.generateJSONReport(result));
+		} else {
+			console.log(connectionAnalyzer.generateReport(result));
+		}
+
+		// Exit with warning if connection score is low
+		if (result.metrics.connectionScore < 60) {
+			console.log(
+				"⚠️  Connection score is below 60 - consider improving documentation and implementation links",
+			);
+			process.exit(1);
+		}
+	} catch (error) {
+		console.error("❌ Connection strength analysis failed:", error);
+		process.exit(1);
+	}
+}

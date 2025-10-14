@@ -1,78 +1,88 @@
 ---
-id: {{document-id}}
-type: {{document-type}}
-status: {{stable|experimental|deprecated}}
-version: {{1.0.0}}
+rdfId: dependency-linker/docs/nextFractal/core/template.md
+id: document-id
+type: guide
+status: stable
+version: 1.0.0
 ---
 
-# {{Document Title}}
+# Document Title
 
-{{문서에 대한 간단한 설명을 작성합니다.}}
-
-## Overview
-
-{{문서의 핵심 내용을 설명합니다...}}
+Brief description of this document's purpose and scope.
 
 # Parent #Parent
 
-* [{{Parent Document}}]({{../parent/README.md}}) @type:{{architecture}} - {{상위 문서 설명}}
-
-# Dependencies #Dependencies
-
-* [{{Required Symbol}}]({{./types.md#symbol}}) @type:{{interface}} !required - {{필수 의존성 설명}}
-* [{{Recommended Utility}}]({{../shared/utils.md}}) @type:{{utility}} !recommended - {{권장 의존성 설명}}
-* [{{Optional Service}}]({{../core/service.md}}) @type:{{service}} !optional - {{선택적 의존성 설명}}
-* [{{External API}}]({{https://api.example.com/docs}}) @external:{{api}} !required - {{외부 API 설명}}
+* [Parent Document](../parent/README.md) @type:guide !required - Parent document description
 
 # Children #Children
 
-* [{{Child Document 1}}]({{./child-1.md}}) @type:{{implementation}} - {{하위 구현 문서}}
-* [{{Child Document 2}}]({{./child-2.md}}) @type:{{implementation}} - {{하위 구현 문서}}
+* [Child Document 1](./child-1.md) @type:implementation - Implementation details
+* [Child Document 2](./child-2.md) @type:specification - Specification details
+
+# Dependencies #Dependencies
+
+* [Required Symbol](./types.md#symbol) @type:interface !required - Required dependency description
+* [Recommended Utility](../shared/utils.md) @type:utility !recommended - Recommended dependency
+* [Optional Service](../core/service.md) @type:service !optional - Optional dependency
+* [External API](https://api.example.com/docs) @external:api !required - External API description
 
 # Siblings.Related #Siblings.Related
 
-* [{{Related Document}}]({{./related.md}}) #relation:{{complementary}} - {{관련 문서 설명}}
+* [Related Document](./related.md) @type:guide #relation:complementary - Related document description
 
 # Origin #Origin
 
-* [{{Source Document}}]({{./origin.md}}) - {{원본 또는 파생 출처}}
+* [Source Document](./origin.md) @type:specification - Original source or derived origin
 
 # Implements #Implements
 
-* [{{Specification}}]({{../specs/spec.md}}) - {{구현하는 명세}}
+* [Specification](../specs/spec.md) @type:specification - Implemented specification
 
 # References #References
 
-* [{{Reference Document}}]({{https://example.com/docs}}) @external:{{specification}} - {{참고 문서}}
+* [Reference Document](https://example.com/docs) @external:specification - Reference documentation
 
 ---
 
-## {{Section 1: Main Content}}
+## Overview #Overview
 
-### {{Subsection}}
-
-{{내용 작성...}}
-
-## {{SymbolName}} #labs
-
-{{실험적인 심볼 정의입니다.}}
-
-**탐색 중인 대안**:
-- {{대안 1}}: {{설명}}
-- {{대안 2}}: {{설명}}
-
-**의존성**:
-- [{{Symbol}}]({{./file.md#symbol}}) - {{역할 설명}}
+Main content overview section. Describe the core concepts and purpose.
 
 ---
 
-## {{StableSymbol}}
+## Section #Section
 
-{{안정화된 심볼 정의입니다.}}
+Detailed section content.
 
-**의존성**:
-- [{{Symbol}}]({{./file.md#symbol}}) - {{역할 설명}}
+### Subsection
+
+Additional details and explanations.
 
 ---
 
-*Last Updated: {{YYYY-MM-DD}}*
+## ExperimentalSymbol #labs
+
+Experimental symbol definition under exploration.
+
+**Exploring alternatives**:
+- Alternative 1: Description
+- Alternative 2: Description
+
+**Dependencies**:
+- [Symbol](./file.md#symbol) - Role description
+
+---
+
+## StableSymbol #StableSymbol
+
+Stabilized symbol definition.
+
+**Dependencies**:
+- [Symbol](./file.md#symbol) - Role description
+
+**Implementation**:
+- [Code](../../src/path/to/code.ts) - Implementation reference
+
+---
+
+*Last Updated: YYYY-MM-DD*

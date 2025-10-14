@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/core/metadata-annotations.md
 id: metadata-annotations
 type: specification
 category: core

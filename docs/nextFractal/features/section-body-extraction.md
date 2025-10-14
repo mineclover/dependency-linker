@@ -1,3 +1,7 @@
+---
+rdfId: dependency-linker/docs/nextFractal/features/section-body-extraction.md
+---
+
 # Section Body Extraction Feature
 
 **버전**: 1.0.0

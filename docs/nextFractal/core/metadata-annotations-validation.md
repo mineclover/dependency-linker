@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/core/metadata-annotations-validation.md
 id: metadata-annotations-validation
 type: validation-report
 category: core

@@ -1,3 +1,7 @@
+---
+rdfId: dependency-linker/docs/nextFractal/core/tags/types.md
+---
+
 # Tag System Types (Layer 2: Data Model)
 
 **레이어 정의**: 15개 관계 태그의 데이터 모델 - "어떤 데이터로" 표현

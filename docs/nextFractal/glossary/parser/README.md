@@ -1,3 +1,7 @@
+---
+rdfId: dependency-linker/docs/nextFractal/glossary/parser/README.md
+---
+
 # Parser System
 
 파서 시스템 용어 (4개)

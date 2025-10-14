@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/core/core-principles.md
 id: fractal-core-principles
 type: guide
 status: stable
@@ -26,12 +27,13 @@ version: 1.0.0
 # References #References
 
 * [Fractal Geometry](https://en.wikipedia.org/wiki/Fractal) @external:reference - 프랙탈 기하학
+* [Writing Principles](../../writing-principles.md) @type:guide !required - Doumont의 문서 작성 원칙
 
 ---
 
-## 🔑 6가지 핵심 원칙
+## 🔑 7가지 핵심 원칙
 
-프랙탈 문서 시스템은 다음 6가지 원칙을 기반으로 합니다:
+프랙탈 문서 시스템은 다음 7가지 원칙을 기반으로 합니다:
 
 1. **자기 유사성** (Self-Similarity)
 2. **계층적 구체화** (Hierarchical Refinement)
@@ -39,6 +41,7 @@ version: 1.0.0
 4. **동적 계층 조정** (Dynamic Hierarchy)
 5. **Lab-Symbol 흐름** (Lab-Symbol Flow)
 6. **명시적 의존성** (Explicit Dependency)
+7. **간결성과 명확성** (Conciseness & Clarity) - Doumont 원칙
 
 ---
 
@@ -339,6 +342,142 @@ sub-feature/            # 4. 새로운 심볼 포인트들
 - **추적성**: 의존성 그래프 자동 생성
 - **유지보수**: 변경 영향 분석 용이
 - **문서화**: 역할과 강도 명시
+
+---
+
+## 7. 간결성과 명확성 (Conciseness & Clarity)
+
+### 원칙
+문서는 독자의 인지 부하를 최소화하도록 작성합니다.
+
+### 출처
+Jean-luc Doumont의 "Trees, maps, and theorems" 원칙을 따릅니다. 상세 내용은 [Writing Principles](../../writing-principles.md) 참조.
+
+### 핵심 규칙
+
+**1. Simplicity (간결성)**
+```markdown
+❌ "이 문서는 프랙탈 구조를 활용하여 문서화를 진행하는 방법을 설명합니다"
+✅ "프랙탈 문서 작성법을 설명합니다"
+
+❌ "in order to understand the system"
+✅ "to understand the system"
+```
+
+**2. Clarity (명확성)**
+```markdown
+❌ "This can cause problems"
+✅ "Missing parent links cause validation errors"
+
+❌ "It handles both cases"
+✅ "The parser handles inline and block tags"
+```
+
+**3. Structure (구조)**
+- 계층적 조직 (Hierarchical organization)
+- 헤딩으로 구조 표현
+- 최대 3단계 깊이 권장
+
+**4. Precision (정확성)**
+```markdown
+❌ "uses" → ✅ "parses", "validates", "extracts"
+❌ "handles" → ✅ "processes", "analyzes", "transforms"
+❌ "This is powerful" → ✅ "This reduces validation time by 40%"
+```
+
+**5. Examples (예제)**
+- **계획 단계**: 예제로 요구사항 명확화
+- **구현 단계**: 코드와 테스트가 예제 대체
+- **유지보수 단계**: 예제 삭제, 코드/테스트 링크
+
+### 적용 기준
+
+#### ✅ 좋은 문서 (Good)
+```markdown
+## Document Analysis
+
+프랙탈 문서를 분석하여 관계와 구조를 추출합니다.
+
+### Usage
+
+\`\`\`bash
+npm run cli -- fractal --analyze docs/guide.md
+\`\`\`
+
+검증 결과 + 관계 그래프를 함께 출력합니다.
+```
+
+**특징**:
+- 간결한 설명 (한 문장)
+- 명확한 명령어 (실제 사용법)
+- 최소한의 예제 (출력 설명)
+
+#### ❌ 나쁜 문서 (Bad)
+```markdown
+## Document Analysis
+
+Document Analysis 도구는 프랙탈 문서를 분석하여 다음 정보를 추출합니다:
+
+- 📊 **관계 추출**: Parent, Children, Dependencies, Siblings, References 등 15개 관계
+- 📋 **메타데이터**: @type, !strength, #relation, @external 어노테이션
+- 🔍 **섹션 구조**: Fractal 태그 기반 섹션 추출
+- 📈 **그래프 생성**: 문서 간 의존성 그래프
+
+### 단일 파일 분석
+
+\`\`\`bash
+fractal-doc analyze <file-path>
+\`\`\`
+
+**출력 예시**:
+\`\`\`
+Document: user-guide
+Type: guide
+Status: stable
+
+🔼 Parent:
+  - Overview (../overview.md)
+
+📦 Children:
+  - Getting Started (./getting-started.md)
+  - Advanced Topics (./advanced.md)
+...
+\`\`\`
+
+### 디렉토리 분석
+...
+```
+
+**문제점**:
+- 장황한 설명 (불릿 4개)
+- 가상의 명령어 (실제로 없음)
+- 긴 출력 예제 (실행하면 확인 가능)
+- 중복된 섹션 (디렉토리 분석도 같은 패턴 반복)
+
+### 문서 간소화 프로세스
+
+**Before (215 lines)**:
+- Features 섹션 (4개, 각 10-20줄)
+- API Usage 섹션 (TypeScript 예제)
+- Output Format 섹션 (JSON 예제)
+- 상세한 출력 예시
+
+**After (92 lines, 57% 감소)**:
+- Overview (핵심 3줄)
+- Usage (실제 명령어만)
+- Output Example (간략한 예시)
+
+**삭제 기준**:
+- API Usage → 구현 코드 참조로 대체
+- 상세 출력 → 실제 실행으로 확인
+- Features 설명 → Overview로 통합
+
+### 가치
+
+- **효율성**: 2분 내 독해 완료
+- **정확성**: 불필요한 단어 제거
+- **유지보수성**: 코드 변경 시 문서 수정 최소화
+- **실용성**: 실제 작동하는 명령어만 문서화
 
 ---
 

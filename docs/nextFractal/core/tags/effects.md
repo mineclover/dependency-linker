@@ -1,3 +1,7 @@
+---
+rdfId: dependency-linker/docs/nextFractal/core/tags/effects.md
+---
+
 # Tag System Effects (Layer 4: Side Effects)
 
 **레이어 정의**: 부수효과 함수 - "외부와 어떻게 상호작용"하는가

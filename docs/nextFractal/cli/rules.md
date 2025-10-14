@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/cli/rules.md
 id: cli-rules
 type: reference
 category: CLI

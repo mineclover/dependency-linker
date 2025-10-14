@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/glossary/parser/relationship-config.md
 id: term-fractal-relationship-config
 type: glossary-term
 glossary:

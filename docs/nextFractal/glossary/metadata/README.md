@@ -1,3 +1,7 @@
+---
+rdfId: dependency-linker/docs/nextFractal/glossary/metadata/README.md
+---
+
 # Metadata System
 
 메타데이터 용어 (5개)

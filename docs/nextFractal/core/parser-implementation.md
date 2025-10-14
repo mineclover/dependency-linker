@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/core/parser-implementation.md
 id: fractal-parser-implementation
 type: specification
 status: stable

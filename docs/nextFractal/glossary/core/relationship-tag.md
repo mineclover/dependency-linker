@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/glossary/core/relationship-tag.md
 id: term-relationship-tag
 type: glossary-term
 glossary:

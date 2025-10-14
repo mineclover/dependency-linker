@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/features/document-health-check.md
 id: document-health-check
 type: feature-guide
 status: active

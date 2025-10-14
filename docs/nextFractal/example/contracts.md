@@ -1,3 +1,7 @@
+---
+rdfId: dependency-linker/docs/nextFractal/example/contracts.md
+---
+
 # Contracts
 
 명령과 이벤트의 인터페이스를 정의합니다.

@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/glossary/core/heading-tag.md
 id: term-heading-tag
 type: glossary-term
 glossary:

@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/core/tags/implements.md
 id: fractal-tag-implements
 type: specification
 status: stable

@@ -53,6 +53,7 @@
 		"check:fractal": "npm run validate:fractal && npm run analyze:fractal",
 		"quality:fractal": "bash scripts/quality-review.sh",
 		"explore:fractal": "bash scripts/explore-fractal-docs.sh",
+		"migrate:fractal": "npx ts-node scripts/fractal-migrate.ts",
 		"analyze:perf": "node dist/cli/main.js analyze --performance",
 		"analyze-file": "node dist/cli/main.js analyze-file",
 		"namespace": "node dist/cli/main.js namespace",

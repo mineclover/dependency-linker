@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/glossary/tags/specifications.md
 id: term-specifications
 type: glossary-term
 glossary:

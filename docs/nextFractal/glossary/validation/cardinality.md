@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/glossary/validation/cardinality.md
 id: term-cardinality
 type: glossary-term
 glossary:

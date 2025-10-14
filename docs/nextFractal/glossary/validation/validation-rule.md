@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/glossary/validation/validation-rule.md
 id: term-validation-rule
 type: glossary-term
 glossary:

@@ -1,3 +1,7 @@
+---
+rdfId: dependency-linker/docs/nextFractal/core/tags/flows.md
+---
+
 # Tag System Flows (Layer 6: Documentation & Why)
 
 **레이어 정의**: 문서화 및 설계 이유 - "왜" 이렇게 설계했는가, "어떻게" 사용하는가

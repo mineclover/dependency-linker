@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/core/cli/fractal-cli.md
 id: fractal-cli-commands
 type: specification
 status: stable

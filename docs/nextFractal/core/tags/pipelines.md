@@ -1,3 +1,7 @@
+---
+rdfId: dependency-linker/docs/nextFractal/core/tags/pipelines.md
+---
+
 # Tag System Pipelines (Layer 5: Orchestration)
 
 **레이어 정의**: 오케스트레이션 - "어떻게 조합"하여 실행하는가

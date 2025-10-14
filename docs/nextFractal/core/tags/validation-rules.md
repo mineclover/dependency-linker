@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/core/tags/validation-rules.md
 id: fractal-validation-rules
 type: specification
 status: stable

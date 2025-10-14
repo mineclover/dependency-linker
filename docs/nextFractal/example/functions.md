@@ -1,3 +1,7 @@
+---
+rdfId: dependency-linker/docs/nextFractal/example/functions.md
+---
+
 # Functions
 
 핵심 비즈니스 로직을 구현합니다.

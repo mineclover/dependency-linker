@@ -1,3 +1,7 @@
+---
+rdfId: dependency-linker/docs/nextFractal/core/tags/contracts.md
+---
+
 # Tag System Contracts (Layer 1: Interface)
 
 **레이어 정의**: 15개 관계 태그의 인터페이스 명세 - "무엇을" 정의

@@ -486,10 +486,10 @@ export async function runDocumentTreeTraversal(
 		const analyzer = new FractalDocumentAnalyzer();
 
 		// 재귀 탐색 함수
-		async function traverse(
+		const traverse = async (
 			filePath: string,
 			depth: number,
-		): Promise<any | null> {
+		): Promise<any | null> => {
 			// 순환 방지
 			const absPath = path.resolve(filePath);
 			if (visited.has(absPath)) {
@@ -541,7 +541,7 @@ export async function runDocumentTreeTraversal(
 			}
 
 			return summary;
-		}
+		};
 
 		// 루트부터 탐색 시작
 		const treeRoot = await traverse(rootFilePath, 0);
@@ -1563,6 +1563,890 @@ export async function runConnectionStrengthAnalysis(
 		}
 	} catch (error) {
 		console.error("❌ Connection strength analysis failed:", error);
+		process.exit(1);
+	}
+}
+
+/**
+ * 하위 문서 맥락 수집 및 요약
+ * (상위 문서 작성 시 하위 문서들의 맥락을 빠르게 파악하기 위함)
+ */
+export async function runFractalSummarize(
+	directory: string,
+	options: {
+		format?: "text" | "json";
+	} = {},
+): Promise<void> {
+	console.log(`\n📋 Summarizing children documents in: ${directory}\n`);
+
+	try {
+		// 디렉토리 확인
+		if (!fs.existsSync(directory)) {
+			console.error(`❌ Directory not found: ${directory}`);
+			process.exit(1);
+		}
+
+		if (!fs.statSync(directory).isDirectory()) {
+			console.error(`❌ Not a directory: ${directory}`);
+			process.exit(1);
+		}
+
+		// 마크다운 파일 찾기 (재귀 아님, 직접 자식만)
+		const files = findMarkdownFiles(directory, false).filter(
+			(file) => path.basename(file) !== "README.md",
+		);
+
+		if (files.length === 0) {
+			console.log("📭 No markdown files found in directory (excluding README.md)");
+			return;
+		}
+
+		const { FractalDocumentAnalyzer } = await import(
+			"../../parsers/markdown/FractalDocumentAnalyzer"
+		);
+		const analyzer = new FractalDocumentAnalyzer();
+
+		// 각 파일 분석
+		const summaries: Array<{
+			id: string;
+			type: string;
+			status: string;
+			title: string;
+			path: string;
+			summary: string;
+			keyConcepts: string[];
+		}> = [];
+
+		for (const file of files) {
+			try {
+				const markdown = fs.readFileSync(file, "utf-8");
+				const result = await analyzer.analyze(markdown, file);
+
+				// 요약 추출 (첫 자유 텍스트 블록 또는 정의)
+				const definition = extractDefinition(result);
+				const summary = definition || extractFirstParagraph(markdown);
+
+				// 주요 개념 추출 (섹션 헤딩에서)
+				const keyConcepts = extractKeyConcepts(result);
+
+				summaries.push({
+					id: result.id || path.basename(file, ".md"),
+					type: result.type || "unknown",
+					status: result.status || "unknown",
+					title: path.basename(file, ".md"),
+					path: path.relative(directory, file),
+					summary: summary || "No summary available",
+					keyConcepts,
+				});
+			} catch (error) {
+				console.warn(`⚠️  Failed to analyze ${path.basename(file)}:`, error);
+			}
+		}
+
+		// 출력
+		if (options.format === "json") {
+			console.log(
+				JSON.stringify(
+					{
+						directory,
+						totalChildren: summaries.length,
+						children: summaries,
+					},
+					null,
+					2,
+				),
+			);
+		} else {
+			// 텍스트 출력
+			const dirName = path.basename(directory);
+			console.log(`📄 ${dirName}`);
+			console.log("");
+			console.log(`## Children (${summaries.length}):`);
+			console.log("");
+
+			summaries.forEach((child, index) => {
+				console.log(`### ${index + 1}. ${child.title}`);
+				console.log(`- **Type**: ${child.type}`);
+				console.log(`- **Status**: ${child.status}`);
+				console.log(`- **Path**: ./${child.path}`);
+				console.log(`- **Summary**: ${child.summary}`);
+				if (child.keyConcepts.length > 0) {
+					console.log(`- **Key Concepts**: ${child.keyConcepts.join(", ")}`);
+				}
+				console.log("");
+			});
+
+			console.log("---");
+			console.log("");
+			console.log("## 💡 Usage Context:");
+			console.log("Use this summary when:");
+			console.log("- Writing parent document overview");
+			console.log("- Creating integration documentation");
+			console.log("- Understanding subsystem structure");
+			console.log("");
+		}
+	} catch (error) {
+		console.error("❌ Summarize failed:", error);
+		process.exit(1);
+	}
+}
+
+/**
+ * 첫 문단 추출
+ */
+function extractFirstParagraph(markdown: string): string {
+	// Frontmatter 제거
+	let content = markdown;
+	const frontmatterMatch = content.match(/^---\n[\s\S]*?\n---\n/);
+	if (frontmatterMatch) {
+		content = content.slice(frontmatterMatch[0].length);
+	}
+
+	// 첫 제목 이후 첫 문단 찾기
+	const titleMatch = content.match(/^#[^#\n]+\n+/);
+	if (titleMatch) {
+		content = content.slice(titleMatch[0].length);
+	}
+
+	// 첫 비어있지 않은 문단 추출
+	const paragraphs = content.split(/\n\n+/);
+	for (const para of paragraphs) {
+		const trimmed = para.trim();
+		// 헤딩, 리스트, 코드 블록이 아닌 일반 텍스트
+		if (
+			trimmed &&
+			!trimmed.startsWith("#") &&
+			!trimmed.startsWith("-") &&
+			!trimmed.startsWith("*") &&
+			!trimmed.startsWith("```")
+		) {
+			// 최대 200자
+			return trimmed.length > 200 ? `${trimmed.slice(0, 200)}...` : trimmed;
+		}
+	}
+
+	return "";
+}
+
+/**
+ * 주요 개념 추출 (섹션 헤딩에서)
+ */
+function extractKeyConcepts(result: any): string[] {
+	const concepts: string[] = [];
+
+	// 섹션에서 추출 (태그 없는 레벨 2 헤딩)
+	for (const section of result.sections) {
+		if (
+			section.heading.level === 2 &&
+			!section.heading.tag &&
+			section.heading.title
+		) {
+			// 이모지 및 특수 문자 제거 후 정리
+			let title = section.heading.title
+				// 이모지 제거 (ES5-compatible: surrogate pairs)
+				.replace(/[\uD800-\uDFFF]/g, "")
+				// 이모지 범위 추가 제거 (기본 평면)
+				.replace(/[\u2600-\u27BF]/g, "")
+				// 기호 및 그림 제거
+				.replace(/[\u2300-\u23FF]/g, "")
+				// Dingbats 제거
+				.replace(/[\u2700-\u27BF]/g, "")
+				// 앞뒤 공백 및 연속 공백 정리
+				.replace(/\s+/g, " ")
+				.trim();
+
+			// 유효한 제목만 추가 (최소 3자, 최대 60자)
+			if (title && title.length >= 3 && title.length < 60) {
+				concepts.push(title);
+			}
+		}
+	}
+
+	// 최대 5개
+	return concepts.slice(0, 5);
+}
+
+/**
+ * 프랙탈 문서를 GraphDB에 저장
+ */
+export async function runFractalStore(
+	filePath: string,
+	options: {
+		database?: string;
+		project?: string;
+		verbose?: boolean;
+	} = {},
+): Promise<void> {
+	console.log(`\n💾 Storing fractal document in GraphDB: ${filePath}\n`);
+
+	try {
+		// 파일 확인
+		if (!fs.existsSync(filePath)) {
+			console.error(`❌ File not found: ${filePath}`);
+			process.exit(1);
+		}
+
+		// 마크다운 읽기
+		const markdown = fs.readFileSync(filePath, "utf-8");
+
+		// FractalDocumentAnalyzer 임포트
+		const { FractalDocumentAnalyzer } = await import(
+			"../../parsers/markdown/FractalDocumentAnalyzer"
+		);
+		const analyzer = new FractalDocumentAnalyzer();
+
+		// 문서 분석
+		console.log("📊 Analyzing document...");
+		const result = await analyzer.analyze(markdown, filePath);
+
+		if (result.errors.length > 0) {
+			console.error(`\n❌ Document has ${result.errors.length} errors:`);
+			result.errors.forEach((err) => console.error(`   - ${err}`));
+			process.exit(1);
+		}
+
+		// FractalGraphAdapter 및 GraphDatabase 임포트
+		const { FractalGraphAdapter } = await import(
+			"../../parsers/markdown/FractalGraphAdapter"
+		);
+		const { GraphDatabase } = await import("../../database/GraphDatabase");
+
+		// GraphDB 연결
+		const dbPath = options.database || ".dependency-linker/graph.db";
+		const db = new GraphDatabase(dbPath);
+
+		console.log(`📦 Connecting to GraphDB: ${dbPath}`);
+		await db.initialize();
+
+		// Adapter 생성
+		const projectRoot = process.cwd();
+		const projectName = options.project || path.basename(projectRoot);
+		const adapter = new FractalGraphAdapter(db, projectRoot, projectName);
+
+		// 문서 저장
+		console.log("💾 Storing document in GraphDB...");
+		const stats = await adapter.storeFractalDocument(filePath, result);
+
+		console.log("");
+		console.log("✅ Successfully stored fractal document");
+		console.log("");
+		console.log(`   📄 File: ${path.basename(filePath)}`);
+		console.log(`   🆔 ID: ${result.id || "unknown"}`);
+		console.log(`   📌 Type: ${result.type || "unknown"}`);
+		console.log(`   📈 Nodes Created: ${stats.nodesCreated}`);
+		console.log(`   🔗 Edges Created: ${stats.edgesCreated}`);
+		console.log("");
+
+		if (options.verbose) {
+			console.log("📊 Relationship Summary:");
+			console.log(`   Parent: ${result.relationships.parent.length}`);
+			console.log(`   Dependencies: ${result.relationships.dependencies.length}`);
+			console.log(`   Children: ${result.relationships.children.length}`);
+			console.log(`   Siblings: ${result.relationships.siblingsBefore.length + result.relationships.siblingsAfter.length + result.relationships.siblingsRelated.length}`);
+			console.log("");
+		}
+
+		// 연결 종료
+		await db.close();
+	} catch (error) {
+		console.error("❌ Failed to store document:", error);
+		process.exit(1);
+	}
+}
+
+/**
+ * 디렉토리의 모든 프랙탈 문서를 GraphDB에 저장
+ */
+export async function runFractalStoreDirectory(
+	directory: string,
+	options: {
+		database?: string;
+		project?: string;
+		recursive?: boolean;
+		verbose?: boolean;
+	} = {},
+): Promise<void> {
+	console.log(`\n💾 Storing fractal documents from directory: ${directory}\n`);
+
+	try {
+		// 디렉토리 확인
+		if (!fs.existsSync(directory)) {
+			console.error(`❌ Directory not found: ${directory}`);
+			process.exit(1);
+		}
+
+		// 마크다운 파일 찾기
+		const files = findMarkdownFiles(directory, options.recursive || false);
+		console.log(`Found ${files.length} markdown files\n`);
+
+		if (files.length === 0) {
+			console.log("📭 No markdown files found");
+			return;
+		}
+
+		// Imports
+		const { FractalDocumentAnalyzer } = await import(
+			"../../parsers/markdown/FractalDocumentAnalyzer"
+		);
+		const { FractalGraphAdapter } = await import(
+			"../../parsers/markdown/FractalGraphAdapter"
+		);
+		const { GraphDatabase } = await import("../../database/GraphDatabase");
+
+		// GraphDB 연결
+		const dbPath = options.database || ".dependency-linker/graph.db";
+		const db = new GraphDatabase(dbPath);
+
+		console.log(`📦 Connecting to GraphDB: ${dbPath}`);
+		await db.initialize();
+
+		// Adapter 생성
+		const projectRoot = process.cwd();
+		const projectName = options.project || path.basename(projectRoot);
+		const adapter = new FractalGraphAdapter(db, projectRoot, projectName);
+
+		const analyzer = new FractalDocumentAnalyzer();
+
+		let totalNodes = 0;
+		let totalEdges = 0;
+		let successCount = 0;
+		let errorCount = 0;
+
+		// 각 파일 처리
+		for (const file of files) {
+			const relativePath = path.relative(directory, file);
+			console.log(`\n📄 Processing: ${relativePath}`);
+
+			try {
+				const markdown = fs.readFileSync(file, "utf-8");
+				const result = await analyzer.analyze(markdown, file);
+
+				if (result.errors.length > 0) {
+					console.log(`   ⚠️  ${result.errors.length} validation errors (storing anyway)`);
+				}
+
+				const stats = await adapter.storeFractalDocument(file, result);
+
+				totalNodes += stats.nodesCreated;
+				totalEdges += stats.edgesCreated;
+				successCount++;
+
+				console.log(`   ✅ Stored (${stats.nodesCreated} nodes, ${stats.edgesCreated} edges)`);
+			} catch (error) {
+				console.error(`   ❌ Failed: ${error instanceof Error ? error.message : error}`);
+				errorCount++;
+			}
+		}
+
+		// 연결 종료
+		await db.close();
+
+		// 요약
+		console.log("\n" + "=".repeat(60));
+		console.log("📊 Storage Summary");
+		console.log("=".repeat(60));
+		console.log(`   Total Files: ${files.length}`);
+		console.log(`   Success: ${successCount}`);
+		console.log(`   Errors: ${errorCount}`);
+		console.log(`   Nodes Created: ${totalNodes}`);
+		console.log(`   Edges Created: ${totalEdges}`);
+		console.log("");
+
+		if (errorCount > 0) {
+			process.exit(1);
+		}
+	} catch (error) {
+		console.error("❌ Failed to store directory:", error);
+		process.exit(1);
+	}
+}
+
+/**
+ * 특정 문서를 참조하는 문서들 조회
+ */
+export async function runFractalQueryReferencedBy(
+	filePath: string,
+	options: {
+		database?: string;
+		format?: "text" | "json";
+		project?: string;
+	} = {},
+): Promise<void> {
+	console.log(`\n🔍 Finding documents that reference: ${filePath}\n`);
+
+	try {
+		// Imports
+		const { GraphDatabase } = await import("../../database/GraphDatabase");
+		const { NodeIdentifier } = await import(
+			"../../database/core/NodeIdentifier"
+		);
+
+		// GraphDB 연결
+		const dbPath = options.database || ".dependency-linker/graph.db";
+		const db = new GraphDatabase(dbPath);
+
+		await db.initialize();
+
+		// RDF 주소 생성
+		const projectRoot = process.cwd();
+		const projectName = options.project || path.basename(projectRoot);
+		const nodeIdentifier = new NodeIdentifier(projectRoot);
+
+		const rdfAddress = nodeIdentifier.createIdentifier(
+			"file",
+			path.basename(filePath),
+			{
+				sourceFile: path.relative(projectRoot, filePath),
+				language: "markdown",
+				projectRoot: projectRoot,
+				projectName: projectName,
+			},
+		);
+
+		console.log(`🔍 Looking up RDF address: ${rdfAddress}`);
+
+		// RDF 주소로 노드 조회
+		const nodes = await db.findNodes({ sourceFiles: [filePath] });
+
+		// RDF identifier로도 시도
+		if (nodes.length === 0) {
+			const allNodes = await db.runQuery(
+				"SELECT * FROM nodes WHERE identifier = ?",
+				[rdfAddress],
+			);
+			if (allNodes.length > 0) {
+				nodes.push({
+					id: allNodes[0].id,
+					identifier: allNodes[0].identifier,
+					type: allNodes[0].type,
+					name: allNodes[0].name,
+					sourceFile: allNodes[0].source_file,
+					language: allNodes[0].language as any,
+					metadata: JSON.parse(allNodes[0].metadata || "{}"),
+				});
+			}
+		}
+
+		if (nodes.length === 0) {
+			console.log(`❌ Document not found in GraphDB`);
+			console.log(`   RDF Address: ${rdfAddress}`);
+			console.log(`   File Path: ${filePath}`);
+			console.log(`   Try storing it first with: --store ${filePath}`);
+			await db.close();
+			process.exit(1);
+		}
+
+		const targetNode = nodes[0];
+		console.log(`✅ Found node: ${targetNode.identifier}\n`);
+
+		// GraphDB의 findRDFDependents() 사용 (RDF 기반 역참조)
+		const dependents = await db.findRDFDependents(rdfAddress, [
+			"fractal-parent",
+			"fractal-depends-on",
+			"fractal-sibling-before",
+			"fractal-sibling-after",
+			"fractal-sibling-related",
+			"fractal-reference",
+		]);
+
+		await db.close();
+
+		// 결과 출력
+		if (options.format === "json") {
+			const result = {
+				targetFile: filePath,
+				rdfAddress: rdfAddress,
+				referencedBy: dependents.map((node) => ({
+					file: node.sourceFile,
+					identifier: node.identifier,
+					type: node.type,
+					name: node.name,
+					metadata: node.metadata || {},
+				})),
+			};
+
+			console.log(JSON.stringify(result, null, 2));
+		} else {
+			console.log(`📄 ${path.basename(filePath)}`);
+			console.log(`   RDF: ${rdfAddress}`);
+			console.log("");
+
+			if (dependents.length === 0) {
+				console.log("📭 No documents reference this file");
+			} else {
+				console.log(`Referenced by (${dependents.length}):`);
+				console.log("");
+
+				dependents.forEach((node) => {
+					const fileName = path.basename(node.sourceFile);
+					console.log(`   ← [${fileName}] (${node.type})`);
+					console.log(`      RDF: ${node.identifier}`);
+				});
+			}
+
+			console.log("");
+		}
+	} catch (error) {
+		console.error("❌ Query failed:", error);
+		process.exit(1);
+	}
+}
+
+/**
+ * RDF ID를 frontmatter에 동기화
+ * (시스템 자동 관리 - 수동 편집 금지)
+ */
+export async function runFractalSyncRdfIds(
+	directory: string,
+	options: {
+		project?: string;
+		recursive?: boolean;
+		dryRun?: boolean;
+		verbose?: boolean;
+	} = {},
+): Promise<void> {
+	console.log(`\n🔄 Syncing RDF IDs to frontmatter: ${directory}\n`);
+
+	try {
+		// 디렉토리 확인
+		if (!fs.existsSync(directory)) {
+			console.error(`❌ Directory not found: ${directory}`);
+			process.exit(1);
+		}
+
+		// 마크다운 파일 찾기
+		const files = findMarkdownFiles(directory, options.recursive || false);
+		console.log(`Found ${files.length} markdown files\n`);
+
+		if (files.length === 0) {
+			console.log("📭 No markdown files found");
+			return;
+		}
+
+		// Imports
+		const { NodeIdentifier } = await import(
+			"../../database/core/NodeIdentifier"
+		);
+		const { FrontmatterUpdater } = await import(
+			"../../parsers/markdown/FrontmatterUpdater"
+		);
+
+		const projectRoot = process.cwd();
+		const projectName = options.project || path.basename(projectRoot);
+		const nodeIdentifier = new NodeIdentifier(projectRoot);
+		const frontmatterUpdater = new FrontmatterUpdater();
+
+		let updatedCount = 0;
+		let unchangedCount = 0;
+		let errorCount = 0;
+
+		// 각 파일 처리
+		for (const file of files) {
+			const relativePath = path.relative(directory, file);
+
+			try {
+				// RDF ID 계산
+				const rdfId = nodeIdentifier.createIdentifier(
+					"file",
+					path.basename(file),
+					{
+						sourceFile: path.relative(projectRoot, file),
+						language: "markdown",
+						projectRoot: projectRoot,
+						projectName: projectName,
+					},
+				);
+
+				// 기존 RDF ID 확인
+				const markdown = fs.readFileSync(file, "utf-8");
+				const existingRdfId = frontmatterUpdater.extractRdfId(markdown);
+
+				if (existingRdfId === rdfId) {
+					unchangedCount++;
+					if (options.verbose) {
+						console.log(`   ✓ ${relativePath} (unchanged)`);
+					}
+					continue;
+				}
+
+				// Dry run 모드
+				if (options.dryRun) {
+					console.log(`   📝 Would update: ${relativePath}`);
+					console.log(`      Current: ${existingRdfId || "(none)"}`);
+					console.log(`      New:     ${rdfId}`);
+					updatedCount++;
+					continue;
+				}
+
+				// Frontmatter 업데이트
+				frontmatterUpdater.updateRdfId(file, rdfId);
+				updatedCount++;
+
+				console.log(`   ✅ Updated: ${relativePath}`);
+				if (options.verbose) {
+					console.log(`      RDF ID: ${rdfId}`);
+				}
+			} catch (error) {
+				console.error(
+					`   ❌ Failed: ${relativePath} - ${error instanceof Error ? error.message : error}`,
+				);
+				errorCount++;
+			}
+		}
+
+		// 요약
+		console.log("\n" + "=".repeat(60));
+		console.log("📊 RDF ID Sync Summary");
+		console.log("=".repeat(60));
+		console.log(`   Total Files: ${files.length}`);
+		console.log(`   Updated: ${updatedCount}`);
+		console.log(`   Unchanged: ${unchangedCount}`);
+		console.log(`   Errors: ${errorCount}`);
+		console.log("");
+
+		if (options.dryRun) {
+			console.log("💡 This was a dry run. Use without --dry-run to apply changes.");
+			console.log("");
+		}
+
+		if (errorCount > 0) {
+			process.exit(1);
+		}
+	} catch (error) {
+		console.error("❌ RDF ID sync failed:", error);
+		process.exit(1);
+	}
+}
+
+/**
+ * 문서 수정 시 영향 분석 (Transitive Relationship 활용)
+ */
+export async function runFractalQueryImpact(
+	filePath: string,
+	options: {
+		database?: string;
+		format?: "text" | "json";
+		depth?: number;
+		project?: string;
+	} = {},
+): Promise<void> {
+	console.log(`\n🔍 Analyzing impact of modifying: ${filePath}\n`);
+
+	try {
+		const maxDepth = options.depth || 3;
+
+		// Imports
+		const { GraphDatabase } = await import("../../database/GraphDatabase");
+		const { NodeIdentifier } = await import(
+			"../../database/core/NodeIdentifier"
+		);
+
+		// GraphDB 연결
+		const dbPath = options.database || ".dependency-linker/graph.db";
+		const db = new GraphDatabase(dbPath);
+
+		await db.initialize();
+
+		// RDF 주소 생성
+		const projectRoot = process.cwd();
+		const projectName = options.project || path.basename(projectRoot);
+		const nodeIdentifier = new NodeIdentifier(projectRoot);
+
+		const rdfAddress = nodeIdentifier.createIdentifier(
+			"file",
+			path.basename(filePath),
+			{
+				sourceFile: path.relative(projectRoot, filePath),
+				language: "markdown",
+				projectRoot: projectRoot,
+				projectName: projectName,
+			},
+		);
+
+		console.log(`🔍 Looking up RDF address: ${rdfAddress}`);
+
+		// RDF 주소로 노드 조회
+		const nodes = await db.findNodes({ sourceFiles: [filePath] });
+
+		// RDF identifier로도 시도
+		if (nodes.length === 0) {
+			const allNodes = await db.runQuery(
+				"SELECT * FROM nodes WHERE identifier = ?",
+				[rdfAddress],
+			);
+			if (allNodes.length > 0) {
+				nodes.push({
+					id: allNodes[0].id,
+					identifier: allNodes[0].identifier,
+					type: allNodes[0].type,
+					name: allNodes[0].name,
+					sourceFile: allNodes[0].source_file,
+					language: allNodes[0].language as any,
+					metadata: JSON.parse(allNodes[0].metadata || "{}"),
+				});
+			}
+		}
+
+		if (nodes.length === 0) {
+			console.log(`❌ Document not found in GraphDB`);
+			console.log(`   RDF Address: ${rdfAddress}`);
+			console.log(`   File Path: ${filePath}`);
+			console.log(`   Try storing it first with: --store ${filePath}`);
+			await db.close();
+			process.exit(1);
+		}
+
+		const targetNode = nodes[0];
+		console.log(`✅ Found node: ${targetNode.identifier}\n`);
+
+		// 각 fractal relationship type에 대해 transitive query 실행
+		const relationshipTypes = [
+			"fractal-depends-on",
+			"fractal-parent",
+			"fractal-reference",
+		];
+
+		const impactNodes = new Map<number, any>();
+
+		console.log("🔄 Running transitive relationship analysis...\n");
+
+		for (const relType of relationshipTypes) {
+			try {
+				const relationships = await db.queryTransitiveRelationships(
+					targetNode.id!,
+					relType,
+					maxDepth,
+				);
+
+				// 영향받는 노드 수집 (역방향: 이 노드를 참조하는 노드들)
+				for (const rel of relationships) {
+					if (rel.fromNodeId !== targetNode.id) {
+						impactNodes.set(rel.fromNodeId, rel);
+					}
+				}
+			} catch (error) {
+				console.warn(`   ⚠️  No transitive relationships for ${relType}`);
+			}
+		}
+
+		// 직접 dependents도 포함 (RDF 기반)
+		const directDependents = await db.findRDFDependents(rdfAddress, [
+			"fractal-parent",
+			"fractal-depends-on",
+			"fractal-sibling-before",
+			"fractal-sibling-after",
+			"fractal-sibling-related",
+			"fractal-reference",
+		]);
+
+		// 노드 상세 정보 조회
+		const impactNodeIds = Array.from(impactNodes.keys());
+		const impactDetails = await db.runQuery(
+			`SELECT * FROM nodes WHERE id IN (${impactNodeIds.map(() => "?").join(", ")})`,
+			impactNodeIds,
+		);
+
+		await db.close();
+
+		// 결합: direct dependents + transitive impact
+		const allImpacted = new Map<number, any>();
+
+		// Direct dependents 추가
+		for (const node of directDependents) {
+			allImpacted.set(node.id!, {
+				id: node.id,
+				identifier: node.identifier,
+				sourceFile: node.sourceFile,
+				type: node.type,
+				name: node.name,
+				depth: 1,
+				isDirect: true,
+			});
+		}
+
+		// Transitive impact 추가
+		for (const detail of impactDetails) {
+			if (!allImpacted.has(detail.id)) {
+				allImpacted.set(detail.id, {
+					id: detail.id,
+					identifier: detail.identifier,
+					sourceFile: detail.source_file,
+					type: detail.type,
+					name: detail.name,
+					depth: 2, // transitive는 depth 2 이상
+					isDirect: false,
+				});
+			}
+		}
+
+		// 결과 출력
+		if (options.format === "json") {
+			const result = {
+				targetFile: filePath,
+				rdfAddress: rdfAddress,
+				impactedDocuments: Array.from(allImpacted.values()).map((item) => ({
+					file: item.sourceFile,
+					identifier: item.identifier,
+					type: item.type,
+					name: item.name,
+					depth: item.depth,
+					isDirect: item.isDirect,
+				})),
+				totalImpacted: allImpacted.size,
+			};
+
+			console.log(JSON.stringify(result, null, 2));
+		} else {
+			console.log(`📄 ${path.basename(filePath)}`);
+			console.log(`   RDF: ${rdfAddress}`);
+			console.log("");
+
+			if (allImpacted.size === 0) {
+				console.log("✅ No documents depend on this file (safe to modify)");
+			} else {
+				console.log(
+					`⚠️  Modification Impact: ${allImpacted.size} document(s) may need review`,
+				);
+				console.log("");
+
+				// Direct vs Transitive 구분
+				const direct = Array.from(allImpacted.values()).filter(
+					(item) => item.isDirect,
+				);
+				const transitive = Array.from(allImpacted.values()).filter(
+					(item) => !item.isDirect,
+				);
+
+				if (direct.length > 0) {
+					console.log(`   📍 Direct Dependencies (${direct.length}):`);
+					direct.forEach((item) => {
+						const fileName = path.basename(item.sourceFile);
+						console.log(`      ← [${fileName}] (${item.type})`);
+						console.log(`         ${item.identifier}`);
+					});
+					console.log("");
+				}
+
+				if (transitive.length > 0) {
+					console.log(`   🔗 Transitive Impact (${transitive.length}):`);
+					transitive.forEach((item) => {
+						const fileName = path.basename(item.sourceFile);
+						console.log(`      ← [${fileName}] (${item.type})`);
+						console.log(`         ${item.identifier}`);
+					});
+					console.log("");
+				}
+
+				console.log("💡 Recommendation:");
+				console.log("   - Review impacted documents after modification");
+				console.log("   - Update references if document structure changes");
+				console.log("   - Run validation on impacted documents");
+			}
+
+			console.log("");
+		}
+	} catch (error) {
+		console.error("❌ Impact analysis failed:", error);
 		process.exit(1);
 	}
 }

@@ -1,3 +1,7 @@
+---
+rdfId: dependency-linker/docs/nextFractal/core/tags/functions.md
+---
+
 # Tag System Functions (Layer 3: Pure Logic)
 
 **레이어 정의**: 순수 함수 로직 - "어떻게 처리"하는가 (부수효과 없음)

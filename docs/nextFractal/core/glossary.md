@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/core/glossary.md
 id: fractal-core-glossary
 type: reference
 status: stable

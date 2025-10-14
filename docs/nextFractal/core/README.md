@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/core/README.md
 id: fractal-core-system
 type: architecture
 status: stable

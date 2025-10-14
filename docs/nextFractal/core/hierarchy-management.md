@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/core/hierarchy-management.md
 id: fractal-hierarchy-management
 type: feature
 status: stable

@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/glossary/parser/document-analyzer.md
 id: term-fractal-document-analyzer
 type: glossary-term
 glossary:

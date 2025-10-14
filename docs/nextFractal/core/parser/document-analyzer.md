@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/core/parser/document-analyzer.md
 id: fractal-document-analyzer
 type: specification
 status: stable

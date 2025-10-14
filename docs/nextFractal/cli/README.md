@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/cli/README.md
 id: fractal-cli-tools
 type: tools
 status: stable
@@ -15,43 +16,90 @@ version: 1.0.0
 
 ## Children #Children
 
+* [Document Migration](./migration.md) @type:guide !required - 파일/폴더 이동 및 경로 보정
+* [Document Analysis](./analysis.md) @type:guide !required - 문서 분석 기능
+* [Document Validation](./validation.md) @type:guide !required - 문서 검증 기능
 * [CLI Rules](./rules.md) @type:specification !required - CLI 명령어 규칙
 
 ## Dependencies #Dependencies
 
 * [Parser Implementation](../core/parser-implementation.md) @type:specification !required - 파서 구현 명세
+* [FractalDocumentMigrator](../../../src/parsers/markdown/FractalDocumentMigrator.ts) @type:implementation !required - 마이그레이션 구현체
 
 ---
 
 ## Overview #Overview
 
-프랙탈 문서 시스템의 CLI 도구는 다음 기능을 제공합니다:
+프랙탈 문서 시스템의 CLI 도구는 다음 주요 기능을 제공합니다:
 
-- 문서 분석 및 검증
-- 관계 추출 및 그래프 생성
+### 1. Document Migration
+문서와 폴더를 이동하면서 모든 내부/외부 링크를 자동으로 보정합니다.
+- 단일 파일 이동
+- 폴더 재귀 이동
+- 역참조 자동 업데이트
+- GraphDB 최적화 지원
+
+### 2. Document Analysis
+프랙탈 문서의 구조와 관계를 분석합니다.
+- 관계 추출 (Parent, Children, Dependencies, etc.)
+- 그래프 생성
+- 메타데이터 추출
+
+### 3. Document Validation
+문서의 무결성과 규칙 준수를 검증합니다.
 - 순환 의존성 감지
-- 문서 건강 체크
+- Parent 카디널리티 검증
+- 링크 유효성 확인
 
 ---
 
-## Usage #Usage
+## Quick Start #QuickStart
 
-### 기본 분석
+### 문서 이동 (가장 많이 사용)
 
 ```bash
-fractal-doc analyze <file-path>
+# 단일 파일 이동
+npm run migrate:fractal -- docs/old/guide.md docs/new/guide.md
+
+# 폴더 전체 이동
+npm run migrate:fractal -- docs/old-guides docs/new-guides
+
+# Dry-run (미리보기)
+npm run migrate:fractal -- <source> <target> --dry-run
 ```
 
-### 디렉토리 분석
+### 문서 분석
 
 ```bash
-fractal-doc analyze-dir <directory-path>
+# 파일 분석 (검증 + 그래프)
+npm run cli -- fractal --analyze <file-path>
+
+# 디렉토리 분석
+npm run cli -- fractal --analyze-dir <directory-path> --recursive
 ```
 
-### 검증
+### 문서 검증
 
 ```bash
-fractal-doc validate <file-path>
+# 단일 파일 검증
+npm run cli -- fractal --validate <file-path>
+
+# 디렉토리 배치 검증
+npm run cli -- fractal --batch <directory-path> --recursive
+```
+
+---
+
+## Installation #Installation
+
+CLI 도구는 프로젝트에 포함되어 있습니다:
+
+```bash
+# 마이그레이션 스크립트
+npm run migrate:fractal -- <source> <target> [options]
+
+# 또는 직접 실행
+npx ts-node scripts/fractal-migrate.ts <source> <target> [options]
 ```
 
 ---

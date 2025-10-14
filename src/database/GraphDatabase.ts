@@ -1172,6 +1172,129 @@ export class GraphDatabase {
 	}
 
 	/**
+	 * RDF 주소로 참조하는 노드들 조회 (rdf_relationships 테이블)
+	 */
+	async findRDFDependents(
+		rdfAddress: string,
+		relationshipTypes?: string[],
+	): Promise<GraphNode[]> {
+		if (!this.db) throw new Error("Database not initialized");
+
+		const typeCondition = relationshipTypes?.length
+			? `AND r.relationship_type IN (${relationshipTypes.map(() => "?").join(", ")})`
+			: "";
+
+		const sql = `
+      SELECT n.id, n.identifier, n.type, n.name, n.source_file, n.language, n.metadata,
+             n.start_line, n.start_column, n.end_line, n.end_column
+      FROM nodes n
+      JOIN rdf_relationships r ON n.identifier = r.source_rdf_address
+      WHERE r.target_rdf_address = ? ${typeCondition}
+      ORDER BY n.source_file, n.start_line, n.start_column
+    `;
+
+		const params = relationshipTypes?.length
+			? [rdfAddress, ...relationshipTypes]
+			: [rdfAddress];
+
+		return new Promise((resolve, reject) => {
+			this.db?.all(sql, params, (err: Error | null, rows: any[]) => {
+				if (err) {
+					reject(new Error(`Failed to find RDF dependents: ${err.message}`));
+				} else {
+					const nodes = rows.map((row) => ({
+						id: row.id,
+						identifier: row.identifier,
+						type: row.type,
+						name: row.name,
+						sourceFile: row.source_file,
+						language: row.language as SupportedLanguage,
+						metadata: JSON.parse(row.metadata || "{}"),
+						startLine: row.start_line,
+						startColumn: row.start_column,
+						endLine: row.end_line,
+						endColumn: row.end_column,
+					}));
+					resolve(nodes);
+				}
+			});
+		});
+	}
+
+	/**
+	 * RDF 기반 Transitive 관계 조회
+	 */
+	async queryTransitiveRDFRelationships(
+		rdfAddress: string,
+		relationshipType: string,
+		maxDepth: number = 10,
+	): Promise<Array<{
+		sourceRdf: string;
+		targetRdf: string;
+		type: string;
+		depth: number;
+	}>> {
+		if (!this.db) throw new Error("Database not initialized");
+
+		const sql = `
+      WITH RECURSIVE transitive_paths AS (
+        -- Base case: 직접 관계
+        SELECT
+          source_rdf_address,
+          target_rdf_address,
+          relationship_type,
+          1 as depth,
+          source_rdf_address as visited
+        FROM rdf_relationships
+        WHERE source_rdf_address = ?
+          AND relationship_type = ?
+
+        UNION ALL
+
+        -- Recursive case: 간접 관계
+        SELECT
+          tp.source_rdf_address,
+          r.target_rdf_address,
+          r.relationship_type,
+          tp.depth + 1,
+          tp.visited || ',' || r.source_rdf_address
+        FROM rdf_relationships r
+        INNER JOIN transitive_paths tp ON r.source_rdf_address = tp.target_rdf_address
+        WHERE tp.depth < ?
+          AND r.relationship_type = ?
+          AND INSTR(tp.visited, r.target_rdf_address) = 0  -- 순환 방지
+      )
+      SELECT DISTINCT
+        source_rdf_address,
+        target_rdf_address,
+        relationship_type,
+        depth
+      FROM transitive_paths
+      ORDER BY depth, source_rdf_address, target_rdf_address
+    `;
+
+		return new Promise((resolve, reject) => {
+			this.db?.all(
+				sql,
+				[rdfAddress, relationshipType, maxDepth, relationshipType],
+				(err: Error | null, rows: any[]) => {
+					if (err) {
+						reject(new Error(`RDF transitive query failed: ${err.message}`));
+					} else {
+						const results = rows.map((row) => ({
+							sourceRdf: row.source_rdf_address,
+							targetRdf: row.target_rdf_address,
+							type: row.relationship_type,
+							depth: row.depth,
+						}));
+						resolve(results);
+					}
+				},
+			);
+		});
+	}
+
+	/**
 	 * 데이터베이스 연결 종료
 	 */
 	async close(): Promise<void> {

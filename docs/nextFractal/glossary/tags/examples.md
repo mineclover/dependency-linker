@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/glossary/tags/examples.md
 id: term-examples
 type: glossary-term
 glossary:

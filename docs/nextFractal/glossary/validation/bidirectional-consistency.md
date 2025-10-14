@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/glossary/validation/bidirectional-consistency.md
 id: term-bidirectional-consistency
 type: glossary-term
 glossary:

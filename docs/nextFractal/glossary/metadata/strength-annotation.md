@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/glossary/metadata/strength-annotation.md
 id: term-strength-annotation
 type: glossary-term
 glossary:

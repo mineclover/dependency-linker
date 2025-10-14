@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/core/tags/usecases.md
 id: fractal-tag-usecases
 type: specification
 status: stable

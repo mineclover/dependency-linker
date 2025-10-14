@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/glossary/core/root-document.md
 id: term-root-document
 type: glossary-term
 glossary:

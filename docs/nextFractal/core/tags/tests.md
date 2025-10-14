@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/core/tags/tests.md
 id: fractal-tag-tests
 type: specification
 status: stable

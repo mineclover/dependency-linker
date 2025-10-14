@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/glossary/tags/api.md
 id: term-api
 type: glossary-term
 glossary:

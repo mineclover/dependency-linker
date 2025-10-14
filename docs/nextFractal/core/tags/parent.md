@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/core/tags/parent.md
 id: fractal-tag-parent
 type: specification
 status: stable

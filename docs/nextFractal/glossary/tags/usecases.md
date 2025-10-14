@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/glossary/tags/usecases.md
 id: term-usecases
 type: glossary-term
 glossary:

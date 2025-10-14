@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/core/tags/README.md
 id: fractal-tag-system
 type: specification
 status: stable

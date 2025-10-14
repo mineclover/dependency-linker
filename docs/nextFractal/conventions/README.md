@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/conventions/README.md
 id: fractal-conventions
 type: convention
 status: stable
@@ -17,6 +18,7 @@ version: 1.0.0
 
 * [Heading Tag Convention](./heading-tag-convention.md) @type:convention !required - 헤딩 태그 작성 규칙
 * [6-Layer Structure](./6-layer-structure.md) @type:convention !required - 소프트웨어 아키텍처용 6-layer 구조
+* [Entry Point-Knowledge Separation](./entrypoint-knowledge-separation.md) @type:convention !required - 진입점-지식 분리 패턴
 
 ## Dependencies #Dependencies
 
@@ -57,7 +59,29 @@ version: 1.0.0
 
 ---
 
-### 2. [6-Layer 구조 컨벤션](./6-layer-structure.md)
+### 2. [Entry Point-Knowledge Separation](./entrypoint-knowledge-separation.md) ⭐ **필수**
+**핵심**: 지식(Knowledge)과 진입점(Entry Point)을 분리하여 SSOT 유지
+
+**다루는 내용**:
+- 문서 타입 정의 (Knowledge vs Entry Point)
+- Type 시스템 (`@type:reference`, `@type:entrypoint`, `@type:guide`)
+- 관계 표현 및 검증 규칙
+- CLI 명령어 (referenced-by, find-orphans)
+- 설계 패턴 (통합, 역할별, 시나리오별)
+
+**적용 대상**:
+- **Knowledge**: 원칙, 명세, 구현 문서 (단일 진실 공급원)
+- **Entry Point**: 가이드, 온보딩, 역할별 문서 (참조 + 맥락)
+
+**가치**:
+- 지식 중복 제거 (50%+ 감소)
+- 단일 진실 공급원(SSOT) 유지
+- 진입점 자유 생성 (역할별, 시나리오별)
+- 맥락 기반 탐색 지원
+
+---
+
+### 3. [6-Layer 구조 컨벤션](./6-layer-structure.md)
 **핵심**: Layer는 `.md` 파일, 확장은 폴더
 
 **다루는 내용**:
@@ -108,6 +132,7 @@ version: 1.0.0
 - ✅ 문서-코드 일체 (Doc-Code Unity)
 - ✅ 무한 확장성 (Infinite Scalability)
 - ✅ **디렉토리 README 필수** (Directory README Required)
+- ✅ **진입점-지식 분리** (Entry Point-Knowledge Separation)
 
 ### 차별화 요소
 각 컨벤션은 다음에서 차별화됩니다:

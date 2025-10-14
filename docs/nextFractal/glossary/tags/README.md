@@ -1,3 +1,7 @@
+---
+rdfId: dependency-linker/docs/nextFractal/glossary/tags/README.md
+---
+
 # Relationship Tags
 
 관계 태그 용어 (15개)

@@ -1,3 +1,7 @@
+---
+rdfId: dependency-linker/docs/nextFractal/glossary/validation/README.md
+---
+
 # Validation System
 
 검증 시스템 용어 (6개)

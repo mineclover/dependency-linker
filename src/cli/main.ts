@@ -29,6 +29,12 @@ import { NamespaceHandler } from "./handlers/namespace-handler";
 import {
 	runFractalBatchValidation,
 	runFractalGraph,
+	runFractalQueryImpact,
+	runFractalQueryReferencedBy,
+	runFractalStore,
+	runFractalStoreDirectory,
+	runFractalSummarize,
+	runFractalSyncRdfIds,
 	runFractalValidation,
 } from "./handlers/fractal-handler";
 import {
@@ -451,9 +457,20 @@ program
 	.option("--validate <file>", "Validate fractal document")
 	.option("--graph <file>", "Show document relationships graph")
 	.option("--batch <directory>", "Batch validate all documents in directory")
+	.option("--analyze <file>", "Analyze single fractal document")
+	.option("--analyze-dir <directory>", "Analyze all documents in directory")
+	.option("--summarize <directory>", "Summarize children documents context")
+	.option("--store <file>", "Store fractal document in GraphDB")
+	.option("--store-dir <directory>", "Store all documents in directory to GraphDB")
+	.option("--query-referenced-by <file>", "Find documents that reference this file")
+	.option("--query-impact <file>", "Analyze impact of modifying this file")
+	.option("--sync-rdf-ids <directory>", "Sync RDF IDs to frontmatter (auto-managed)")
 	.option("--format <format>", "Output format (text|json)", "text")
 	.option("--local", "Show only local relationships (3-hop)")
 	.option("--recursive", "Scan directory recursively")
+	.option("--dry-run", "Preview changes without applying them")
+	.option("--database <path>", "Database path (default: .dependency-linker/graph.db)")
+	.option("--project <name>", "Project name for RDF addressing")
 	.option("-v, --verbose", "Verbose output")
 	.action(async (options) => {
 		try {
@@ -470,9 +487,60 @@ program
 				await runFractalBatchValidation(options.batch, {
 					recursive: options.recursive,
 				});
+			} else if (options.analyze) {
+				// Combine validation + graph for comprehensive analysis
+				await runFractalValidation(options.analyze, {
+					verbose: options.verbose,
+				});
+				console.log(""); // spacing
+				await runFractalGraph(options.analyze, {
+					format: options.format,
+					local: options.local,
+				});
+			} else if (options.analyzeDir) {
+				await runFractalBatchValidation(options.analyzeDir, {
+					recursive: options.recursive || true,
+				});
+			} else if (options.summarize) {
+				await runFractalSummarize(options.summarize, {
+					format: options.format,
+				});
+			} else if (options.store) {
+				await runFractalStore(options.store, {
+					database: options.database,
+					project: options.project,
+					verbose: options.verbose,
+				});
+			} else if (options.storeDir) {
+				await runFractalStoreDirectory(options.storeDir, {
+					database: options.database,
+					project: options.project,
+					recursive: options.recursive,
+					verbose: options.verbose,
+				});
+			} else if (options.queryReferencedBy) {
+				await runFractalQueryReferencedBy(options.queryReferencedBy, {
+					database: options.database,
+					format: options.format,
+					project: options.project,
+				});
+			} else if (options.queryImpact) {
+				await runFractalQueryImpact(options.queryImpact, {
+					database: options.database,
+					format: options.format,
+					depth: 3,
+					project: options.project,
+				});
+			} else if (options.syncRdfIds) {
+				await runFractalSyncRdfIds(options.syncRdfIds, {
+					project: options.project,
+					recursive: options.recursive,
+					dryRun: options.dryRun,
+					verbose: options.verbose,
+				});
 			} else {
 				console.log(
-					"❌ Please specify operation (--validate, --graph, --batch)",
+					"❌ Please specify operation (--validate, --graph, --batch, --analyze, --analyze-dir, --summarize, --store, --store-dir, --query-referenced-by, --query-impact, --sync-rdf-ids)",
 				);
 				process.exit(1);
 			}

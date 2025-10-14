@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/glossary/core/fractal-document.md
 id: term-fractal-document
 type: glossary-term
 glossary:

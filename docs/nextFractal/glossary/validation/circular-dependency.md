@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/glossary/validation/circular-dependency.md
 id: term-circular-dependency
 type: glossary-term
 glossary:

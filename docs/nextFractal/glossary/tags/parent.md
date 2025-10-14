@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/glossary/tags/parent.md
 id: term-parent
 type: glossary-term
 glossary:

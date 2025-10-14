@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/core/tags/api.md
 id: fractal-tag-api
 type: specification
 status: stable

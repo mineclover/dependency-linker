@@ -1,3 +1,7 @@
+---
+rdfId: dependency-linker/docs/nextFractal/example/symbol.md
+---
+
 # Symbol Index
 
 모든 심볼을 인덱싱합니다.

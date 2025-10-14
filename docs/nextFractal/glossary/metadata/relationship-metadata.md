@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/glossary/metadata/relationship-metadata.md
 id: term-relationship-metadata
 type: glossary-term
 glossary:

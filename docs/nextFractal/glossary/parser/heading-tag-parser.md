@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/glossary/parser/heading-tag-parser.md
 id: term-fractal-heading-tag-parser
 type: glossary-term
 glossary:

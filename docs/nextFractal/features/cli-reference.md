@@ -1,3 +1,7 @@
+---
+rdfId: dependency-linker/docs/nextFractal/features/cli-reference.md
+---
+
 # Fractal Document CLI Reference
 
 **버전**: 1.0.0

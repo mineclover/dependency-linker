@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/glossary/metadata/type-annotation.md
 id: term-type-annotation
 type: glossary-term
 glossary:

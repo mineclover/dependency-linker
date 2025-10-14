@@ -1,4 +1,5 @@
 ---
+rdfId: dependency-linker/docs/nextFractal/glossary/parser/document-relationships.md
 id: term-document-relationships
 type: glossary-term
 glossary:
