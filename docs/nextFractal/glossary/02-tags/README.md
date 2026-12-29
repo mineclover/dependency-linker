@@ -1,12 +1,16 @@
 ---
 rdfId: dependency-linker/docs/nextFractal/glossary/tags/README.md
+id: glossary-relationship-tags
+type: reference
+status: stable
+version: 1.0.0
 ---
 
 # Relationship Tags
 
 관계 태그 용어 (15개)
 
-## Terms
+## Terms #Terms
 
 - [API](./api.md) - API 문서 태그
 - [Children](./children.md) - 하위 문서 태그

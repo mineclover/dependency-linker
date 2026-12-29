@@ -1,5 +1,9 @@
 ---
 rdfId: dependency-linker/docs/nextFractal/example/symbol.md
+id: example-symbol
+type: example
+status: stable
+version: 1.0.0
 ---
 
 # Symbol Index

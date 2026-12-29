@@ -1,5 +1,9 @@
 ---
 rdfId: dependency-linker/docs/nextFractal/core/tags/effects/patterns
+id: effect-patterns
+type: specification
+status: stable
+version: 1.0.0
 ---
 
 # Effect Patterns

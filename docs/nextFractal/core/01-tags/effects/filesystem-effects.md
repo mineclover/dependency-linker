@@ -1,5 +1,9 @@
 ---
 rdfId: dependency-linker/docs/nextFractal/core/tags/effects/filesystem
+id: filesystem-effects
+type: specification
+status: stable
+version: 1.0.0
 ---
 
 # File System Effects

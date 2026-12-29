@@ -30,7 +30,7 @@ Template feature guide for fractal document authoring.
 
 ---
 
-## Contents
+## Contents #Contents
 
 1. [YAML Frontmatter](#yaml-frontmatter)
 2. [Heading Tags](#heading-tags)
@@ -39,7 +39,7 @@ Template feature guide for fractal document authoring.
 
 ---
 
-## YAML Frontmatter
+## YAML Frontmatter #YAMLFrontmatter
 
 Structure document metadata for automated analysis and indexing.
 
@@ -61,7 +61,7 @@ See [template.md](./03-template.md) for structure.
 
 ---
 
-## Heading Tags
+## Heading Tags #HeadingTags
 
 Define explicit relationships between documents to build dependency graphs.
 
@@ -100,7 +100,7 @@ See [tags/](./tags/) for detailed tag specifications.
 
 ---
 
-## Metadata Patterns
+## Metadata Patterns #MetadataPatterns
 
 Annotate relationship items for automated analysis and classification.
 
@@ -122,7 +122,7 @@ Multiple patterns can be combined. See [metadata-annotations.md](./metadata-anno
 
 ---
 
-## Symbol Definitions
+## Symbol Definitions #SymbolDefinitions
 
 Define reusable concepts explicitly within documents.
 

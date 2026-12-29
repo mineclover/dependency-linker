@@ -1,5 +1,9 @@
 ---
 rdfId: dependency-linker/docs/nextFractal/features/cli-reference.md
+id: cli-reference
+type: reference
+status: stable
+version: 1.0.0
 ---
 
 # Fractal Document CLI Reference
@@ -7,11 +11,11 @@ rdfId: dependency-linker/docs/nextFractal/features/cli-reference.md
 **버전**: 1.0.0
 **작성일**: 2025-10-13
 
-## 개요
+## 개요 #Overview
 
 프랙탈 문서 시스템을 위한 CLI 도구입니다. 문서 검증, 관계 분석, 내용 추출, 트리 탐색 등 다양한 작업을 지원합니다.
 
-## 목차
+## 목차 #TableOfContents
 
 - [기본 명령어](#기본-명령어)
 - [문서 검증](#문서-검증)
@@ -29,7 +33,7 @@ rdfId: dependency-linker/docs/nextFractal/features/cli-reference.md
 
 ---
 
-## 기본 명령어
+## 기본 명령어 #BasicCommands
 
 ```bash
 node dist/cli/main-simple.js fractal [옵션]
@@ -45,7 +49,7 @@ node dist/cli/main-simple.js fractal [옵션]
 
 ---
 
-## 문서 검증
+## 문서 검증 #DocumentValidation
 
 ### 단일 문서 검증
 
@@ -147,7 +151,7 @@ Warnings: 5
 
 ---
 
-## 관계 분석
+## 관계 분석 #RelationshipAnalysis
 
 ### 관계 그래프 보기
 
@@ -191,7 +195,7 @@ node dist/cli/main-simple.js fractal --graph docs/term.md --format json
 
 ---
 
-## 내용 추출
+## 내용 추출 #ContentExtraction
 
 ### 섹션 Body 추출
 
@@ -489,7 +493,7 @@ node dist/cli/main-simple.js fractal --summary docs/term.md --format json
 
 ---
 
-## 트리 탐색
+## 트리 탐색 #TreeTraversal
 
 ### 문서 트리 탐색
 
@@ -568,7 +572,7 @@ node dist/cli/main-simple.js fractal --traverse docs/root.md --format json
 
 ---
 
-## 출력 형식
+## 출력 형식 #OutputFormat
 
 ### 텍스트 형식 (기본)
 
@@ -608,7 +612,7 @@ node dist/cli/main-simple.js fractal --traverse docs/root.md --format json > tre
 
 ---
 
-## 사용 예제
+## 사용 예제 #UsageExamples
 
 ### 예제 1: 용어집 검증 워크플로우
 
@@ -697,7 +701,7 @@ node dist/cli/main-simple.js fractal --traverse docs/root.md --format json | \
 
 ---
 
-## 비교표
+## 비교표 #ComparisonTable
 
 ### 추출 기능 비교
 
@@ -727,7 +731,7 @@ node dist/cli/main-simple.js fractal --traverse docs/root.md --format json | \
 
 ---
 
-## 고급 사용법
+## 고급 사용법 #AdvancedUsage
 
 ### 조건부 실행
 
@@ -754,7 +758,7 @@ find docs -name "*.md" | entr node dist/cli/main-simple.js fractal --validate /_
 
 ---
 
-## 문제 해결
+## 문제 해결 #Troubleshooting
 
 ### 순환 참조 에러
 
@@ -793,7 +797,7 @@ find docs -name "*.md" | entr node dist/cli/main-simple.js fractal --validate /_
 
 ---
 
-## 성능 팁
+## 성능 팁 #PerformanceTips
 
 ### 대용량 디렉토리
 
@@ -815,7 +819,7 @@ node dist/cli/main-simple.js fractal --summary docs/term.md --format json | \
 
 ---
 
-## 참고 문서
+## 참고 문서 #References
 
 - [Section Body Extraction](./section-body-extraction.md) - 섹션 추출 상세 가이드
 - [Fractal Document Structure](../core/fractal-document-structure.md) - 프랙탈 문서 명세
@@ -823,7 +827,7 @@ node dist/cli/main-simple.js fractal --summary docs/term.md --format json | \
 
 ---
 
-## 변경 이력
+## 변경 이력 #Changelog
 
 ### v1.1.0 (2025-10-13)
 - ✅ `--health-check`: 단일 문서 품질 검사 (NEW)

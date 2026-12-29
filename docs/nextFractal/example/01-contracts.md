@@ -1,5 +1,9 @@
 ---
 rdfId: dependency-linker/docs/nextFractal/example/contracts.md
+id: example-contracts
+type: example
+status: stable
+version: 1.0.0
 ---
 
 # Contracts

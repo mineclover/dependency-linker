@@ -1,5 +1,9 @@
 ---
 rdfId: dependency-linker/docs/nextFractal/core/tags/pipelines/batch-analysis.md
+id: batch-analysis-pipeline
+type: specification
+status: stable
+version: 1.0.0
 ---
 
 # Batch Analysis Pipeline

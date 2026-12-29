@@ -18,14 +18,15 @@ root: true
 
 # Children #Children
 
+* [프랙탈 핵심 개념](./00-concepts/README.md) @type:guide !required - 프랙탈 문서 시스템의 핵심 개념
 * [Tag System](./01-tags/README.md) @type:specification !required - 6-layer 구조 태그 시스템 (15개 태그)
 * [Symbol System](./02-symbol-system.md) @type:feature !required - 심볼 참조 시스템
 * [Template](./03-template.md) @type:template !required - 문서 작성 템플릿
-* [Core Principles](./04-core-principles.md) @type:guide !recommended - 6가지 설계 원칙
+
 * [Workflow](./05-workflow.md) @type:guide !recommended - 5단계 작성 프로세스
 * [Template Guide](./06-template-guide.md) @type:guide !recommended - 템플릿 사용법
 * [Parser Implementation](./07-parser-implementation.md) @type:specification !optional - 파서 구현 명세
-* [Metadata Annotations](./08-metadata-annotations.md) @type:specification !optional - 메타데이터 어노테이션 시스템
+
 * [Hierarchy Management](./09-hierarchy-management.md) @type:feature !optional - 동적 계층 관리
 
 # Dependencies #Dependencies
@@ -505,7 +506,7 @@ type:specification # 공백 누락
 ### 사용 가이드
 * [Workflow](./05-workflow.md) @type:guide - 5단계 작성 프로세스
 * [Template Guide](./06-template-guide.md) @type:guide - 템플릿 사용법
-* [Core Principles](./04-core-principles.md) @type:guide - 6가지 설계 원칙
+
 
 ### 전체 시스템
 * [Overview](../README.md) @type:guide - 프랙탈 문서 시스템 개요

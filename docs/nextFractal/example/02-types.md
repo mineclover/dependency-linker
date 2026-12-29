@@ -1,5 +1,9 @@
 ---
 rdfId: dependency-linker/docs/nextFractal/example/types.md
+id: example-types
+type: example
+status: stable
+version: 1.0.0
 ---
 
 # Types

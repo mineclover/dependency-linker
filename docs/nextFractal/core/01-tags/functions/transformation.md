@@ -1,7 +1,9 @@
 ---
 rdfId: dependency-linker/docs/nextFractal/core/tags/functions/transformation.md
+id: transformation-functions
 type: specification
 status: stable
+version: 1.0.0
 ---
 
 # Transformation Functions

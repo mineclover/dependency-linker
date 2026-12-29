@@ -1,5 +1,9 @@
 ---
 rdfId: dependency-linker/docs/nextFractal/core/tags/pipelines/README.md
+id: pipeline-specifications
+type: specification
+status: stable
+version: 1.0.0
 ---
 
 # Pipeline Specifications

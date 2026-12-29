@@ -1,5 +1,9 @@
 ---
 rdfId: dependency-linker/docs/nextFractal/core/tags/pipelines/report-generation.md
+id: report-generation-pipeline
+type: specification
+status: stable
+version: 1.0.0
 ---
 
 # Report Generation Pipeline

@@ -1,5 +1,9 @@
 ---
 rdfId: dependency-linker/docs/nextFractal/features/section-body-extraction.md
+id: section-body-extraction
+type: feature-guide
+status: stable
+version: 1.0.0
 ---
 
 # Section Body Extraction Feature
@@ -7,11 +11,11 @@ rdfId: dependency-linker/docs/nextFractal/features/section-body-extraction.md
 **버전**: 1.0.0
 **작성일**: 2025-10-13
 
-## 개요
+## 개요 #Overview
 
 프랙탈 문서에서 섹션의 본문(body) 내용만 추출하여 보는 CLI 기능입니다. 관계 메타데이터 섹션을 제외하고 순수한 설명 내용만 확인할 수 있습니다.
 
-## 목적
+## 목적 #Purpose
 
 프랙탈 문서는 두 가지 종류의 섹션을 포함합니다:
 
@@ -20,7 +24,7 @@ rdfId: dependency-linker/docs/nextFractal/features/section-body-extraction.md
 
 이 기능은 **내용 섹션만 선별하여 추출**함으로써 문서의 핵심 설명을 빠르게 파악할 수 있게 합니다.
 
-## 사용 방법
+## 사용 방법 #Usage
 
 ### 기본 명령어
 
@@ -37,8 +41,7 @@ node dist/cli/main-simple.js fractal --sections <파일경로> [옵션]
 | `--tag <tag>` | 특정 태그의 섹션만 필터링 | `--tag Examples` |
 | `--format <format>` | 출력 형식 (text \| json) | `--format json` |
 
-## content-only 플래그
-
+## content-only 플래그 #ContentOnlyFlag
 ### 제외되는 관계 섹션 (총 15개)
 
 `--content-only` 플래그를 사용하면 다음 관계 메타데이터 섹션들이 출력에서 제외됩니다:
@@ -78,7 +81,7 @@ Warnings           - 경고사항
 기타 커스텀 섹션    - 위 관계 태그에 해당하지 않는 모든 섹션
 ```
 
-## 실전 예제
+## 실전 예제 #Examples
 
 ### 예제 1: 용어집 문서에서 순수 설명만 보기
 
@@ -194,7 +197,7 @@ node dist/cli/main-simple.js fractal --sections \
 ]
 ```
 
-## 사용 사례별 가이드
+## 사용 사례별 가이드 #UsageGuide
 
 ### 사례 1: 용어집 학습
 
@@ -268,7 +271,7 @@ node dist/cli/main-simple.js fractal --sections \
 - ❌ RelatedTerms (관계 링크)
 - ❌ Dependencies (의존성 링크)
 
-## content-only 플래그 상세 동작
+## content-only 플래그 상세 동작 #ContentOnlyFlagDetails
 
 ### 동작 원리
 
@@ -329,7 +332,7 @@ if (options.contentOnly) {
 node dist/cli/main-simple.js fractal --sections doc.md --tag Examples
 ```
 
-## 출력 형식
+## 출력 형식 #OutputFormat
 
 ### 텍스트 형식 (기본)
 
@@ -365,7 +368,7 @@ node dist/cli/main-simple.js fractal --sections doc.md --tag Examples
 ]
 ```
 
-## 구현 세부사항
+## 구현 세부사항 #ImplementationDetails
 
 ### 파일 위치
 
@@ -392,21 +395,21 @@ export async function runSectionBodyExtraction(
 - `fs`: 파일 읽기
 - `path`: 경로 처리
 
-## 제한사항
+## 제한사항 #Limitations
 
 1. **Examples 태그 이중성**: 예제 링크와 예제 내용을 구분하지 못함
 2. **커스텀 관계 태그**: 사용자 정의 관계 태그는 인식 불가
 3. **중첩 섹션**: 중첩된 하위 섹션은 별도 섹션으로 처리
 4. **코드 펜스 내 헤딩**: 코드 블록 내의 가짜 헤딩은 제외됨 (정상)
 
-## 향후 개선 방향
+## 향후 개선 방향 #FutureImprovements
 
 1. **스마트 태그 분류**: Examples 태그의 용도 자동 판단
 2. **커스텀 필터**: 사용자 정의 관계 태그 목록 지원
 3. **계층적 출력**: 부모-자식 섹션 관계 시각화
 4. **마크다운 렌더링**: 터미널에서 포맷팅된 출력
 
-## FAQ
+## FAQ #FAQ
 
 ### Q1. content-only를 쓰면 정확히 무엇이 보이나요?
 
@@ -435,7 +438,7 @@ for file in docs/nextFractal/glossary/**/*.md; do
 done
 ```
 
-## 자유 텍스트 추출 (Free Text Extraction)
+## 자유 텍스트 추출 (Free Text Extraction) #FreeTextExtraction
 
 ### 개요
 
@@ -557,7 +560,7 @@ node dist/cli/main-simple.js fractal --free-text doc.md --format json
 4. 헤딩+1 ~ 다음 헤딩-1 사이 텍스트 추출
 5. 마지막 헤딩+1 ~ 문서 끝 텍스트 추출
 
-## 참고 문서
+## 참고 문서 #References
 
 - [Fractal Document Structure](../core/fractal-document-structure.md) - 프랙탈 문서 전체 명세
 - [Glossary System](../core/glossary-system.md) - 용어집 시스템 설명

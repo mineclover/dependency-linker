@@ -1,5 +1,9 @@
 ---
 rdfId: dependency-linker/docs/nextFractal/core/tags/types/helper-types.md
+id: helper-types
+type: specification
+status: stable
+version: 1.0.0
 ---
 
 # Helper Types

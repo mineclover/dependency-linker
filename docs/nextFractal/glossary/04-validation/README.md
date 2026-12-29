@@ -1,12 +1,16 @@
 ---
 rdfId: dependency-linker/docs/nextFractal/glossary/validation/README.md
+id: glossary-validation-system
+type: reference
+status: stable
+version: 1.0.0
 ---
 
 # Validation System
 
 검증 시스템 용어 (6개)
 
-## Terms
+## Terms #Terms
 
 - [Bidirectional Consistency](./bidirectional-consistency.md) - 양방향 일관성
 - [Cardinality](./cardinality.md) - 카디널리티

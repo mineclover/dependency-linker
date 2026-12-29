@@ -1,7 +1,9 @@
 ---
 rdfId: dependency-linker/docs/nextFractal/core/tags/functions/composition.md
+id: composition-examples
 type: specification
 status: stable
+version: 1.0.0
 ---
 
 # Composition Examples

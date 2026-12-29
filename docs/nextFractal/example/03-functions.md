@@ -1,5 +1,9 @@
 ---
 rdfId: dependency-linker/docs/nextFractal/example/functions.md
+id: example-functions
+type: example
+status: stable
+version: 1.0.0
 ---
 
 # Functions

@@ -1,5 +1,9 @@
 ---
 rdfId: dependency-linker/docs/nextFractal/core/tags/effects/cache
+id: cache-effects
+type: specification
+status: stable
+version: 1.0.0
 ---
 
 # Cache Effects

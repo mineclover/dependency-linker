@@ -1,5 +1,9 @@
 ---
 rdfId: dependency-linker/docs/nextFractal/core/tags/pipelines/error-recovery.md
+id: error-recovery-patterns
+type: specification
+status: stable
+version: 1.0.0
 ---
 
 # Error Recovery Patterns

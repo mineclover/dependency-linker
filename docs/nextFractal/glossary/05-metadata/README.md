@@ -1,12 +1,16 @@
 ---
 rdfId: dependency-linker/docs/nextFractal/glossary/metadata/README.md
+id: glossary-metadata-system
+type: reference
+status: stable
+version: 1.0.0
 ---
 
 # Metadata System
 
 메타데이터 용어 (5개)
 
-## Terms
+## Terms #Terms
 
 - [External Annotation](./external-annotation.md) - @external 어노테이션
 - [Relation Annotation](./relation-annotation.md) - #relation 어노테이션

@@ -1,5 +1,9 @@
 ---
 rdfId: dependency-linker/docs/nextFractal/core/tags/pipelines/validation.md
+id: validation-pipeline
+type: specification
+status: stable
+version: 1.0.0
 ---
 
 # Validation Pipeline

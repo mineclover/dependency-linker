@@ -12,7 +12,7 @@ version: 1.0.0
 
 # Parent #Parent
 
-* [Overview](../overview.md) @type:guide - 프랙탈 문서 구조 개요
+* [프랙탈 핵심 개념](./README.md) @type:guide - 상위 핵심 개념 문서
 
 # Dependencies #Dependencies
 

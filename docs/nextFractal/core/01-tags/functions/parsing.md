@@ -1,7 +1,9 @@
 ---
 rdfId: dependency-linker/docs/nextFractal/core/tags/functions/parsing.md
+id: parsing-functions
 type: specification
 status: stable
+version: 1.0.0
 ---
 
 # Parsing Functions

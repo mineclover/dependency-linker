@@ -41,7 +41,7 @@ version: 1.0.0
 
 ---
 
-## 📑 목차
+## 📑 목차 #TableOfContents
 
 1. [개요](#개요)
 2. [구현 아키텍처](#구현-아키텍처)
@@ -52,7 +52,7 @@ version: 1.0.0
 
 ---
 
-## 개요
+## 개요 #Overview
 
 ### 구현 원칙
 
@@ -76,7 +76,7 @@ FractalRelationshipConfig (Configuration)
 
 ---
 
-## 구현 아키텍처
+## 구현 아키텍처 #ImplementationArchitecture
 
 ### 파일 위치
 
@@ -123,7 +123,7 @@ FractalRelationshipConfig (Configuration)
 
 ---
 
-## 파싱 규칙
+## 파싱 규칙 #ParsingRules
 
 ### 1. Heading 태그 파싱
 
@@ -215,7 +215,7 @@ private parseSection(section: Section, filePath: string): RelationshipItem[] {
 
 ---
 
-## 메타데이터 파싱
+## 메타데이터 파싱 #MetadataParsing
 
 ### 플러그인 기반 시스템
 
@@ -301,7 +301,7 @@ private parseSection(section: Section, filePath: string): RelationshipItem[] {
 
 ---
 
-## 검증 규칙
+## 검증 규칙 #ValidationRules
 
 ### 플러그인 기반 검증
 
@@ -361,7 +361,7 @@ private parseSection(section: Section, filePath: string): RelationshipItem[] {
 
 ---
 
-## 확장 가이드
+## 확장 가이드 #ExtensionGuide
 
 ### 1. 새로운 관계 타입 추가
 
@@ -432,7 +432,7 @@ export const DEFAULT_VALIDATION_RULES: ValidationRule[] = [
 
 ---
 
-## 성능 고려사항
+## 성능 고려사항 #PerformanceConsiderations
 
 ### 파싱 성능
 
@@ -453,7 +453,7 @@ export const DEFAULT_VALIDATION_RULES: ValidationRule[] = [
 
 ---
 
-## 문제 해결
+## 문제 해결 #Troubleshooting
 
 ### 태그가 인식되지 않을 때
 

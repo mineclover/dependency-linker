@@ -1,5 +1,9 @@
 ---
 rdfId: dependency-linker/docs/nextFractal/core/tags/pipelines/document-analysis.md
+id: document-analysis-pipeline
+type: specification
+status: stable
+version: 1.0.0
 ---
 
 # Document Analysis Pipeline

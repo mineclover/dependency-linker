@@ -1,5 +1,5 @@
 ---
-rdfId: dependency-linker/docs/nextFractal/core/metadata-annotations.md
+rdfId: dependency-linker/docs/nextFractal/core/00-concepts/metadata-annotations.md
 id: metadata-annotations
 type: specification
 category: core
@@ -14,7 +14,7 @@ created: 2025-10-13
 
 ## Parent #Parent
 
-* [Core System](./README.md) @type:architecture !required - 프랙탈 Core 시스템
+* [프랙탈 핵심 개념](./README.md) @type:guide - 상위 핵심 개념 문서
 
 ## Children #Children
 

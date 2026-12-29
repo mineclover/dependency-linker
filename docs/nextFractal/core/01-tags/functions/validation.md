@@ -1,7 +1,9 @@
 ---
 rdfId: dependency-linker/docs/nextFractal/core/tags/functions/validation.md
+id: validation-functions
 type: specification
 status: stable
+version: 1.0.0
 ---
 
 # Validation Functions

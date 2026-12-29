@@ -1,5 +1,9 @@
 ---
 rdfId: dependency-linker/docs/nextFractal/core/tags/effects.md
+id: tag-system-effects
+type: specification
+status: stable
+version: 1.0.0
 ---
 
 # Tag System Effects (Layer 4: Side Effects)
